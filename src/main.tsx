@@ -2,6 +2,8 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import { RootLayout } from '@/layouts/RootLayout';
+import { AboutPage } from '@/pages/AboutPage';
+import { HomePage } from '@/pages/HomePage';
 
 import '@/styles/base.css.ts';
 import '@/styles/reset.css.ts';
@@ -13,11 +15,11 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        Component: () => <h1>Home</h1>,
+        Component: HomePage,
       },
       {
         path: 'about',
-        Component: () => <h1>About</h1>,
+        Component: AboutPage,
       },
     ],
   },
