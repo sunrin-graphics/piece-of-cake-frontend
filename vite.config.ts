@@ -1,4 +1,5 @@
 import babel from '@rolldown/plugin-babel';
+import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,5 +13,6 @@ export default defineConfig({
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),
+    vanillaExtractPlugin({ identifiers: ({ hash }) => `piece-of-cake-${hash}` }),
   ],
 });

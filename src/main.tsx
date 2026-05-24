@@ -1,9 +1,10 @@
-import './index.css';
-
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import { RootLayout } from '@/layouts/RootLayout';
+
+import '@/styles/base.css.ts';
+import '@/styles/reset.css.ts';
 
 const router = createBrowserRouter([
   {
