@@ -4,15 +4,8 @@ import { colorVars } from '@/styles/theme/colors.css';
 import { style } from '@vanilla-extract/css';
 
 export {
-  cakeHeader,
-  frame as logoFrame,
-  frame as letterFrame,
-  frame as infoFrame,
-  frameInnerLogo as logoInner,
-  frameInner as letterInner,
-  frameInner as infoInner,
-  letterFrameContainer,
-} from '@/components/invite/styles.css';
+  cakeHeader, frame as infoFrame, frameInner as infoInner, frame as letterFrame, letterFrameContainer, frameInner as letterInner, frame as logoFrame, frameInnerLogo as logoInner
+} from '@/components/Invite/styles.css';
 
 export const pageContainer = style({
   minHeight: '100dvh',
