@@ -50,9 +50,6 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')!).render((
   <StrictMode>
-    <RouterProvider
-      useTransitions
-      router={router}
-    />
+    <RouterProvider router={router} />
   </StrictMode>
 ));
