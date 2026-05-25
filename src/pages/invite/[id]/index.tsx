@@ -8,6 +8,7 @@ import InstagramIcon from '@/assets/icons/instagram.svg?react';
 import PieceOfCakeTextLogo from '@/assets/icons/piece-of-cake-text-logo.svg?react';
 import { VStack } from '@/components/layout/Stack';
 import { Typography } from '@/components/ui/Typography';
+import { useInvitation } from '@/api/invitations';
 
 const EXHIBITION_MESSAGE = `완성된 결과물을 보며 사람들은 쉽게 말합니다.
 시선을 사로잡는 화려한 색감, 완벽한 레이아웃.
@@ -24,15 +25,28 @@ const ICON_SIZE = 20;
 const ICON_STROKE_WIDTH = 1.25;
 
 export function InviteViewPage() {
-  useParams<{
-    code: string;
-  }>();
+  const { id } = useParams<{ id: string }>();
+  const { data: invitation, isLoading, isError } = useInvitation(id);
 
-  // TODO: fetch invite data by code
-  const inviteData = {
-    to: '보고싶은 직계 선배',
-    from: '김대현',
-  };
+  if (isLoading) {
+    return (
+      <VStack fullWidth align='center' className={styles.pageContainer}>
+        <Typography variant='body.default' color={colorVars.brand.brownie}>
+          초대장을 불러오는 중...
+        </Typography>
+      </VStack>
+    );
+  }
+
+  if (isError || !invitation) {
+    return (
+      <VStack fullWidth align='center' className={styles.pageContainer}>
+        <Typography variant='body.default' color={colorVars.brand.brownie}>
+          초대장을 찾을 수 없습니다.
+        </Typography>
+      </VStack>
+    );
+  }
 
   return (
     <VStack
@@ -76,7 +90,7 @@ export function InviteViewPage() {
                   variant='title.display'
                   color={colorVars.brand.brownie}
                 >
-                  To. {inviteData.to}
+                  To. {invitation.toName}
                 </Typography>
 
                 <Typography
@@ -94,7 +108,7 @@ export function InviteViewPage() {
                     textAlign: 'right', width: '100%',
                   }}
                 >
-                  From. {inviteData.from}
+                  From. {invitation.fromName}
                 </Typography>
               </VStack>
             </div>

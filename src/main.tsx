@@ -42,7 +42,7 @@ const router = createBrowserRouter([
         path: 'invite', Component: InviteCreatePage,
       },
       {
-        path: 'invite/:code', Component: InviteViewPage,
+        path: 'invite/:id', Component: InviteViewPage,
       },
     ],
   },

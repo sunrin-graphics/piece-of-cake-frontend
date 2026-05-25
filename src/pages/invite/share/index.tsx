@@ -8,27 +8,30 @@ import { VStack } from '@/components/layout/Stack';
 import { Typography } from '@/components/ui/Typography';
 
 interface InviteShareProps {
+  id: string;
   to: string;
   from: string;
   onReset: () => void;
 }
 
 export function InviteShare({
+  id,
   to,
   from,
   onReset,
 }: InviteShareProps) {
   const [copyMessage, setCopyMessage] = useState<string | null>(null);
+  const inviteUrl = `${window.location.origin}/invite/${id}`;
 
   const handleShare = async () => {
     if (navigator.share) {
       await navigator.share({
         title: 'PIECE OF CAKE! 졸업전시회 초대장',
         text: `${from}님이 ${to}님을 졸업전시회에 초대합니다!`,
-        url: window.location.href,
+        url: inviteUrl,
       });
     } else {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(inviteUrl);
 
       setCopyMessage('링크가 복사되었습니다!');
 
@@ -39,7 +42,7 @@ export function InviteShare({
   };
 
   const handlePreview = () => {
-    window.open('/invite/preview', '_blank');
+    window.open(inviteUrl, '_blank');
   };
 
   return (
