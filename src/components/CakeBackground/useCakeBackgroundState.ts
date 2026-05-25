@@ -1,10 +1,9 @@
 import {
-  LEFT_COLUMN_PATTERN,
   PARALLAX,
+  resolveColumnPatterns,
   resolveColumnScale,
   resolvePatternTileHeight,
   resolveVisualTileHeight,
-  RIGHT_COLUMN_PATTERN,
 } from './config';
 import {
   useDocumentHeight,
@@ -16,11 +15,12 @@ export function useCakeBackgroundState() {
   const documentHeight = useDocumentHeight();
   const viewportHeight = useViewportHeight();
   const viewportWidth = useViewportWidth();
+  const { left: leftPattern, right: rightPattern } = resolveColumnPatterns(viewportWidth);
   const scale = resolveColumnScale(viewportWidth);
-  const leftTileHeight = resolvePatternTileHeight(LEFT_COLUMN_PATTERN, 'left');
-  const rightTileHeight = resolvePatternTileHeight(RIGHT_COLUMN_PATTERN, 'right');
-  const leftVisualTileHeight = resolveVisualTileHeight(viewportWidth, LEFT_COLUMN_PATTERN, 'left');
-  const rightVisualTileHeight = resolveVisualTileHeight(viewportWidth, RIGHT_COLUMN_PATTERN, 'right');
+  const leftTileHeight = resolvePatternTileHeight(leftPattern, 'left');
+  const rightTileHeight = resolvePatternTileHeight(rightPattern, 'right');
+  const leftVisualTileHeight = resolveVisualTileHeight(viewportWidth, leftPattern, 'left');
+  const rightVisualTileHeight = resolveVisualTileHeight(viewportWidth, rightPattern, 'right');
   const maxFactor = Math.max(PARALLAX.left, PARALLAX.right);
   const trackHeight = (Math.max(documentHeight - viewportHeight, 0) * maxFactor) + viewportHeight;
 
@@ -32,6 +32,8 @@ export function useCakeBackgroundState() {
 
   return {
     scale,
+    leftPattern,
+    rightPattern,
     leftRepeatCount,
     rightRepeatCount,
     leftTileHeight,

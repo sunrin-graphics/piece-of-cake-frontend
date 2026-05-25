@@ -1,4 +1,5 @@
 import type { FC, SVGProps } from 'react';
+import { BREAKPOINTS } from '@/components/layout/Stack/utils/breakpoints';
 import Cake01 from '@/assets/images/cake01.svg?react';
 import Cake02 from '@/assets/images/cake02.svg?react';
 import Cake03 from '@/assets/images/cake03.svg?react';
@@ -75,8 +76,31 @@ export function resolvePercent(value: number) {
   return `${value}%`;
 }
 
+/** 태블릿 이하: 선형 축소 대신 최소 스케일을 두고 overflow로 가장자리 장식처럼 크롭 */
 export function resolveColumnScale(viewportWidth: number) {
-  return (viewportWidth * 0.5) / DESIGN_COLUMN_WIDTH;
+  const linearScale = (viewportWidth * 0.5) / DESIGN_COLUMN_WIDTH;
+
+  if (viewportWidth < BREAKPOINTS.tablet) {
+    const mobileFloorScale = (BREAKPOINTS.tablet * 0.5) / DESIGN_COLUMN_WIDTH;
+
+    return Math.max(linearScale, mobileFloorScale);
+  }
+
+  return linearScale;
+}
+
+export function resolveColumnPatterns(viewportWidth: number) {
+  if (viewportWidth < BREAKPOINTS.tablet) {
+    return {
+      left: LEFT_COLUMN_PATTERN_MOBILE,
+      right: RIGHT_COLUMN_PATTERN_MOBILE,
+    };
+  }
+
+  return {
+    left: LEFT_COLUMN_PATTERN,
+    right: RIGHT_COLUMN_PATTERN,
+  };
 }
 
 function resolveRotatedMaxYFromTopLeft(width: number, height: number, rotateDeg: number) {
@@ -442,6 +466,71 @@ export const RIGHT_COLUMN_PATTERN: CakePlacement[] = [
     rotate: 8,
     flip: true,
     parallaxFactor: 0.52,
+  },
+];
+
+/** 모바일: 케이크 수 줄이고 크게 배치 (좁은 컬럼에서 겹침·축소 느낌 완화) */
+export const LEFT_COLUMN_PATTERN_MOBILE: CakePlacement[] = [
+  {
+    id: 'left-m1',
+    Cake: Cake01,
+    widthPercent: 100,
+    topPercent: 0,
+    xPercent: -18,
+    rotate: -8,
+    offsetTopPercent: -8,
+    parallaxFactor: 0.37,
+  },
+  {
+    id: 'left-m2',
+    Cake: Cake04,
+    widthPercent: 58,
+    topPercent: 52,
+    xPercent: -6,
+    rotate: 20,
+    flip: true,
+    parallaxFactor: 0.43,
+  },
+  {
+    id: 'left-m3',
+    Cake: Cake02,
+    widthPercent: 52,
+    topPercent: 92,
+    xPercent: 8,
+    rotate: 24,
+    flip: true,
+    parallaxFactor: 0.45,
+  },
+];
+
+export const RIGHT_COLUMN_PATTERN_MOBILE: CakePlacement[] = [
+  {
+    id: 'right-m1',
+    Cake: Cake04,
+    widthPercent: 58,
+    topPercent: 6,
+    xPercent: -8,
+    rotate: 12,
+    parallaxFactor: 0.50,
+  },
+  {
+    id: 'right-m2',
+    Cake: Cake01,
+    widthPercent: 62,
+    topPercent: 48,
+    xPercent: -12,
+    rotate: 6,
+    flip: true,
+    parallaxFactor: 0.48,
+  },
+  {
+    id: 'right-m3',
+    Cake: Cake02,
+    widthPercent: 50,
+    topPercent: 96,
+    xPercent: 4,
+    rotate: -28,
+    parallaxFactor: 0.55,
   },
 ];
 

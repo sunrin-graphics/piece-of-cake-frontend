@@ -6,12 +6,10 @@ import { useLenis } from 'lenis/react';
 import { joinClassNames } from '@/components/layout/Stack/utils/joinClassNames';
 import {
   type CakePlacement,
-  LEFT_COLUMN_PATTERN,
   PARALLAX,
   resolveCakeInnerTransform,
   resolvePercent,
   resolvePlacementTop,
-  RIGHT_COLUMN_PATTERN,
 } from './config';
 import { useCakeBackgroundState } from './useCakeBackgroundState';
 
@@ -148,6 +146,8 @@ function CakeBackgroundLayer({ className }: {
 }) {
   const {
     scale,
+    leftPattern,
+    rightPattern,
     leftRepeatCount,
     rightRepeatCount,
     leftTileHeight,
@@ -160,7 +160,7 @@ function CakeBackgroundLayer({ className }: {
       className={className}
     >
       <CakeColumn
-        pattern={LEFT_COLUMN_PATTERN}
+        pattern={leftPattern}
         align='left'
         parallaxFactor={PARALLAX.left}
         repeatCount={leftRepeatCount}
@@ -169,7 +169,7 @@ function CakeBackgroundLayer({ className }: {
       />
 
       <CakeColumn
-        pattern={RIGHT_COLUMN_PATTERN}
+        pattern={rightPattern}
         align='right'
         parallaxFactor={PARALLAX.right}
         repeatCount={rightRepeatCount}
