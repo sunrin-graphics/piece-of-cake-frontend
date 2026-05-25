@@ -4,6 +4,7 @@ import type {
   ElementType,
   ReactNode,
 } from 'react';
+import type { Responsive } from '@/components/layout/Stack/types';
 import type { TypographyVariant } from './config';
 
 type TypographyBaseProps = {
@@ -17,5 +18,5 @@ type TypographyBaseProps = {
 
 export type TypographyProps = TypographyBaseProps &
   Omit<ComponentPropsWithoutRef<'span'>, keyof TypographyBaseProps> & {
-    variant: TypographyVariant;
+    variant: Responsive<TypographyVariant>;
   };

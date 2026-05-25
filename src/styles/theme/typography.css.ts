@@ -30,6 +30,8 @@ export const bodyTypography = styleVariants({
   default: resolveTypographyStyle(typography.body.default),
   accent: resolveTypographyStyle(typography.body.accent),
   paragraph: resolveTypographyStyle(typography.body.paragraph),
+  bigger1: resolveTypographyStyle(typography.body.bigger1),
+  bigger2: resolveTypographyStyle(typography.body.bigger2),
 });
 
 export const titleTypography = styleVariants({

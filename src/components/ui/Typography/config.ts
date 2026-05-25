@@ -13,6 +13,14 @@ export const typographyConfig = {
     tag: 'p',
     className: bodyTypography.paragraph,
   },
+  'body.bigger1': {
+    tag: 'span',
+    className: bodyTypography.bigger1,
+  },
+  'body.bigger2': {
+    tag: 'span',
+    className: bodyTypography.bigger2,
+  },
   'title.bigger': {
     tag: 'h1',
     className: titleTypography.bigger,

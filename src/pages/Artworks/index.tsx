@@ -5,7 +5,7 @@ import { HStack, VStack } from '@/components/layout/Stack';
 import { Footer } from '@/components/sections/Footer';
 import { Header } from '@/components/sections/Header';
 import { Typography } from '@/components/ui/Typography';
-import { ArtworksBackground } from '@/pages/Artworks/background';
+import { CakeBackground } from '@/components/CakeBackground';
 
 const SCROLL_SECTION_COUNT = 300;
 
@@ -15,7 +15,7 @@ export function ArtworksPage() {
       fullWidth
       className={s.page}
     >
-      <ArtworksBackground />
+      <CakeBackground />
 
       <VStack
         fullWidth

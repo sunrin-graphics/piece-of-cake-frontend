@@ -1,5 +1,7 @@
 import type { ElementType } from 'react';
 import { joinClassNames } from '@/components/layout/Stack/utils/joinClassNames';
+import { resolveResponsive } from '@/components/layout/Stack/utils/resolveResponsive';
+import { useBreakpoint } from '@/components/layout/Stack/utils/useBreakpoint';
 import { typographyConfig } from './config';
 import type { TypographyProps } from './types';
 import { resolveTypographyEffects } from './utils/resolveTypographyEffects';
@@ -19,7 +21,9 @@ export function Typography({
   style,
   ...rest
 }: TypographyProps) {
-  const { tag: defaultTag, className: typographyClassName } = typographyConfig[variant];
+  const breakpoint = useBreakpoint();
+  const resolvedVariant = resolveResponsive(variant, breakpoint) ?? 'body.default';
+  const { tag: defaultTag, className: typographyClassName } = typographyConfig[resolvedVariant];
   const Component = (as ?? defaultTag) as ElementType;
 
   return (

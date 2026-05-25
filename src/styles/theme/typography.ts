@@ -21,6 +21,20 @@ export const typography = {
       lineHeight: '170%',
       letterSpacing: '-0.05em',
     },
+    bigger1: {
+      fontFamily: 'sans',
+      fontWeight: 500,
+      fontSize: 24,
+      lineHeight: '170%',
+      letterSpacing: '-0.05em',
+    },
+    bigger2: {
+      fontFamily: 'sans',
+      fontWeight: 500,
+      fontSize: 20,
+      lineHeight: '170%',
+      letterSpacing: '-0.05em',
+    },
   },
   title: {
     bigger: {

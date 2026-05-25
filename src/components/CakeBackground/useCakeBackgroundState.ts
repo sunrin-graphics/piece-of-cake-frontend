@@ -5,7 +5,7 @@ import {
   resolvePatternTileHeight,
   resolveVisualTileHeight,
   RIGHT_COLUMN_PATTERN,
-} from './background.config';
+} from './config';
 import {
   useDocumentHeight,
   useParallaxScroll,
@@ -13,7 +13,10 @@ import {
   useViewportWidth,
 } from './useParallaxScroll';
 
-export function useCakeBackgroundState() {
+export function useCakeBackgroundState(options?: {
+  trackHeight?: number;
+  parallax?: boolean;
+}) {
   const scrollY = useParallaxScroll();
   const documentHeight = useDocumentHeight();
   const viewportHeight = useViewportHeight();
@@ -24,17 +27,17 @@ export function useCakeBackgroundState() {
   const leftVisualTileHeight = resolveVisualTileHeight(viewportWidth, LEFT_COLUMN_PATTERN, 'left');
   const rightVisualTileHeight = resolveVisualTileHeight(viewportWidth, RIGHT_COLUMN_PATTERN, 'right');
   const maxFactor = Math.max(PARALLAX.left, PARALLAX.right);
-  const maxScroll = Math.max(documentHeight - viewportHeight, 0);
-  const requiredTrackHeight = (maxScroll * maxFactor) + viewportHeight;
+  const trackHeight = options?.trackHeight
+    ?? ((Math.max(documentHeight - viewportHeight, 0) * maxFactor) + viewportHeight);
 
   const leftRepeatCount = Math.max(4,
-    Math.ceil(requiredTrackHeight / leftVisualTileHeight) + 2);
+    Math.ceil(trackHeight / leftVisualTileHeight) + 2);
 
   const rightRepeatCount = Math.max(4,
-    Math.ceil(requiredTrackHeight / rightVisualTileHeight) + 2);
+    Math.ceil(trackHeight / rightVisualTileHeight) + 2);
 
   return {
-    scrollY,
+    scrollY: options?.parallax === false ? 0 : scrollY,
     scale,
     leftRepeatCount,
     rightRepeatCount,

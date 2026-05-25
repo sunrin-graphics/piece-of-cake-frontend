@@ -1,20 +1,48 @@
 import { style } from '@vanilla-extract/css';
-import { DESIGN_COLUMN_WIDTH } from './background.config';
+import { DESIGN_COLUMN_WIDTH } from './config';
 
-export const base = style({
+export const fixed = style({
   position: 'fixed',
-  inset: 0,
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
   zIndex: 0,
-  overflow: 'visible',
+  overflow: 'hidden',
   pointerEvents: 'none',
   backgroundColor: '#2F1611',
 });
+
+export const contained = style({
+  position: 'absolute',
+  inset: 0,
+  zIndex: 0,
+  overflow: 'hidden',
+  pointerEvents: 'none',
+  backgroundColor: '#2F1611',
+});
+
+export const layerWrap = style({
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
+  overflow: 'hidden',
+});
+
+export const layer = style({
+  width: '100%',
+  height: '100%',
+});
+
 export const column = style({
   position: 'absolute',
   top: 0,
   width: '50%',
   height: '100%',
 });
+
 export const columnLeft = style([
   column,
   { left: 0 },
@@ -52,32 +80,24 @@ export const cakeItem = style({
   display: 'block',
 });
 
-export const windowFrame = style({
+export const heroFrame = style({
   position: 'relative',
   width: '100%',
   overflow: 'hidden',
   isolation: 'isolate',
+  contain: 'paint',
 });
 
-export const windowBackground = style({
-  position: 'absolute',
-  top: 0,
-  left: 0,
-  zIndex: 0,
-  width: '100vw',
-  height: '100vh',
-  pointerEvents: 'none',
-  overflow: 'visible',
-});
-
-export const windowOverlay = style({
+export const heroTint = style({
   position: 'absolute',
   inset: 0,
   zIndex: 1,
   pointerEvents: 'none',
 });
 
-export const windowContent = style({
+export const heroContent = style({
   position: 'relative',
   zIndex: 2,
+  width: '100%',
+  minHeight: 'inherit',
 });
