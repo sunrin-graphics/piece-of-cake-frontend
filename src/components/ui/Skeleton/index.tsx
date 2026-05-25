@@ -6,7 +6,11 @@ type SkeletonProps = {
   rounded?: number | string;
 };
 
-export function Skeleton({ width = '100%', height = '100%', rounded }: SkeletonProps) {
+export function Skeleton({
+  width = '100%',
+  height = '100%',
+  rounded,
+}: SkeletonProps) {
   return (
     <div
       aria-hidden

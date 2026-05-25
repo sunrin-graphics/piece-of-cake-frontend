@@ -6,12 +6,10 @@ export const graduateFeaturedWorkSchema = z.object({
   thumbnailId: z.string(),
 });
 
-export const graduateWorkEntrySchema = z.object({
-  work: z.object({
-    id: z.string(),
-    title: z.string(),
-  }),
-});
+export const graduateWorkEntrySchema = z.object({ work: z.object({
+  id: z.string(),
+  title: z.string(),
+}) });
 
 export const graduateListItemSchema = z.object({
   id: z.string(),

@@ -16,10 +16,7 @@ import {
   guestbookEntries,
 } from '@/pages/Guestbook/data';
 
-function ReceiptText({
-  children,
-  className,
-}: {
+function ReceiptText({ children, className }: {
   children: ReactNode;
   className?: string;
 }) {

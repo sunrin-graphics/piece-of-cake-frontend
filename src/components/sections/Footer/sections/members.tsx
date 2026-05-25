@@ -1,10 +1,10 @@
 import { colorVars } from '@/styles/theme/colors.css';
 
 import { Fragment } from 'react';
+import { Link } from 'react-router';
 import { DStack, HStack, VStack } from '@/components/layout/Stack';
 import { Separator } from '@/components/ui/Separator';
 import { Typography } from '@/components/ui/Typography';
-import * as s from './members.css';
 
 type MemberEntry = {
   role?: string;
@@ -123,11 +123,10 @@ export function FooterMembers() {
           >
             {section.href != null
               ? (
-                <a
-                  href={section.href}
-                  rel='noreferrer'
+                <Link
+                  to={section.href}
                   target='_blank'
-                  className={s.footerLink}
+                  rel='noopener noreferrer'
                 >
                   <Typography
                     whiteSpace='pre-line'
@@ -135,7 +134,7 @@ export function FooterMembers() {
                   >
                     {section.title}
                   </Typography>
-                </a>
+                </Link>
               )
               : (
                 <Typography

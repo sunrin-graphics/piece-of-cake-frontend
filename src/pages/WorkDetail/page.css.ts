@@ -1,5 +1,5 @@
-import { colorVars } from '@/styles/theme/colors.css';
 import { interactiveScale } from '@/styles/interactive.css';
+import { colorVars } from '@/styles/theme/colors.css';
 
 import { keyframes, style } from '@vanilla-extract/css';
 

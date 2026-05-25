@@ -9,7 +9,7 @@ import {
   RefreshCw,
   User,
 } from 'lucide-react';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { resolveAssetUrl } from '@/api/client';
 import { type GraduateListItem, useGraduates } from '@/api/graduates';
 import { CakeBackground } from '@/components/CakeBackground';
@@ -19,31 +19,98 @@ import { Header } from '@/components/sections/Header';
 import { Button } from '@/components/ui/Button';
 import { Typography } from '@/components/ui/Typography';
 
+/* ── 서브 컴포넌트 ─────────────────────────────── */
+
+function GraduatePhoto({ name, photoUrl }: {
+  name: string; photoUrl: string | null;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (photoUrl == null || failed) {
+    return (
+      <div className={s.photoCell}>
+        <User
+          aria-hidden
+          color={colorVars.grayscale[65]}
+          size={32}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className={s.photoCell}>
+      <img
+        alt={name}
+        className={s.photo}
+        src={photoUrl}
+        onError={() => setFailed(true)}
+      />
+    </div>
+  );
+}
+
+function InfoRow({ label, children }: {
+  label: string; children: ReactNode;
+}) {
+  return (
+    <div className={s.infoRow}>
+      <div className={s.infoLabel}>
+        <Typography
+          variant='body.default'
+          color={colorVars.grayscale[38]}
+        >
+          {label}
+        </Typography>
+      </div>
+
+      <div className={s.infoValueCell}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function InfoLink({
+  href,
+  icon,
+  children,
+  external = false,
+}: {
+  href: string;
+  icon: ReactNode;
+  children: string;
+  external?: boolean;
+}) {
+  return (
+    <a
+      className={s.infoValueLink}
+      href={href}
+      rel={external ? 'noreferrer' : undefined}
+      target={external ? '_blank' : undefined}
+    >
+      <span className={s.infoValueLinkInner}>
+        {icon}
+        <span className={s.infoValueLinkText}>{children}</span>
+      </span>
+    </a>
+  );
+}
+
 function GraduateCard({ graduate }: {
   graduate: GraduateListItem;
 }) {
-  const [photoLoaded, setPhotoLoaded] = useState(true);
+  const photoUrl = graduate.photoUrl ? resolveAssetUrl(graduate.photoUrl) : null;
 
   return (
-    <div className={s.card}>
-      {photoLoaded && graduate.photoUrl
-        ? (
-          <img
-            alt={graduate.name}
-            className={s.photo}
-            src={resolveAssetUrl(graduate.photoUrl)}
-            onError={() => setPhotoLoaded(false)}
-          />
-        )
-        : (
-          <div className={s.photoPlaceholder}>
-            <User
-              aria-hidden
-              color={colorVars.grayscale[65]}
-              size={32}
-            />
-          </div>
-        )}
+    <div
+      className={s.card}
+      style={{ display: 'flex' }}
+    >
+      <GraduatePhoto
+        name={graduate.name}
+        photoUrl={photoUrl}
+      />
 
       <div className={s.info}>
         <div className={s.nameBlock}>
@@ -62,110 +129,74 @@ function GraduateCard({ graduate }: {
           </Typography>
         </div>
 
-        <div className={s.infoRow}>
-          <Typography
-            variant='body.default'
-            color={colorVars.grayscale[38]}
-            className={s.infoLabel}
-          >
-            대표 작품
-          </Typography>
-
+        <InfoRow label='대표 작품'>
           {graduate.featuredWork != null
             ? (
-              <a
-                className={s.infoValueLink}
+              <InfoLink
                 href={`/works/${graduate.featuredWork.id}`}
+                icon={(
+                  <ExternalLink
+                    aria-hidden
+                    color='currentColor'
+                    size={16}
+                  />
+                )}
               >
+                {graduate.featuredWork.title}
+              </InfoLink>
+            )
+            : (
+              <span className={s.infoValueText}>
+                <Typography
+                  variant='body.default'
+                  color={colorVars.grayscale[65]}
+                >
+                  -
+                </Typography>
+              </span>
+            )}
+        </InfoRow>
+
+        {graduate.instagram && (
+          <InfoRow label='인스타그램'>
+            <InfoLink
+              external
+              href={`https://instagram.com/${graduate.instagram.replace('@', '')}`}
+              icon={(
                 <ExternalLink
                   aria-hidden
                   color='currentColor'
                   size={16}
                 />
-
-                <Typography
-                  variant='body.default'
-                >
-                  {graduate.featuredWork.title}
-                </Typography>
-              </a>
-            )
-            : (
-              <Typography
-                variant='body.default'
-                color={colorVars.grayscale[65]}
-                className={s.infoValue}
-              >
-                -
-              </Typography>
-            )}
-        </div>
-
-        {graduate.instagram && (
-          <div className={s.infoRow}>
-            <Typography
-              variant='body.default'
-              color={colorVars.grayscale[38]}
-              className={s.infoLabel}
+              )}
             >
-              인스타그램
-            </Typography>
-
-            <a
-              className={s.infoValueLink}
-              href={`https://instagram.com/${graduate.instagram.replace('@', '')}`}
-              rel='noreferrer'
-              target='_blank'
-            >
-              <ExternalLink
-                aria-hidden
-                color='currentColor'
-                size={16}
-              />
-
-              <Typography
-                variant='body.default'
-              >
-                {graduate.instagram.startsWith('@')
-                  ? graduate.instagram
-                  : `@${graduate.instagram}`}
-              </Typography>
-            </a>
-          </div>
+              {graduate.instagram.startsWith('@') ? graduate.instagram : `@${graduate.instagram}`}
+            </InfoLink>
+          </InfoRow>
         )}
 
         {graduate.email && (
-          <div className={s.infoRow}>
-            <Typography
-              variant='body.default'
-              color={colorVars.grayscale[38]}
-              className={s.infoLabel}
-            >
-              이메일
-            </Typography>
-
-            <a
-              className={s.infoValueLink}
+          <InfoRow label='이메일'>
+            <InfoLink
               href={`mailto:${graduate.email}`}
+              icon={(
+                <Mail
+                  aria-hidden
+                  color='currentColor'
+                  size={16}
+                />
+              )}
             >
-              <Mail
-                aria-hidden
-                color='currentColor'
-                size={16}
-              />
-
-              <Typography
-                variant='body.default'
-              >
-                {graduate.email}
-              </Typography>
-            </a>
-          </div>
+              {graduate.email}
+            </InfoLink>
+          </InfoRow>
         )}
       </div>
     </div>
   );
 }
+
+/* ── 페이지 ─────────────────────────────────────── */
 
 export function GraduatesPage() {
   const {
@@ -187,8 +218,8 @@ export function GraduatesPage() {
       <VStack
         fullWidth
         spacing={16}
-        className={s.content}
         padding={24}
+        className={s.content}
       >
         {isPending && (
           <VStack

@@ -42,11 +42,11 @@ export function AnimatedOutlet() {
         exit='exit'
         initial='initial'
         style={{ width: '100%' }}
+        variants={pageVariants}
         transition={{
           duration: 0.22,
           ease: PAGE_EASE,
         }}
-        variants={pageVariants}
       >
         {outlet}
       </motion.div>

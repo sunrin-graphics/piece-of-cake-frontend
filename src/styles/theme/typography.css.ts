@@ -22,6 +22,7 @@ function resolveTypographyStyle({
     fontWeight,
     fontSize: `${fontSize}px`,
     lineHeight,
+    wordBreak: 'keep-all' as const,
     ...letterSpacing ? { letterSpacing } : {},
   };
 }

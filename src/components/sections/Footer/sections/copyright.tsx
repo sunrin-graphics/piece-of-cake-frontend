@@ -11,7 +11,10 @@ export function FooterCopyright() {
       padding={16}
       spacing={4}
     >
-      <HStack spacing={4}>
+      <HStack
+        spacing={4}
+        align='center'
+      >
         <SunrinLogo />
 
         <Typography

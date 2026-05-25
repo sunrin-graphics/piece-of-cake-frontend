@@ -14,7 +14,6 @@ export type ArtworkListItem = {
 
 export function mapWorkToListItem(work: Work): ArtworkListItem {
   const primaryMedia = [...work.media].sort((a, b) => a.order - b.order)[0];
-
   const sourceType = primaryMedia?.type ?? work.thumbnail.type;
   const sourceUrl = primaryMedia?.url ?? work.thumbnail.url;
 

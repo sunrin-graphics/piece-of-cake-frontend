@@ -82,7 +82,7 @@ export const closingBlock = style({
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
-  gap: 16,
+  gap: 4,
   width: '100%',
 });
 

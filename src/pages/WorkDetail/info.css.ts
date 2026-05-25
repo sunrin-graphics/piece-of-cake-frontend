@@ -1,5 +1,5 @@
-import { colorVars } from '@/styles/theme/colors.css';
 import { interactiveLinkCherry } from '@/styles/interactive.css';
+import { colorVars } from '@/styles/theme/colors.css';
 
 import { globalStyle, style } from '@vanilla-extract/css';
 

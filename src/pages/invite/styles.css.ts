@@ -1,6 +1,6 @@
 import { fontFamily } from '@/styles/fonts.css';
-import { colorVars } from '@/styles/theme/colors.css';
 import { interactive } from '@/styles/interactive.css';
+import { colorVars } from '@/styles/theme/colors.css';
 
 import { style } from '@vanilla-extract/css';
 

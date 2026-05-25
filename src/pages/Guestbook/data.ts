@@ -20,7 +20,8 @@ export function formatEntryNumber(index: number) {
 
 export function countWords(entries: GuestbookEntry[]) {
   return entries.reduce((total, entry) => {
-    const words = entry.content.trim().split(/\s+/).filter(Boolean);
+    const words = entry.content.trim().split(/\s+/)
+      .filter(Boolean);
 
     return total + (words.length > 0 ? words.length : 0);
   }, 0);

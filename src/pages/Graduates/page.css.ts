@@ -1,24 +1,21 @@
+import { interactiveLinkCherryFlat, scaleTransition } from '@/styles/interactive.css';
 import { colorVars } from '@/styles/theme/colors.css';
-import { interactiveLinkCherry } from '@/styles/interactive.css';
 
-import { keyframes, style } from '@vanilla-extract/css';
+import { globalStyle, keyframes, style } from '@vanilla-extract/css';
 import { BREAKPOINTS } from '@/components/layout/Stack/utils/breakpoints';
 
 export const page = style({ position: 'relative' });
 
-export const content = style({
-  position: 'relative',
-  zIndex: 1,
-});
+export const content = style({ position: 'relative', zIndex: 1 });
 
 const spin = keyframes({
-  '0%': { transform: 'rotate(0deg)' },
-  '100%': { transform: 'rotate(360deg)' },
+  from: { transform: 'rotate(0deg)' },
+  to: { transform: 'rotate(360deg)' },
 });
 
 export const spinner = style({ animation: `${spin} 1s linear infinite` });
 
-export const statusState = style({ minHeight: '200px' });
+export const statusState = style({ minHeight: 200 });
 
 export const grid = style({
   display: 'grid',
@@ -33,31 +30,31 @@ export const grid = style({
 });
 
 export const card = style({
-  display: 'flex',
-  flexDirection: 'row',
   backgroundColor: colorVars.static.white,
   border: `1.5px solid ${colorVars.grayscale[6]}`,
+  overflow: 'hidden',
 });
 
-export const photo = style({
+/* ── 사진 ── */
+export const photoCell = style({
   flexShrink: 0,
-  width: '25%',
-  aspectRatio: '1 / 1',
-  objectFit: 'cover',
-  display: 'block',
+  width: 120,
+  alignSelf: 'stretch',
   backgroundColor: colorVars.grayscale[90],
-});
-
-export const photoPlaceholder = style({
-  flexShrink: 0,
-  width: '25%',
-  aspectRatio: '1 / 1',
-  backgroundColor: colorVars.grayscale[90],
+  overflow: 'hidden',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
 });
 
+export const photo = style({
+  display: 'block',
+  width: '100%',
+  height: '100%',
+  objectFit: 'cover',
+});
+
+/* ── 정보 ── */
 export const info = style({
   flex: 1,
   minWidth: 0,
@@ -75,39 +72,66 @@ export const nameBlock = style({
 });
 
 export const infoRow = style({
-  display: 'grid',
-  gridTemplateColumns: '80px 1fr',
-  alignItems: 'start',
-  selectors: {
-    '& + &': { borderTop: `1.5px solid ${colorVars.grayscale[6]}` },
-  },
+  display: 'flex',
+  alignItems: 'stretch',
+  selectors: { '& + &': { borderTop: `1.5px solid ${colorVars.grayscale[6]}` } },
 });
 
 export const infoLabel = style({
-  whiteSpace: 'nowrap',
-  color: colorVars.grayscale[6],
-  padding: '6px 6px',
+  flexShrink: 0,
+  width: 80,
+  display: 'flex',
+  alignItems: 'center',
+  padding: '6px 8px',
   borderRight: `1.5px solid ${colorVars.grayscale[6]}`,
 });
 
-export const infoValue = style({
+export const infoValueCell = style({
+  flex: 1,
+  minWidth: 0,
+  display: 'flex',
+  alignItems: 'center',
+});
+
+export const infoValueText = style({
+  padding: '6px 8px',
   overflow: 'hidden',
   textOverflow: 'ellipsis',
   whiteSpace: 'nowrap',
-  color: colorVars.grayscale[6],
-  padding: '6px 6px',
 });
 
+/* ── 링크 ── */
 export const infoValueLink = style([
-  interactiveLinkCherry,
+  interactiveLinkCherryFlat,
   {
     display: 'flex',
     alignItems: 'center',
     gap: 4,
-    overflow: 'hidden',
-    padding: '6px 6px',
-    borderRadius: 4,
+    minWidth: 0,
+    padding: '6px 8px',
     textDecoration: 'none',
   },
 ]);
 
+export const infoValueLinkInner = style({
+  transform: 'scale(1)',
+  transformOrigin: 'left center',
+  transition: scaleTransition,
+  display: 'flex',
+  alignItems: 'center',
+  gap: 4,
+  minWidth: 0,
+  selectors: {
+    [`${infoValueLink}:hover &`]: { transform: 'scale(1.05)' },
+    [`${infoValueLink}:active &`]: { transform: 'scale(0.95)' },
+  },
+});
+
+globalStyle(`${infoValueLinkInner} svg`, { flexShrink: 0 });
+
+export const infoValueLinkText = style({
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+  minWidth: 0,
+});

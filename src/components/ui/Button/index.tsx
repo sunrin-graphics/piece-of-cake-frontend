@@ -1,6 +1,6 @@
 import * as s from './styles.css';
-import { colorVars } from '@/styles/theme/colors.css';
 import { interactive } from '@/styles/interactive.css';
+import { colorVars } from '@/styles/theme/colors.css';
 
 import clsx from 'clsx';
 import type React from 'react';
