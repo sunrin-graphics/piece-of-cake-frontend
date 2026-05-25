@@ -15,10 +15,11 @@ interface CreatedInvite {
 export function InviteCreatePage() {
   const [to, setTo] = useState('');
   const [from, setFrom] = useState('');
+  const [code, setCode] = useState('');
   const [created, setCreated] = useState<CreatedInvite | null>(null);
 
   const handleSubmit = () => {
-    if (!to.trim() || !from.trim()) return;
+    if (!to.trim() || !from.trim() || !code.trim()) return;
     setCreated({ to: to.trim(), from: from.trim() });
   };
 
@@ -26,6 +27,7 @@ export function InviteCreatePage() {
     setCreated(null);
     setTo('');
     setFrom('');
+    setCode('');
   };
 
   if (created) {
@@ -82,6 +84,19 @@ export function InviteCreatePage() {
               placeholder='당신의 이름을 적어보세요'
               value={from}
               onChange={(e) => setFrom(e.target.value)}
+            />
+          </VStack>
+
+          <VStack fullWidth spacing={8}>
+            <Typography variant='body.default' color={colorVars.brand.brownie}>
+              Code
+            </Typography>
+            <input
+              type='password'
+              className={styles.inputField}
+              placeholder='졸업생분들의 비밀 코드를 입력해주세요'
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
             />
           </VStack>
 
