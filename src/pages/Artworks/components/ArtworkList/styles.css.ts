@@ -30,9 +30,7 @@ export const row = style({
 
 globalStyle(`${header} + ${row}`, { borderTop: 'none' });
 
-export const ingredientsCell = style({
-  '@media': { [`screen and (max-width: ${BREAKPOINTS.tablet - 1}px)`]: { display: 'none' } },
-});
+export const ingredientsCell = style({ '@media': { [`screen and (max-width: ${BREAKPOINTS.tablet - 1}px)`]: { display: 'none' } } });
 
 export const designersCell = style({});
 

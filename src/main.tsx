@@ -7,6 +7,7 @@ import { ArtworksPage } from '@/pages/Artworks';
 import { HomePage } from '@/pages/Home';
 import { InviteViewPage } from '@/pages/invite/[id]';
 import { InviteCreatePage } from '@/pages/invite/create';
+import { WorkDetailPage } from '@/pages/WorkDetail';
 
 import '@/styles/base.css.ts';
 import '@/styles/reset.css.ts';
@@ -23,6 +24,9 @@ const router = createBrowserRouter([
       },
       {
         path: 'artworks', Component: ArtworksPage,
+      },
+      {
+        path: 'works/:id', Component: WorkDetailPage,
       },
       {
         path: 'about', Component: AboutPage,
