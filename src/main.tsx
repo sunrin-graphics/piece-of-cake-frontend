@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import { RootLayout } from '@/layouts/RootLayout';
 import { AboutPage } from '@/pages/AboutPage';
+import { ArtworksPage } from '@/pages/Artworks';
 import { HomePage } from '@/pages/Home';
 
 import '@/styles/base.css.ts';
@@ -18,6 +19,10 @@ const router = createBrowserRouter([
       {
         index: true,
         Component: HomePage,
+      },
+      {
+        path: 'artworks',
+        Component: ArtworksPage,
       },
       {
         path: 'about',

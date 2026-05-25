@@ -24,6 +24,102 @@ export function HomePage() {
           >선린인터넷고등학교 콘텐츠디자인과
           </Typography>
         </HStack>
+
+        <HStack padding={16}>
+          <Typography
+            color={colorVars.grayscale[100]}
+            variant='title.bigger'
+          >선린인터넷고등학교 콘텐츠디자인과
+          </Typography>
+        </HStack>
+
+        <HStack padding={16}>
+          <Typography
+            color={colorVars.grayscale[100]}
+            variant='title.bigger'
+          >선린인터넷고등학교 콘텐츠디자인과
+          </Typography>
+        </HStack>
+
+        <HStack padding={16}>
+          <Typography
+            color={colorVars.grayscale[100]}
+            variant='title.bigger'
+          >선린인터넷고등학교 콘텐츠디자인과
+          </Typography>
+        </HStack>
+
+        <HStack padding={16}>
+          <Typography
+            color={colorVars.grayscale[100]}
+            variant='title.bigger'
+          >선린인터넷고등학교 콘텐츠디자인과
+          </Typography>
+        </HStack>
+
+        <HStack padding={16}>
+          <Typography
+            color={colorVars.grayscale[100]}
+            variant='title.bigger'
+          >선린인터넷고등학교 콘텐츠디자인과
+          </Typography>
+        </HStack>
+
+        <HStack padding={16}>
+          <Typography
+            color={colorVars.grayscale[100]}
+            variant='title.bigger'
+          >선린인터넷고등학교 콘텐츠디자인과
+          </Typography>
+        </HStack>
+
+        <HStack padding={16}>
+          <Typography
+            color={colorVars.grayscale[100]}
+            variant='title.bigger'
+          >선린인터넷고등학교 콘텐츠디자인과
+          </Typography>
+        </HStack>
+
+        <HStack padding={16}>
+          <Typography
+            color={colorVars.grayscale[100]}
+            variant='title.bigger'
+          >선린인터넷고등학교 콘텐츠디자인과
+          </Typography>
+        </HStack>
+
+        <HStack padding={16}>
+          <Typography
+            color={colorVars.grayscale[100]}
+            variant='title.bigger'
+          >선린인터넷고등학교 콘텐츠디자인과
+          </Typography>
+        </HStack>
+
+        <HStack padding={16}>
+          <Typography
+            color={colorVars.grayscale[100]}
+            variant='title.bigger'
+          >선린인터넷고등학교 콘텐츠디자인과
+          </Typography>
+        </HStack>
+
+        <HStack padding={16}>
+          <Typography
+            color={colorVars.grayscale[100]}
+            variant='title.bigger'
+          >선린인터넷고등학교 콘텐츠디자인과
+          </Typography>
+        </HStack>
+
+        <HStack padding={16}>
+          <Typography
+            color={colorVars.grayscale[100]}
+            variant='title.bigger'
+          >선린인터넷고등학교 콘텐츠디자인과
+          </Typography>
+        </HStack>
       </VStack>
 
       <HStack
