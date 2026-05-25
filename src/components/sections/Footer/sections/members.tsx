@@ -1,4 +1,5 @@
 import { colorVars } from '@/styles/theme/colors.css';
+import { interactive } from '@/styles/interactive.css';
 
 import { Fragment } from 'react';
 import { DStack, HStack, VStack } from '@/components/layout/Stack';
@@ -126,7 +127,13 @@ export function FooterMembers() {
                   href={section.href}
                   rel='noreferrer'
                   target='_blank'
-                  style={{ textDecoration: 'none' }}
+                  className={interactive}
+                  style={{
+                    display: 'inline-flex',
+                    padding: '4px 6px',
+                    borderRadius: 4,
+                    textDecoration: 'none',
+                  }}
                 >
                   <Typography
                     whiteSpace='pre-line'

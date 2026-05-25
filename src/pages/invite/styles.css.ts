@@ -1,5 +1,6 @@
 import { fontFamily } from '@/styles/fonts.css';
 import { colorVars } from '@/styles/theme/colors.css';
+import { interactive } from '@/styles/interactive.css';
 
 import { style } from '@vanilla-extract/css';
 
@@ -21,19 +22,22 @@ export const actionBar = style({
   overflow: 'hidden',
 });
 
-export const actionButton = style({
-  flex: 1,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  gap: 4,
-  padding: '16px 0',
-  cursor: 'pointer',
-  textDecoration: 'none',
-  color: colorVars.brand.brownie,
-  backgroundColor: '#EED583',
-  ':hover': { opacity: 0.7 },
-});
+export const actionButton = style([
+  interactive,
+  {
+    flex: 1,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
+    padding: '16px 0',
+    cursor: 'pointer',
+    textDecoration: 'none',
+    color: colorVars.brand.brownie,
+    backgroundColor: '#EED583',
+    borderRadius: 0,
+  },
+]);
 
 export const inputField = style({
   width: '100%',
@@ -52,28 +56,32 @@ export const inputField = style({
   '::placeholder': { color: colorVars.grayscale[65] },
 });
 
-export const primaryButton = style({
-  width: '100%',
-  padding: 16,
-  backgroundColor: colorVars.brand.cherishCherry,
-  color: colorVars.brand.milkWhite,
-  border: 'none',
-  borderRadius: 12,
-  cursor: 'pointer',
-  textAlign: 'center',
-  ':hover': { opacity: 0.9 },
-});
+export const primaryButton = style([
+  interactive,
+  {
+    width: '100%',
+    padding: 16,
+    backgroundColor: colorVars.brand.cherishCherry,
+    color: colorVars.brand.milkWhite,
+    border: 'none',
+    borderRadius: 12,
+    cursor: 'pointer',
+    textAlign: 'center',
+  },
+]);
 
-export const secondaryButton = style({
-  width: '100%',
-  padding: 16,
-  backgroundColor: colorVars.brand.backWeb,
-  color: colorVars.brand.brownie,
-  borderRadius: 12,
-  cursor: 'pointer',
-  textAlign: 'center',
-  ':hover': { opacity: 0.7 },
-});
+export const secondaryButton = style([
+  interactive,
+  {
+    width: '100%',
+    padding: 16,
+    backgroundColor: colorVars.brand.backWeb,
+    color: colorVars.brand.brownie,
+    borderRadius: 12,
+    cursor: 'pointer',
+    textAlign: 'center',
+  },
+]);
 
 export const previewImage = style({
   width: '66%',

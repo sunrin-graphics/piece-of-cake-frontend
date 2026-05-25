@@ -1,4 +1,5 @@
 import { colorVars } from '@/styles/theme/colors.css';
+import { interactive } from '@/styles/interactive.css';
 
 import { keyframes, style } from '@vanilla-extract/css';
 import { BREAKPOINTS } from '@/components/layout/Stack/utils/breakpoints';
@@ -97,12 +98,16 @@ export const infoValue = style({
   padding: '6px 6px',
 });
 
-export const infoValueLink = style({
-  display: 'flex',
-  alignItems: 'center',
-  gap: 4,
-  overflow: 'hidden',
-  padding: '6px 6px',
-  textDecoration: 'none',
-});
+export const infoValueLink = style([
+  interactive,
+  {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 4,
+    overflow: 'hidden',
+    padding: '6px 6px',
+    borderRadius: 4,
+    textDecoration: 'none',
+  },
+]);
 

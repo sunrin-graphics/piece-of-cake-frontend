@@ -1,5 +1,6 @@
 import * as s from './styles.css';
 import { colorVars } from '@/styles/theme/colors.css';
+import { interactive } from '@/styles/interactive.css';
 
 import clsx from 'clsx';
 import type React from 'react';
@@ -37,6 +38,7 @@ export function Button(props: ButtonProps) {
         background={colorVars.brand.webBack}
         rounded={100}
         spacing={4}
+        className={clsx(!disabled && interactive)}
         padding={{
           left: 20, right: 24, top: 12, bottom: 12,
         }}

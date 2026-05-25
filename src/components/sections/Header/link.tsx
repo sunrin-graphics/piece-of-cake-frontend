@@ -16,7 +16,7 @@ export function HeaderLink(props: HeaderLinkProps) {
   return (
     <NavLink
       to={href}
-      className={({ isActive }) => clsx(!isActive && s.opacity)}
+      className={({ isActive }) => clsx(s.link, !isActive && s.opacity)}
     >
       <Typography
         variant='body.default'

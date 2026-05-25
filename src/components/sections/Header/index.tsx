@@ -24,7 +24,10 @@ export function Header() {
           mobile: [0, 16], desktop: [0, 24], tablet: [0, 20],
         }}
       >
-        <Link to='/'>
+        <Link
+          to='/'
+          className={s.logoLink}
+        >
           <Logo />
         </Link>
 

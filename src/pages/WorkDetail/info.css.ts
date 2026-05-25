@@ -1,4 +1,5 @@
 import { colorVars } from '@/styles/theme/colors.css';
+import { interactive } from '@/styles/interactive.css';
 
 import { globalStyle, style } from '@vanilla-extract/css';
 
@@ -25,9 +26,14 @@ export const tableRow = style({
 
 globalStyle(`${tableHeader} + ${tableRow}`, { borderTop: 'none' });
 
-export const graduateLink = style({
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: 4,
-  textDecoration: 'none',
-});
+export const graduateLink = style([
+  interactive,
+  {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 4,
+    padding: '4px 6px',
+    borderRadius: 4,
+    textDecoration: 'none',
+  },
+]);
