@@ -1,11 +1,11 @@
 import * as s from './page.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
+import { CakeBackground } from '@/components/CakeBackground';
 import { HStack, VStack } from '@/components/layout/Stack';
 import { Footer } from '@/components/sections/Footer';
 import { Header } from '@/components/sections/Header';
 import { Typography } from '@/components/ui/Typography';
-import { CakeBackground } from '@/components/CakeBackground';
 
 const SCROLL_SECTION_COUNT = 300;
 

@@ -12,6 +12,7 @@ type TypographyBaseProps = {
   className?: string;
   children?: ReactNode;
   color?: string;
+  textAlign?: CSSProperties['textAlign'];
   whiteSpace?: CSSProperties['whiteSpace'];
   blendMode?: CSSProperties['mixBlendMode'];
 };

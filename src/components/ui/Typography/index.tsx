@@ -16,6 +16,7 @@ export function Typography({
   className,
   children,
   color,
+  textAlign,
   whiteSpace,
   blendMode,
   style,
@@ -32,6 +33,7 @@ export function Typography({
       style={{
         ...resolveTypographyEffects({
           color,
+          textAlign,
           whiteSpace,
           blendMode,
         }),

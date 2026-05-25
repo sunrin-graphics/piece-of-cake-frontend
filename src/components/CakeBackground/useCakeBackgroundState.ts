@@ -13,10 +13,7 @@ import {
   useViewportWidth,
 } from './useParallaxScroll';
 
-export function useCakeBackgroundState(options?: {
-  trackHeight?: number;
-  parallax?: boolean;
-}) {
+export function useCakeBackgroundState() {
   const scrollY = useParallaxScroll();
   const documentHeight = useDocumentHeight();
   const viewportHeight = useViewportHeight();
@@ -27,8 +24,7 @@ export function useCakeBackgroundState(options?: {
   const leftVisualTileHeight = resolveVisualTileHeight(viewportWidth, LEFT_COLUMN_PATTERN, 'left');
   const rightVisualTileHeight = resolveVisualTileHeight(viewportWidth, RIGHT_COLUMN_PATTERN, 'right');
   const maxFactor = Math.max(PARALLAX.left, PARALLAX.right);
-  const trackHeight = options?.trackHeight
-    ?? ((Math.max(documentHeight - viewportHeight, 0) * maxFactor) + viewportHeight);
+  const trackHeight = (Math.max(documentHeight - viewportHeight, 0) * maxFactor) + viewportHeight;
 
   const leftRepeatCount = Math.max(4,
     Math.ceil(trackHeight / leftVisualTileHeight) + 2);
@@ -37,7 +33,7 @@ export function useCakeBackgroundState(options?: {
     Math.ceil(trackHeight / rightVisualTileHeight) + 2);
 
   return {
-    scrollY: options?.parallax === false ? 0 : scrollY,
+    scrollY,
     scale,
     leftRepeatCount,
     rightRepeatCount,

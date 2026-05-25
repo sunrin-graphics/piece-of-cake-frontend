@@ -1,6 +1,5 @@
 import * as s from './styles.css';
 
-import { type CSSProperties, type ReactNode, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { joinClassNames } from '@/components/layout/Stack/utils/joinClassNames';
 import {
@@ -13,7 +12,6 @@ import {
   RIGHT_COLUMN_PATTERN,
 } from './config';
 import { useCakeBackgroundState } from './useCakeBackgroundState';
-import { useElementHeight } from './useElementHeight';
 
 function CakeColumn({
   pattern,
@@ -92,15 +90,7 @@ function CakeColumn({
   );
 }
 
-function CakeBackgroundLayer({
-  className,
-  trackHeight,
-  parallax = true,
-}: {
-  className?: string;
-  trackHeight?: number;
-  parallax?: boolean;
-}) {
+function CakeBackgroundLayer({ className }: { className?: string }) {
   const {
     scrollY,
     scale,
@@ -108,7 +98,7 @@ function CakeBackgroundLayer({
     rightRepeatCount,
     leftTileHeight,
     rightTileHeight,
-  } = useCakeBackgroundState({ trackHeight, parallax });
+  } = useCakeBackgroundState();
 
   return (
     <div
@@ -139,96 +129,16 @@ function CakeBackgroundLayer({
 }
 
 type CakeBackgroundProps = {
-  /** viewport fixed layer (portal) vs contained in parent */
-  fixed?: boolean;
-  /** fixed layer cake start offset (px) */
-  offsetTop?: number;
-  trackHeight?: number;
-  parallax?: boolean;
   className?: string;
 };
 
-export function CakeBackground({
-  fixed = true,
-  offsetTop = 0,
-  trackHeight,
-  parallax,
-  className,
-}: CakeBackgroundProps) {
-  const enableParallax = parallax ?? fixed;
-
-  const layer = (
+export function CakeBackground({ className }: CakeBackgroundProps) {
+  return createPortal((
     <div
       aria-hidden
-      className={joinClassNames(fixed ? s.fixed : s.contained, className)}
+      className={joinClassNames(s.fixed, className)}
     >
-      <div
-        className={s.layerWrap}
-        style={fixed && offsetTop > 0 ? { top: offsetTop } : undefined}
-      >
-        <CakeBackgroundLayer
-          trackHeight={fixed ? undefined : trackHeight}
-          parallax={enableParallax}
-          className={s.layer}
-        />
-      </div>
+      <CakeBackgroundLayer className={s.layer} />
     </div>
-  );
-
-  if (fixed) {
-    return createPortal(layer, document.body);
-  }
-
-  return layer;
-}
-
-type HeroBackgroundProps = {
-  children: ReactNode;
-  rounded?: number;
-  overlay?: string;
-  minHeight?: number | string;
-  className?: string;
-  style?: CSSProperties;
-};
-
-export function HeroBackground({
-  children,
-  rounded = 24,
-  overlay,
-  minHeight,
-  className,
-  style,
-}: HeroBackgroundProps) {
-  const frameRef = useRef<HTMLDivElement>(null);
-  const frameHeight = useElementHeight(frameRef);
-
-  return (
-    <div
-      ref={frameRef}
-      className={joinClassNames(s.heroFrame, className)}
-      style={{
-        borderRadius: rounded,
-        clipPath: `inset(0 round ${rounded}px)`,
-        minHeight,
-        ...style,
-      }}
-    >
-      <CakeBackground
-        fixed={false}
-        trackHeight={frameHeight}
-        parallax={false}
-      />
-
-      {overlay != null && (
-        <div
-          className={s.heroTint}
-          style={{ backgroundColor: overlay }}
-        />
-      )}
-
-      <div className={s.heroContent}>
-        {children}
-      </div>
-    </div>
-  );
+  ), document.body);
 }
