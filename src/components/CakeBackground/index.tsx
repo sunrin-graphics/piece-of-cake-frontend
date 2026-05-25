@@ -21,7 +21,6 @@ function CakeColumn({
   scale,
   tileHeight,
   parallax,
-  parallaxScrollOffset,
 }: {
   pattern: CakePlacement[];
   align: 'left' | 'right';
@@ -30,7 +29,6 @@ function CakeColumn({
   scale: number;
   tileHeight: number;
   parallax: boolean;
-  parallaxScrollOffset?: number;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef(new Map<string, HTMLDivElement>);
@@ -43,24 +41,12 @@ function CakeColumn({
     applyTransforms(parallax ? scrollYRef.current : 0, scale);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    scale, parallax, parallaxScrollOffset,
-  ]);
-
-  function resolveScrollY(scrollY: number) {
-    if (!parallax) return 0;
-
-    if (parallaxScrollOffset == null) return scrollY;
-
-    return Math.max(0, scrollY - parallaxScrollOffset);
-  }
+  }, [scale, parallax]);
 
   function applyTransforms(scrollY: number, currentScale: number) {
-    const effectiveScrollY = resolveScrollY(scrollY);
-
     if (trackRef.current) {
       trackRef.current.style.transform = parallax
-        ? `translate3d(0, ${(-effectiveScrollY * parallaxFactor) / currentScale}px, 0)`
+        ? `translate3d(0, ${(-scrollY * parallaxFactor) / currentScale}px, 0)`
         : 'none';
     }
 
@@ -74,7 +60,7 @@ function CakeColumn({
         const factor = placement.parallaxFactor;
 
         const extraY = parallax
-          ? (-effectiveScrollY * (factor - parallaxFactor)) / currentScale
+          ? (-scrollY * (factor - parallaxFactor)) / currentScale
           : 0;
 
         el.style.transform = extraY === 0 ? 'none' : `translateY(${extraY}px)`;
@@ -169,16 +155,14 @@ function CakeColumn({
 
 function CakeBackgroundLayer({
   className,
-  clipTop,
   fillHeight,
   parallax = true,
-  parallaxScrollOffset,
+  style,
 }: {
   className?: string;
-  clipTop?: number;
   fillHeight?: number;
   parallax?: boolean;
-  parallaxScrollOffset?: number;
+  style?: React.CSSProperties;
 }) {
   const {
     scale,
@@ -189,17 +173,14 @@ function CakeBackgroundLayer({
     leftTileHeight,
     rightTileHeight,
   } = useCakeBackgroundState({
-    fillHeight,
-    parallax,
+    fillHeight, parallax,
   });
 
   return (
     <div
       aria-hidden
       className={className}
-      style={clipTop != null && clipTop > 0
-        ? { clipPath: `inset(${clipTop}px 0 0 0)` }
-        : undefined}
+      style={style}
     >
       <CakeColumn
         pattern={leftPattern}
@@ -209,7 +190,6 @@ function CakeBackgroundLayer({
         scale={scale}
         tileHeight={leftTileHeight}
         parallax={parallax}
-        parallaxScrollOffset={parallaxScrollOffset}
       />
 
       <CakeColumn
@@ -220,7 +200,6 @@ function CakeBackgroundLayer({
         scale={scale}
         tileHeight={rightTileHeight}
         parallax={parallax}
-        parallaxScrollOffset={parallaxScrollOffset}
       />
     </div>
   );
@@ -228,24 +207,18 @@ function CakeBackgroundLayer({
 
 type CakeBackgroundProps = {
   className?: string;
-
-  /** viewport 기준 Hero 박스 하단 — 이 위쪽 케이크는 clip */
-  clipTop?: number;
   fillHeight?: number;
   parallax?: boolean;
-
-  /** document 기준 Hero 박스 하단 — 이 스크롤 전까지 패럴랙스 0 */
-  parallaxScrollOffset?: number;
   placement?: 'absolute' | 'fixed';
+  topOffset?: number;
 };
 
 export function CakeBackground({
   className,
-  clipTop,
   fillHeight,
   parallax = true,
-  parallaxScrollOffset,
   placement = 'fixed',
+  topOffset,
 }: CakeBackgroundProps) {
   const content = (
     <div
@@ -254,10 +227,11 @@ export function CakeBackground({
     >
       <CakeBackgroundLayer
         className={s.layer}
-        clipTop={clipTop}
         fillHeight={fillHeight}
         parallax={parallax}
-        parallaxScrollOffset={parallaxScrollOffset}
+        style={topOffset != null && topOffset > 0
+          ? { paddingTop: topOffset }
+          : undefined}
       />
     </div>
   );

@@ -24,9 +24,10 @@ export function useCakeBackgroundState(options: UseCakeBackgroundStateOptions = 
   const rightTileHeight = resolvePatternTileHeight(rightPattern, 'right');
   const leftVisualTileHeight = resolveVisualTileHeight(viewportWidth, leftPattern, 'left');
   const rightVisualTileHeight = resolveVisualTileHeight(viewportWidth, rightPattern, 'right');
+  const maxFactor = Math.max(PARALLAX.left, PARALLAX.right);
 
   const trackHeight = parallax
-    ? (Math.max(documentHeight - viewportHeight, 0) * Math.max(PARALLAX.left, PARALLAX.right)) + viewportHeight
+    ? (Math.max(documentHeight - viewportHeight, 0) * maxFactor) + viewportHeight
     : Math.max(fillHeight ?? viewportHeight, viewportHeight);
 
   const leftRepeatCount = Math.max(parallax ? 4 : 2,

@@ -2,6 +2,11 @@ import { colorVars } from '@/styles/theme/colors.css';
 
 import { style } from '@vanilla-extract/css';
 
+export const heroWrapper = style({
+  width: '100%',
+  padding: 16,
+});
+
 export const hero = style({
   position: 'relative',
   width: '100%',
@@ -19,9 +24,7 @@ export const heroOverlay = style({
   pointerEvents: 'none',
 });
 
-export const heroCake = style({
-  zIndex: 0,
-});
+export const heroCake = style({ zIndex: 0 });
 
 export const heroContent = style({
   position: 'relative',

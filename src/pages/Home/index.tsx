@@ -8,14 +8,14 @@ import { Header } from '@/components/sections/Header';
 import { HomeExhibitionDescription, HomeHero, HomeThanks } from '@/pages/Home/sections';
 
 export function HomePage() {
-  const { clipTop, targetRef: heroBoxRef } = useHomeCakeBackgroundBounds();
+  const { topOffset, targetRef: heroBoxRef } = useHomeCakeBackgroundBounds();
 
   return (
     <VStack
       fullWidth
       className={s.page}
     >
-      <CakeBackground clipTop={clipTop} />
+      <CakeBackground topOffset={topOffset} />
 
       <VStack
         fullWidth

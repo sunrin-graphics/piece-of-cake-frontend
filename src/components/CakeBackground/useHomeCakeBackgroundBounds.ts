@@ -6,20 +6,17 @@ import {
   useState,
 } from 'react';
 
-/** 홈 Hero 박스 하단 기준 — 그 위쪽 케이크는 clip으로만 숨김 */
 export function useHomeCakeBackgroundBounds() {
   const elementRef = useRef<HTMLElement | null>(null);
   const [targetElement, setTargetElement] = useState<HTMLElement | null>(null);
-  const [clipTop, setClipTop] = useState(0);
+  const [topOffset, setTopOffset] = useState(0);
 
   const measure = useCallback(() => {
-    const element = elementRef.current;
+    const el = elementRef.current;
 
-    if (!element) return;
+    if (!el) return;
 
-    const rect = element.getBoundingClientRect();
-
-    setClipTop(Math.max(0, rect.bottom));
+    setTopOffset(Math.max(0, el.getBoundingClientRect().bottom));
   }, []);
 
   const targetRef = useCallback((element: HTMLElement | null) => {
@@ -27,39 +24,32 @@ export function useHomeCakeBackgroundBounds() {
 
     setTargetElement(element);
 
-    if (element) {
-      measure();
-    }
+    if (element) measure();
   }, [measure]);
 
   useEffect(() => {
-    const handleResize = () => measure();
+    const onResize = () => measure();
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', onResize);
 
     if (!targetElement) {
-      return () => {
-        window.removeEventListener('resize', handleResize);
-      };
+      return () => window.removeEventListener('resize', onResize);
     }
 
-    const observer = new ResizeObserver(() => measure());
+    const observer = new ResizeObserver(onResize);
 
     observer.observe(targetElement);
 
     return () => {
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('resize', onResize);
 
       observer.disconnect();
     };
   }, [measure, targetElement]);
 
-  useLenis(() => {
-    measure();
-  });
+  useLenis(() => measure());
 
   return {
-    clipTop,
-    targetRef,
+    topOffset, targetRef,
   };
 }

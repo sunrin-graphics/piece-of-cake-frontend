@@ -13,14 +13,11 @@ export function HomeHero({ boxRef }: {
   boxRef?: (element: HTMLDivElement | null) => void;
 }) {
   return (
-    <HStack
-      fullWidth
-      padding={16}
+    <div
+      ref={boxRef}
+      className={s.heroWrapper}
     >
-      <div
-        ref={boxRef}
-        className={s.hero}
-      >
+      <div className={s.hero}>
         <CakeBackground
           className={s.heroCake}
           fillHeight={640}
@@ -80,6 +77,6 @@ export function HomeHero({ boxRef }: {
           </HStack>
         </VStack>
       </div>
-    </HStack>
+    </div>
   );
 }
