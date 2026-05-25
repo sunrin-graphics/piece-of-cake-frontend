@@ -7,11 +7,12 @@ import { Header } from '@/components/sections/Header';
 import { Typography } from '@/components/ui/Typography';
 import { ArtworksBackground } from '@/pages/Artworks/background';
 
+const SCROLL_SECTION_COUNT = 300;
+
 export function ArtworksPage() {
   return (
     <VStack
       fullWidth
-      background='#2F1611'
       className={s.page}
     >
       <ArtworksBackground />
@@ -26,109 +27,18 @@ export function ArtworksPage() {
           fullWidth
           spacing={16}
         >
-          <HStack padding={16}>
-            <Typography
-              color={colorVars.grayscale[100]}
-              variant='title.bigger'
-            >선린인터넷고등학교 콘텐츠디자인과
-            </Typography>
-          </HStack>
-
-          <HStack padding={16}>
-            <Typography
-              color={colorVars.grayscale[100]}
-              variant='title.bigger'
-            >선린인터넷고등학교 콘텐츠디자인과
-            </Typography>
-          </HStack>
-
-          <HStack padding={16}>
-            <Typography
-              color={colorVars.grayscale[100]}
-              variant='title.bigger'
-            >선린인터넷고등학교 콘텐츠디자인과
-            </Typography>
-          </HStack>
-
-          <HStack padding={16}>
-            <Typography
-              color={colorVars.grayscale[100]}
-              variant='title.bigger'
-            >선린인터넷고등학교 콘텐츠디자인과
-            </Typography>
-          </HStack>
-
-          <HStack padding={16}>
-            <Typography
-              color={colorVars.grayscale[100]}
-              variant='title.bigger'
-            >선린인터넷고등학교 콘텐츠디자인과
-            </Typography>
-          </HStack>
-
-          <HStack padding={16}>
-            <Typography
-              color={colorVars.grayscale[100]}
-              variant='title.bigger'
-            >선린인터넷고등학교 콘텐츠디자인과
-            </Typography>
-          </HStack>
-
-          <HStack padding={16}>
-            <Typography
-              color={colorVars.grayscale[100]}
-              variant='title.bigger'
-            >선린인터넷고등학교 콘텐츠디자인과
-            </Typography>
-          </HStack>
-
-          <HStack padding={16}>
-            <Typography
-              color={colorVars.grayscale[100]}
-              variant='title.bigger'
-            >선린인터넷고등학교 콘텐츠디자인과
-            </Typography>
-          </HStack>
-
-          <HStack padding={16}>
-            <Typography
-              color={colorVars.grayscale[100]}
-              variant='title.bigger'
-            >선린인터넷고등학교 콘텐츠디자인과
-            </Typography>
-          </HStack>
-
-          <HStack padding={16}>
-            <Typography
-              color={colorVars.grayscale[100]}
-              variant='title.bigger'
-            >선린인터넷고등학교 콘텐츠디자인과
-            </Typography>
-          </HStack>
-
-          <HStack padding={16}>
-            <Typography
-              color={colorVars.grayscale[100]}
-              variant='title.bigger'
-            >선린인터넷고등학교 콘텐츠디자인과
-            </Typography>
-          </HStack>
-
-          <HStack padding={16}>
-            <Typography
-              color={colorVars.grayscale[100]}
-              variant='title.bigger'
-            >선린인터넷고등학교 콘텐츠디자인과
-            </Typography>
-          </HStack>
-
-          <HStack padding={16}>
-            <Typography
-              color={colorVars.grayscale[100]}
-              variant='title.bigger'
-            >선린인터넷고등학교 콘텐츠디자인과
-            </Typography>
-          </HStack>
+          {Array.from({ length: SCROLL_SECTION_COUNT }, (_, index) => (
+            <HStack
+              key={index}
+              padding={16}
+            >
+              <Typography
+                color={colorVars.grayscale[100]}
+                variant='title.bigger'
+              >선린인터넷고등학교 콘텐츠디자인과
+              </Typography>
+            </HStack>
+          ))}
         </VStack>
 
         <HStack

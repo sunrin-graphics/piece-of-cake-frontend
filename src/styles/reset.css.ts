@@ -46,4 +46,8 @@ resetStyle('ul, ol', { listStyle: 'none' });
 
 resetStyle('p, h1, h2, h3, h4, h5, h6', { overflowWrap: 'break-word' });
 
-resetStyle('#root', { isolation: 'isolate' });
+resetStyle('#root', {
+  isolation: 'isolate',
+  position: 'relative',
+  zIndex: 1,
+});

@@ -6,48 +6,323 @@ import Cake04 from '@/assets/images/cake04.svg?react';
 
 export type CakeIcon = FC<SVGProps<SVGSVGElement>>;
 
+const CAKE_VIEWBOX = new Map<CakeIcon, {
+  width: number; height: number;
+}>([
+  [
+    Cake01, {
+      width: 939, height: 842,
+    },
+  ],
+  [
+    Cake02, {
+      width: 454, height: 541,
+    },
+  ],
+  [
+    Cake03, {
+      width: 321, height: 232,
+    },
+  ],
+  [
+    Cake04, {
+      width: 414, height: 300,
+    },
+  ],
+]);
+
 export type CakePlacement = {
   id: string;
   Cake: CakeIcon;
-  width: number;
-  top: number;
-  x: number;
+  widthPercent: number;
+  topPercent: number;
+  xPercent: number;
   rotate: number;
+  flip?: boolean;
+  offsetTopPercent?: number;
 };
 
-export const TILE_HEIGHT = 800;
+export function resolveCakeInnerTransform(options: {
+  offsetTopPercent?: number;
+  flip?: boolean;
+}) {
+  const transforms: string[] = [];
+
+  if (options.offsetTopPercent != null) {
+    transforms.push(`translateY(${options.offsetTopPercent}%)`);
+  }
+
+  if (options.flip) {
+    transforms.push('scaleX(-1)');
+  }
+
+  return transforms.length > 0 ? transforms.join(' ') : undefined;
+}
+
+export const TILE_HEIGHT_VH = 80;
+
+/** Figma 기준 뷰포트 — 이 좌표계 안에서 % 배치 후 컬럼 너비에 맞춰 균일 scale */
+export const DESIGN_VIEWPORT = {
+  width: 1440,
+  height: 900,
+} as const;
+
+export const DESIGN_COLUMN_WIDTH = DESIGN_VIEWPORT.width / 2;
+export const DESIGN_TILE_HEIGHT = DESIGN_VIEWPORT.height * (TILE_HEIGHT_VH / 100);
+
+export function resolvePercent(value: number) {
+  return `${value}%`;
+}
+
+export function resolveColumnScale(viewportWidth: number) {
+  return (viewportWidth * 0.5) / DESIGN_COLUMN_WIDTH;
+}
+
+function resolveRotatedMaxYFromTopLeft(width: number, height: number, rotateDeg: number) {
+  const rad = rotateDeg * (Math.PI / 180);
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+
+  const corners = [
+    {
+      x: 0, y: 0,
+    },
+    {
+      x: width, y: 0,
+    },
+    {
+      x: width, y: height,
+    },
+    {
+      x: 0, y: height,
+    },
+  ];
+
+  return Math.max(...corners.map(({ x, y }) => (y * cos) - (x * sin)));
+}
+
+function resolveRotatedMaxYFromTopRight(width: number, height: number, rotateDeg: number) {
+  const rad = rotateDeg * (Math.PI / 180);
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+
+  const corners = [
+    {
+      x: 0, y: 0,
+    },
+    {
+      x: width, y: 0,
+    },
+    {
+      x: width, y: height,
+    },
+    {
+      x: 0, y: height,
+    },
+  ];
+
+  return Math.max(...corners.map(({ x, y }) => (y * cos) - ((x - width) * sin)));
+}
+
+function resolveRotatedMinYFromTopLeft(width: number, height: number, rotateDeg: number) {
+  const rad = rotateDeg * (Math.PI / 180);
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+
+  const corners = [
+    {
+      x: 0,
+      y: 0,
+    },
+    {
+      x: width,
+      y: 0,
+    },
+    {
+      x: width,
+      y: height,
+    },
+    {
+      x: 0,
+      y: height,
+    },
+  ];
+
+  return Math.min(...corners.map(({ x, y }) => (y * cos) - (x * sin)));
+}
+
+function resolveRotatedMinYFromTopRight(width: number, height: number, rotateDeg: number) {
+  const rad = rotateDeg * (Math.PI / 180);
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+
+  const corners = [
+    {
+      x: 0,
+      y: 0,
+    },
+    {
+      x: width,
+      y: 0,
+    },
+    {
+      x: width,
+      y: height,
+    },
+    {
+      x: 0,
+      y: height,
+    },
+  ];
+
+  return Math.min(...corners.map(({ x, y }) => (y * cos) - ((x - width) * sin)));
+}
+
+function resolveCakeDimensions(placement: CakePlacement) {
+  const viewBox = CAKE_VIEWBOX.get(placement.Cake);
+
+  if (viewBox == null) {
+    return null;
+  }
+
+  const width = (placement.widthPercent / 100) * DESIGN_COLUMN_WIDTH;
+  const height = width * (viewBox.height / viewBox.width);
+
+  return {
+    width,
+    height,
+  };
+}
+
+export function resolvePlacementTop(topPercent: number) {
+  return (topPercent / 100) * DESIGN_TILE_HEIGHT;
+}
+
+function resolvePlacementBottom(placement: CakePlacement,
+  align: 'left' | 'right') {
+  const dimensions = resolveCakeDimensions(placement);
+
+  if (dimensions == null) {
+    return 0;
+  }
+
+  const { width, height } = dimensions;
+  const top = resolvePlacementTop(placement.topPercent);
+
+  const rotatedMaxY = align === 'left'
+    ? resolveRotatedMaxYFromTopLeft(width, height, placement.rotate)
+    : resolveRotatedMaxYFromTopRight(width, height, placement.rotate);
+
+  const offsetY = placement.offsetTopPercent != null
+    ? (placement.offsetTopPercent / 100) * height
+    : 0;
+
+  return top + rotatedMaxY + Math.max(0, offsetY);
+}
+
+function resolvePlacementTopOverflow(placement: CakePlacement,
+  align: 'left' | 'right') {
+  const dimensions = resolveCakeDimensions(placement);
+
+  if (dimensions == null) {
+    return 0;
+  }
+
+  const { width, height } = dimensions;
+  const top = resolvePlacementTop(placement.topPercent);
+
+  const rotatedMinY = align === 'left'
+    ? resolveRotatedMinYFromTopLeft(width, height, placement.rotate)
+    : resolveRotatedMinYFromTopRight(width, height, placement.rotate);
+
+  const offsetY = placement.offsetTopPercent != null
+    ? (placement.offsetTopPercent / 100) * height
+    : 0;
+
+  const visualTop = top + rotatedMinY + offsetY;
+
+  return Math.max(0, -visualTop);
+}
+
+/** 패턴 케이크가 모두 들어간 뒤 다음 타일이 시작되도록 타일 높이 계산 */
+export function resolvePatternTileHeight(pattern: CakePlacement[],
+  align: 'left' | 'right') {
+  const maxBottom = pattern.reduce((max, placement) => {
+    return Math.max(max, resolvePlacementBottom(placement, align));
+  }, DESIGN_TILE_HEIGHT);
+
+  const topOverflow = pattern.reduce((max, placement) => {
+    return Math.max(max, resolvePlacementTopOverflow(placement, align));
+  }, 0);
+
+  return Math.max(DESIGN_TILE_HEIGHT, maxBottom + topOverflow);
+}
+
+export function resolveVisualTileHeight(viewportWidth: number, pattern: CakePlacement[], align: 'left' | 'right') {
+  return resolvePatternTileHeight(pattern, align) * resolveColumnScale(viewportWidth);
+}
 
 export const LEFT_COLUMN_PATTERN: CakePlacement[] = [
   {
-    id: 'left-1', Cake: Cake01, width: 260, top: 20, x: -72, rotate: -18,
+    id: 'left-1', Cake: Cake01, widthPercent: 70, topPercent: 0, xPercent: -24, rotate: -8, offsetTopPercent: -12,
   },
   {
-    id: 'left-2', Cake: Cake03, width: 128, top: 280, x: 72, rotate: 14,
+    id: 'left-2', Cake: Cake01, widthPercent: 30, topPercent: 68, xPercent: 36, rotate: -140, flip: true,
   },
   {
-    id: 'left-3', Cake: Cake02, width: 220, top: 480, x: -32, rotate: -10,
+    id: 'left-3', Cake: Cake03, widthPercent: 20, topPercent: 44, xPercent: -8, rotate: 30, flip: true,
   },
   {
-    id: 'left-4', Cake: Cake04, width: 148, top: 660, x: 40, rotate: 20,
+    id: 'left-4', Cake: Cake04, widthPercent: 32, topPercent: 60, xPercent: -8, rotate: 24, flip: true,
+  },
+  {
+    id: 'left-5', Cake: Cake01, widthPercent: 28, topPercent: 100, xPercent: -12, rotate: -4,
+  },
+  {
+    id: 'left-6', Cake: Cake04, widthPercent: 32, topPercent: 130, xPercent: -16, rotate: -24, flip: true,
+  },
+  {
+    id: 'left-7', Cake: Cake02, widthPercent: 32, topPercent: 146, xPercent: 8, rotate: 28, flip: true,
+  },
+  {
+    id: 'left-8', Cake: Cake03, widthPercent: 24, topPercent: 184, xPercent: 0, rotate: 28, flip: true,
+  },
+  {
+    id: 'left-9', Cake: Cake04, widthPercent: 28, topPercent: 208, xPercent: -16, rotate: -16, flip: true,
   },
 ];
 
 export const RIGHT_COLUMN_PATTERN: CakePlacement[] = [
   {
-    id: 'right-1', Cake: Cake02, width: 240, top: 80, x: 64, rotate: 12,
+    id: 'right-1', Cake: Cake04, widthPercent: 30, topPercent: 10, xPercent: -12, rotate: 16,
   },
   {
-    id: 'right-2', Cake: Cake01, width: 200, top: 320, x: -24, rotate: -16,
+    id: 'right-2', Cake: Cake02, widthPercent: 28, topPercent: 20, xPercent: 8, rotate: -36,
   },
   {
-    id: 'right-3', Cake: Cake04, width: 120, top: 520, x: 80, rotate: 8,
+    id: 'right-3', Cake: Cake03, widthPercent: 20, topPercent: 52, xPercent:0, rotate: -36,
   },
   {
-    id: 'right-4', Cake: Cake03, width: 96, top: 700, x: 12, rotate: -22,
+    id: 'right-4', Cake: Cake04, widthPercent: 16, topPercent: 72, xPercent: -6, rotate: 4,
+  },
+  {
+    id: 'right-5', Cake: Cake01, widthPercent: 36, topPercent: 86, xPercent: -12, rotate: 8, flip: true,
+  },
+  {
+    id: 'right-6', Cake: Cake01, widthPercent: 24, topPercent: 140, xPercent: 20, rotate: 132,
+  },
+  {
+    id: 'right-7', Cake: Cake03, widthPercent: 20, topPercent: 128, xPercent: -6, rotate: -28,
+  },
+  {
+    id: 'right-8', Cake: Cake04, widthPercent: 24, topPercent: 150, xPercent: -4, rotate: -28,
+  },
+  {
+    id: 'right-9', Cake: Cake01, widthPercent: 24, topPercent: 186, xPercent: -10, rotate: 8, flip: true,
   },
 ];
 
 export const PARALLAX = {
-  left: 0.1,
+  left: 0.45,
   right: 0.55,
 } as const;

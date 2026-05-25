@@ -38,7 +38,7 @@ export function useDocumentHeight() {
 }
 
 export function useViewportHeight() {
-  const [height, setHeight] = useState(0);
+  const [height, setHeight] = useState(() => typeof window === 'undefined' ? 0 : window.innerHeight);
 
   useEffect(() => {
     const update = () => {
@@ -55,4 +55,24 @@ export function useViewportHeight() {
   }, []);
 
   return height;
+}
+
+export function useViewportWidth() {
+  const [width, setWidth] = useState(() => typeof window === 'undefined' ? 0 : window.innerWidth);
+
+  useEffect(() => {
+    const update = () => {
+      setWidth(window.innerWidth);
+    };
+
+    update();
+
+    window.addEventListener('resize', update);
+
+    return () => {
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+
+  return width;
 }
