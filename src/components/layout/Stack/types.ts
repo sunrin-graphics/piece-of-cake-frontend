@@ -1,10 +1,22 @@
 import type { ComponentPropsWithoutRef } from 'react';
+import type { BrandColor, GrayscaleScale } from '@/styles/theme/palette';
 
 export type Breakpoint = 'mobile' | 'tablet' | 'desktop';
 
 export type Responsive<T> =
   | T |
   Partial<Record<Breakpoint, T>>;
+
+export type StackBackgroundValue =
+  | string
+  | {
+    grayscale: GrayscaleScale;
+  }
+  | {
+    brand: BrandColor;
+  };
+
+export type StackBackground = Responsive<StackBackgroundValue>;
 
 export type FlexPosition =
   | 'center' |
@@ -30,16 +42,15 @@ export type PaddingValue =
   [number, number, number, number] |
   PaddingSides;
 
-export type SizeMode = 'fit' | 'full';
-
 export interface StackProps extends ComponentPropsWithoutRef<'div'> {
   direction?: Responsive<StackDirection>;
   justify?: Responsive<FlexPosition>;
   align?: Responsive<FlexPosition>;
-  fullWidth?: Responsive<SizeMode>;
-  fullHeight?: Responsive<SizeMode>;
+  fullWidth?: Responsive<boolean>;
+  fullHeight?: Responsive<boolean>;
   padding?: Responsive<PaddingValue>;
   spacing?: Responsive<number>;
+  background?: StackBackground;
   className?: string;
   children?: React.ReactNode;
 }

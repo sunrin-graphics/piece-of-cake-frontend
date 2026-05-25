@@ -1,0 +1,52 @@
+import * as s from './styles.css';
+import { colorVars } from '@/styles/theme/colors.css';
+
+import { DStack, HStack, VStack } from '@/components/layout/Stack';
+import { FooterCopyright, FooterMembers } from '@/components/ui/Footer/sections';
+import { Separator } from '@/components/ui/Separator';
+import Label from './assets/label.svg?react';
+
+export function Footer() {
+  return (
+    <VStack
+      fullWidth
+      background={colorVars.static.white}
+      className={s.base}
+    >
+      <DStack
+        fullWidth
+        direction={{
+          desktop: 'horizontal', mobile: 'vertical', tablet: 'vertical',
+        }}
+      >
+        <FooterCopyright />
+
+        <Separator
+          color={colorVars.static.black}
+          direction={{
+            desktop: 'vertical',
+            tablet: 'horizontal',
+            mobile: 'horizontal',
+          }}
+        />
+
+        <FooterMembers />
+      </DStack>
+
+      <Separator
+        color={colorVars.static.black}
+        direction='horizontal'
+      />
+
+      <HStack
+        fullWidth
+        padding={16}
+      >
+        <Label
+          aria-label='Piece of Cake'
+          role='img'
+        />
+      </HStack>
+    </VStack>
+  );
+}

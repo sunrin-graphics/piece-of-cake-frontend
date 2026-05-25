@@ -1,0 +1,20 @@
+import type {
+  ComponentPropsWithoutRef,
+  CSSProperties,
+  ElementType,
+  ReactNode,
+} from 'react';
+import type { TypographyVariant } from './config';
+
+type TypographyBaseProps = {
+  as?: ElementType;
+  className?: string;
+  children?: ReactNode;
+  color?: string;
+  whiteSpace?: CSSProperties['whiteSpace'];
+};
+
+export type TypographyProps = TypographyBaseProps &
+  Omit<ComponentPropsWithoutRef<'span'>, keyof TypographyBaseProps> & {
+    variant: TypographyVariant;
+  };

@@ -8,10 +8,11 @@ export function Stack({
   direction = 'vertical',
   justify = 'start',
   align = 'start',
-  fullWidth = 'fit',
-  fullHeight = 'fit',
+  fullWidth = false,
+  fullHeight = false,
   padding,
   spacing,
+  background,
   className,
   style,
   children,
@@ -27,6 +28,7 @@ export function Stack({
     fullHeight,
     padding,
     spacing,
+    background,
   }, breakpoint);
 
   return (

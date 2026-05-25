@@ -3,8 +3,8 @@ import { VStack } from '@/components/layout/Stack';
 export function AboutPage() {
   return (
     <VStack
+      fullWidth
       align='center'
-      fullWidth='full'
       justify='center'
       padding={24}
       spacing={16}

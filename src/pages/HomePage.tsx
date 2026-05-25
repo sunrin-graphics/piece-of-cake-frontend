@@ -1,10 +1,11 @@
 import { DStack, HStack, VStack } from '@/components/layout/Stack';
+import { Footer } from '@/components/ui/Footer';
 
 export function HomePage() {
   return (
     <VStack
       align='center'
-      fullWidth='full'
+      fullWidth
       justify='center'
       padding={{
         mobile: 16, desktop: 32,
@@ -22,7 +23,7 @@ export function HomePage() {
       </HStack>
 
       <DStack
-        fullWidth='full'
+        fullWidth
         justify='between'
         padding={[12, 24]}
         spacing={{
@@ -33,6 +34,8 @@ export function HomePage() {
         <span>Item B</span>
         <span>Item C</span>
       </DStack>
+
+      <Footer />
     </VStack>
   );
 }

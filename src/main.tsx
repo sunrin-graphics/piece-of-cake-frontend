@@ -7,6 +7,8 @@ import { HomePage } from '@/pages/HomePage';
 
 import '@/styles/base.css.ts';
 import '@/styles/reset.css.ts';
+import '@/styles/theme/colors.css.ts';
+import '@/styles/theme/typography.css.ts';
 
 const router = createBrowserRouter([
   {

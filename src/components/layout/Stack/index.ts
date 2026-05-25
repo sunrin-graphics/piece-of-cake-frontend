@@ -18,7 +18,8 @@ export type {
   Responsive,
   PaddingValue,
   FlexPosition,
-  SizeMode,
   StackDirection,
   Breakpoint,
+  StackBackground,
+  StackBackgroundValue,
 } from './types';

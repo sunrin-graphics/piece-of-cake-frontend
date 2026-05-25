@@ -4,9 +4,10 @@ import type {
   FlexPosition,
   PaddingValue,
   Responsive,
-  SizeMode,
+  StackBackgroundValue,
   StackDirection,
 } from '../types';
+import { resolveBackground } from './resolveBackground';
 import { resolveAlign, resolveJustify } from './resolveFlexAlignment';
 import { resolvePadding } from './resolvePadding';
 import { resolveResponsive } from './resolveResponsive';
@@ -16,10 +17,11 @@ export interface StackStyleProps {
   direction?: Responsive<StackDirection>;
   justify?: Responsive<FlexPosition>;
   align?: Responsive<FlexPosition>;
-  fullWidth?: Responsive<SizeMode>;
-  fullHeight?: Responsive<SizeMode>;
+  fullWidth?: Responsive<boolean>;
+  fullHeight?: Responsive<boolean>;
   padding?: Responsive<PaddingValue>;
   spacing?: Responsive<number>;
+  background?: Responsive<StackBackgroundValue>;
 }
 
 export function buildStackStyle(props: StackStyleProps,
@@ -27,10 +29,11 @@ export function buildStackStyle(props: StackStyleProps,
   const direction = resolveResponsive(props.direction, breakpoint) ?? 'vertical';
   const justify = resolveResponsive(props.justify, breakpoint) ?? 'start';
   const align = resolveResponsive(props.align, breakpoint) ?? 'start';
-  const fullWidth = resolveResponsive(props.fullWidth, breakpoint) ?? 'fit';
-  const fullHeight = resolveResponsive(props.fullHeight, breakpoint) ?? 'fit';
+  const fullWidth = resolveResponsive(props.fullWidth, breakpoint) ?? false;
+  const fullHeight = resolveResponsive(props.fullHeight, breakpoint) ?? false;
   const padding = resolveResponsive(props.padding, breakpoint);
   const spacing = resolveResponsive(props.spacing, breakpoint);
+  const background = resolveResponsive(props.background, breakpoint);
 
   return {
     flexDirection: direction === 'vertical' ? 'column' : 'row',
@@ -38,6 +41,7 @@ export function buildStackStyle(props: StackStyleProps,
     ...resolveAlign(align),
     ...spacing != null ? { gap: `${spacing}px` } : {},
     ...resolvePadding(padding),
+    ...resolveBackground(background),
     ...resolveSize('width', fullWidth),
     ...resolveSize('height', fullHeight),
   };
