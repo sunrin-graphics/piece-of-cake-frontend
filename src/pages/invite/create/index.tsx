@@ -59,7 +59,7 @@ export function InviteCreatePage() {
 
   return (
     <VStack fullWidth align='center' className={styles.pageContainer}>
-      <VStack fullWidth spacing={0}>
+      <VStack fullWidth spacing={0} style={{ maxWidth: '480px' }}>
         <VStack fullWidth padding={16} spacing={16} align='center'>
           <VStack align='center' spacing={8}>
             <PieceOfCakeTextLogo />

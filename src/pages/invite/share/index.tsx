@@ -49,6 +49,7 @@ export function InviteShare({
     <VStack
       fullWidth
       spacing={0}
+      style={{ maxWidth: '480px' }}
     >
       <VStack
         fullWidth

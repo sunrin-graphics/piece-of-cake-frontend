@@ -60,6 +60,7 @@ export function InviteViewPage() {
         padding={[
           0, 0, 32, 0,
         ]}
+        style={{ maxWidth: '480px' }}
       >
         <CakeHeaderIcon className={styles.cakeHeader} />
 

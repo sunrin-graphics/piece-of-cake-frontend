@@ -125,7 +125,7 @@ function GraduateCard({ graduate }: {
             variant='title.primary'
             color={colorVars.grayscale[6]}
           >
-            HONG GILDONG
+            {graduate.englishName}
           </Typography>
         </div>
 

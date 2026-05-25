@@ -14,6 +14,7 @@ export const graduateWorkEntrySchema = z.object({ work: z.object({
 export const graduateListItemSchema = z.object({
   id: z.string(),
   name: z.string(),
+  englishName: z.string(),
   photoUrl: z.string(),
   email: z.string(),
   instagram: z.string(),
