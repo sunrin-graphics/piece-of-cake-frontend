@@ -1,6 +1,7 @@
 import * as s from './page.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
+import { CircleAlert, Loader2 } from 'lucide-react';
 import { useWorks } from '@/api/works';
 import { CakeBackground } from '@/components/CakeBackground';
 import { HStack, VStack } from '@/components/layout/Stack';
@@ -35,23 +36,40 @@ export function ArtworksPage() {
           padding={[24, 32]}
         >
           {isPending && (
-            <Typography
-              variant='body.default'
-              color={colorVars.grayscale[100]}
-              textAlign='center'
-            >
-              작품 목록을 불러오는 중입니다.
-            </Typography>
+            <div className={s.statusState}>
+              <Loader2
+                aria-hidden
+                className={s.spinner}
+                color={colorVars.grayscale[100]}
+                size={24}
+              />
+
+              <Typography
+                variant='body.default'
+                color={colorVars.grayscale[100]}
+                textAlign='center'
+              >
+                불러오는 중...
+              </Typography>
+            </div>
           )}
 
           {isError && (
-            <Typography
-              variant='body.default'
-              color={colorVars.brand.cherishCherry}
-              textAlign='center'
-            >
-              작품 목록을 불러오지 못했습니다.
-            </Typography>
+            <div className={s.statusState}>
+              <CircleAlert
+                aria-hidden
+                color={colorVars.brand.cherishCherry}
+                size={24}
+              />
+
+              <Typography
+                variant='body.default'
+                color={colorVars.brand.cherishCherry}
+                textAlign='center'
+              >
+                작품 목록을 불러오지 못했습니다.
+              </Typography>
+            </div>
           )}
 
           {data != null &&
