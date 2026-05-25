@@ -33,7 +33,7 @@ export const header = style([
 ]);
 
 export const titleStroke = style({
-  WebkitTextStroke: `2px ${colorVars.brand.cherishCherry}`,
+  WebkitTextStroke: `4px ${colorVars.brand.cherishCherry}`,
   paintOrder: 'stroke fill',
 });
 
