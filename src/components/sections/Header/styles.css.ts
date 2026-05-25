@@ -7,7 +7,7 @@ export const base = style({
   position: 'fixed',
   top: 0,
   left: 0,
-  right: 0,
+  width: '100dvw',
 });
 
 export const nav = style({ mixBlendMode: 'difference' });
