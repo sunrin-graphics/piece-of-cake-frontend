@@ -1,12 +1,13 @@
 import * as s from './page.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
-import { CircleAlert, Loader2 } from 'lucide-react';
+import { CircleAlert, Loader2, RefreshCw } from 'lucide-react';
 import { useWorks } from '@/api/works';
 import { CakeBackground } from '@/components/CakeBackground';
 import { HStack, VStack } from '@/components/layout/Stack';
 import { Footer } from '@/components/sections/Footer';
 import { Header } from '@/components/sections/Header';
+import { Button } from '@/components/ui/Button';
 import { Typography } from '@/components/ui/Typography';
 import { ArtworkList } from '@/pages/Artworks/components/ArtworkList';
 import { mapWorksToListItems } from '@/pages/Artworks/data';
@@ -16,6 +17,8 @@ export function ArtworksPage() {
     data,
     isPending,
     isError,
+    isFetching,
+    refetch,
   } = useWorks();
 
   return (
@@ -69,6 +72,24 @@ export function ArtworksPage() {
               >
                 작품 목록을 불러오지 못했습니다.
               </Typography>
+
+              <Button
+                type='button'
+                disabled={isFetching}
+                leading={(
+                  <RefreshCw
+                    aria-hidden
+                    className={isFetching ? s.spinner : undefined}
+                    color={colorVars.brand.chocolate}
+                    size={16}
+                  />
+                )}
+                onClick={() => {
+                  void refetch();
+                }}
+              >
+                다시 불러오기
+              </Button>
             </div>
           )}
 
