@@ -43,12 +43,14 @@ export const letterFrame = style({
   backgroundColor: '#E9BA63',
   borderRadius: 8,
   padding: 8,
+  width: '100%',
 });
 
 export const letterInner = style({
   backgroundColor: '#EED583',
   borderRadius: 8,
   padding: '16px 12px',
+  width: '100%',
   gap: 12,
 });
 
