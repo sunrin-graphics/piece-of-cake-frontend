@@ -1,11 +1,17 @@
 import * as s from './page.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
-import { CircleAlert, Loader2, RefreshCw, User } from 'lucide-react';
+import {
+  CircleAlert,
+  ExternalLink,
+  Loader2,
+  Mail,
+  RefreshCw,
+  User,
+} from 'lucide-react';
 import { useState } from 'react';
 import { resolveAssetUrl } from '@/api/client';
-import { useGraduates } from '@/api/graduates';
-import type { GraduateListItem } from '@/api/graduates';
+import { type GraduateListItem, useGraduates } from '@/api/graduates';
 import { CakeBackground } from '@/components/CakeBackground';
 import { VStack } from '@/components/layout/Stack';
 import { Footer } from '@/components/sections/Footer';
@@ -42,14 +48,19 @@ function GraduateCard({ graduate }: {
       <div className={s.info}>
         <div className={s.nameBlock}>
           <Typography
-            variant='body.accent'
+            variant='title.bigger'
             color={colorVars.grayscale[6]}
           >
             {graduate.name}
           </Typography>
-        </div>
 
-        <div className={s.separator} />
+          <Typography
+            variant='title.primary'
+            color={colorVars.grayscale[6]}
+          >
+            HONG GILDONG
+          </Typography>
+        </div>
 
         <div className={s.infoRow}>
           <Typography
@@ -66,10 +77,15 @@ function GraduateCard({ graduate }: {
                 className={s.infoValueLink}
                 href={`/works/${graduate.featuredWork.id}`}
               >
+                <ExternalLink
+                  aria-hidden
+                  color={colorVars.brand.cherishCherry}
+                  size={16}
+                />
+
                 <Typography
                   variant='body.default'
                   color={colorVars.brand.cherishCherry}
-                  className={s.infoValueLink}
                 >
                   {graduate.featuredWork.title}
                 </Typography>
@@ -81,7 +97,7 @@ function GraduateCard({ graduate }: {
                 color={colorVars.grayscale[65]}
                 className={s.infoValue}
               >
-                —
+                -
               </Typography>
             )}
         </div>
@@ -102,10 +118,15 @@ function GraduateCard({ graduate }: {
               rel='noreferrer'
               target='_blank'
             >
+              <ExternalLink
+                aria-hidden
+                color={colorVars.brand.cherishCherry}
+                size={16}
+              />
+
               <Typography
                 variant='body.default'
                 color={colorVars.brand.cherishCherry}
-                className={s.infoValueLink}
               >
                 {graduate.instagram.startsWith('@')
                   ? graduate.instagram
@@ -129,10 +150,15 @@ function GraduateCard({ graduate }: {
               className={s.infoValueLink}
               href={`mailto:${graduate.email}`}
             >
+              <Mail
+                aria-hidden
+                color={colorVars.brand.cherishCherry}
+                size={16}
+              />
+
               <Typography
                 variant='body.default'
                 color={colorVars.brand.cherishCherry}
-                className={s.infoValueLink}
               >
                 {graduate.email}
               </Typography>

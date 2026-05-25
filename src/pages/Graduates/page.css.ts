@@ -23,7 +23,7 @@ export const grid = style({
   display: 'grid',
   width: '100%',
   gridTemplateColumns: '1fr',
-  gap: 0,
+  gap: 12,
   '@media': {
     [`screen and (min-width: ${BREAKPOINTS.desktop}px)`]: {
       gridTemplateColumns: 'repeat(3, 1fr)',
@@ -34,48 +34,13 @@ export const grid = style({
 export const card = style({
   display: 'flex',
   flexDirection: 'row',
+  backgroundColor: colorVars.static.white,
   border: `1.5px solid ${colorVars.grayscale[6]}`,
-  selectors: {
-    '& + &': { borderTop: 'none' },
-  },
-});
-
-globalStyle(`.${card} + .${card}`, {
-  '@media': {
-    [`screen and (min-width: ${BREAKPOINTS.desktop}px)`]: {
-      borderTop: `1.5px solid ${colorVars.grayscale[6]}`,
-    },
-  },
-});
-
-globalStyle(`.${card}:nth-child(n+4)`, {
-  '@media': {
-    [`screen and (min-width: ${BREAKPOINTS.desktop}px)`]: {
-      borderTop: 'none',
-    },
-  },
-});
-
-globalStyle(`.${card}:nth-child(3n+2)`, {
-  '@media': {
-    [`screen and (min-width: ${BREAKPOINTS.desktop}px)`]: {
-      borderLeft: 'none',
-      borderRight: 'none',
-    },
-  },
-});
-
-globalStyle(`.${card}:nth-child(3n)`, {
-  '@media': {
-    [`screen and (min-width: ${BREAKPOINTS.desktop}px)`]: {
-      borderLeft: 'none',
-    },
-  },
 });
 
 export const photo = style({
   flexShrink: 0,
-  width: 100,
+  width: '25%',
   aspectRatio: '1 / 1',
   objectFit: 'cover',
   display: 'block',
@@ -84,7 +49,7 @@ export const photo = style({
 
 export const photoPlaceholder = style({
   flexShrink: 0,
-  width: 100,
+  width: '25%',
   aspectRatio: '1 / 1',
   backgroundColor: colorVars.grayscale[90],
   display: 'flex',
@@ -97,33 +62,31 @@ export const info = style({
   minWidth: 0,
   display: 'flex',
   flexDirection: 'column',
-  gap: 6,
-  padding: '12px 14px',
   borderLeft: `1.5px solid ${colorVars.grayscale[6]}`,
 });
 
 export const nameBlock = style({
   display: 'flex',
   flexDirection: 'column',
-  gap: 2,
+  gap: 4,
+  padding: 12,
+  borderBottom: `1.5px solid ${colorVars.grayscale[6]}`,
 });
 
 export const infoRow = style({
   display: 'grid',
-  gridTemplateColumns: 'auto 1fr',
-  gap: '2px 8px',
+  gridTemplateColumns: '80px 1fr',
   alignItems: 'start',
-});
-
-export const infoLink = style({
-  display: 'contents',
-  textDecoration: 'none',
-  color: 'inherit',
+  selectors: {
+    '& + &': { borderTop: `1.5px solid ${colorVars.grayscale[6]}` },
+  },
 });
 
 export const infoLabel = style({
   whiteSpace: 'nowrap',
-  color: colorVars.grayscale[38],
+  color: colorVars.grayscale[6],
+  padding: '6px 6px',
+  borderRight: `1.5px solid ${colorVars.grayscale[6]}`,
 });
 
 export const infoValue = style({
@@ -131,20 +94,15 @@ export const infoValue = style({
   textOverflow: 'ellipsis',
   whiteSpace: 'nowrap',
   color: colorVars.grayscale[6],
+  padding: '6px 6px',
 });
 
 export const infoValueLink = style({
+  display: 'flex',
+  alignItems: 'center',
+  gap: 4,
   overflow: 'hidden',
-  textOverflow: 'ellipsis',
-  whiteSpace: 'nowrap',
-  color: colorVars.brand.cherishCherry,
+  padding: '6px 6px',
   textDecoration: 'none',
-  ':hover': { textDecoration: 'underline' },
 });
 
-export const separator = style({
-  width: '100%',
-  height: 1,
-  backgroundColor: colorVars.grayscale[90],
-  margin: '4px 0',
-});

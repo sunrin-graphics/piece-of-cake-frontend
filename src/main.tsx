@@ -2,7 +2,6 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import { RootLayout } from '@/layouts/RootLayout';
-import { AboutPage } from '@/pages/about';
 import { ArtworksPage } from '@/pages/Artworks';
 import { GraduatesPage } from '@/pages/Graduates';
 import { HomePage } from '@/pages/Home';
@@ -34,9 +33,6 @@ const router = createBrowserRouter([
       },
       {
         path: 'members', Component: GraduatesPage,
-      },
-      {
-        path: 'about', Component: AboutPage,
       },
       {
         path: 'invite', Component: InviteCreatePage,
