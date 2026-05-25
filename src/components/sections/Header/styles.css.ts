@@ -1,5 +1,3 @@
-import { interactive } from '@/styles/interactive.css';
-
 import { style } from '@vanilla-extract/css';
 
 export const base = style({
@@ -12,7 +10,4 @@ export const base = style({
 
 export const nav = style({ mixBlendMode: 'difference' });
 
-export const logoLink = style([
-  interactive,
-  { display: 'inline-flex' },
-]);
+export const logoLink = style({ display: 'inline-flex' });

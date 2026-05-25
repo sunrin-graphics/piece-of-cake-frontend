@@ -1,5 +1,4 @@
 import * as s from './link.css';
-import { colorVars } from '@/styles/theme/colors.css';
 
 import clsx from 'clsx';
 import { NavLink } from 'react-router';
@@ -20,7 +19,6 @@ export function HeaderLink(props: HeaderLinkProps) {
     >
       <Typography
         variant='body.default'
-        color={colorVars.grayscale[100]}
       >{label}
       </Typography>
     </NavLink>

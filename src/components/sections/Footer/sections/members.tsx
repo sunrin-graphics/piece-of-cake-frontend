@@ -1,10 +1,10 @@
 import { colorVars } from '@/styles/theme/colors.css';
-import { interactive } from '@/styles/interactive.css';
 
 import { Fragment } from 'react';
 import { DStack, HStack, VStack } from '@/components/layout/Stack';
 import { Separator } from '@/components/ui/Separator';
 import { Typography } from '@/components/ui/Typography';
+import * as s from './members.css';
 
 type MemberEntry = {
   role?: string;
@@ -127,18 +127,11 @@ export function FooterMembers() {
                   href={section.href}
                   rel='noreferrer'
                   target='_blank'
-                  className={interactive}
-                  style={{
-                    display: 'inline-flex',
-                    padding: '4px 6px',
-                    borderRadius: 4,
-                    textDecoration: 'none',
-                  }}
+                  className={s.footerLink}
                 >
                   <Typography
                     whiteSpace='pre-line'
                     variant='body.accent'
-                    color={colorVars.grayscale[6]}
                   >
                     {section.title}
                   </Typography>

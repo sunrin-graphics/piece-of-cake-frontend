@@ -1,5 +1,4 @@
 import { colorVars } from '@/styles/theme/colors.css';
-import { interactive } from '@/styles/interactive.css';
 
 import { globalStyle, style } from '@vanilla-extract/css';
 import { BREAKPOINTS } from '@/components/layout/Stack/utils/breakpoints';
@@ -21,15 +20,13 @@ export const header = style({
   border: `1.5px solid ${colorVars.grayscale[6]}`,
 });
 
-export const row = style([
-  interactive,
-  {
-    backgroundColor: colorVars.static.white,
-    border: `1.5px solid ${colorVars.grayscale[6]}`,
-    cursor: 'pointer',
-    selectors: { '& + &': { borderTop: 'none' } },
-  },
-]);
+export const row = style({
+  backgroundColor: colorVars.static.white,
+  border: `1.5px solid ${colorVars.grayscale[6]}`,
+  transition: 'background-color 0.2s ease',
+  cursor: 'pointer',
+  selectors: { '& + &': { borderTop: 'none' } },
+});
 
 globalStyle(`${header} + ${row}`, { borderTop: 'none' });
 
@@ -37,7 +34,10 @@ export const ingredientsCell = style({ '@media': { [`screen and (max-width: ${BR
 
 export const designersCell = style({});
 
-export const previewWrap = style({ padding: '4px 8px 6px' });
+export const previewWrap = style({
+  padding: '4px 8px 6px',
+  backgroundColor: colorVars.brand.cherishCherry,
+});
 
 export const documentPreview = style({
   display: 'flex',

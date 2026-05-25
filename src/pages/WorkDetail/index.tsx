@@ -108,13 +108,12 @@ function WorkInfoTable({ data }: {
                   >
                     <ExternalLink
                       aria-hidden
-                      color={colorVars.brand.cherishCherry}
+                      color='currentColor'
                       size={16}
                     />
 
                     <Typography
                       variant='body.default'
-                      color={colorVars.brand.cherishCherry}
                     >
                       {graduate.name}
                     </Typography>

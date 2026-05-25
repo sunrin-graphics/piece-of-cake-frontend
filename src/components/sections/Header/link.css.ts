@@ -1,13 +1,14 @@
-import { interactive } from '@/styles/interactive.css';
+import { interactiveLinkLight } from '@/styles/interactive.css';
 
 import { style } from '@vanilla-extract/css';
 
 export const link = style([
-  interactive,
+  interactiveLinkLight,
   {
     display: 'inline-flex',
     padding: '4px 6px',
     borderRadius: 4,
+    textDecoration: 'none',
   },
 ]);
 

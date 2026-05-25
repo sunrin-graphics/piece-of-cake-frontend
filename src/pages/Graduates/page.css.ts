@@ -1,5 +1,5 @@
 import { colorVars } from '@/styles/theme/colors.css';
-import { interactive } from '@/styles/interactive.css';
+import { interactiveLinkCherry } from '@/styles/interactive.css';
 
 import { keyframes, style } from '@vanilla-extract/css';
 import { BREAKPOINTS } from '@/components/layout/Stack/utils/breakpoints';
@@ -99,7 +99,7 @@ export const infoValue = style({
 });
 
 export const infoValueLink = style([
-  interactive,
+  interactiveLinkCherry,
   {
     display: 'flex',
     alignItems: 'center',

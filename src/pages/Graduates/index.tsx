@@ -79,13 +79,12 @@ function GraduateCard({ graduate }: {
               >
                 <ExternalLink
                   aria-hidden
-                  color={colorVars.brand.cherishCherry}
+                  color='currentColor'
                   size={16}
                 />
 
                 <Typography
                   variant='body.default'
-                  color={colorVars.brand.cherishCherry}
                 >
                   {graduate.featuredWork.title}
                 </Typography>
@@ -120,13 +119,12 @@ function GraduateCard({ graduate }: {
             >
               <ExternalLink
                 aria-hidden
-                color={colorVars.brand.cherishCherry}
+                color='currentColor'
                 size={16}
               />
 
               <Typography
                 variant='body.default'
-                color={colorVars.brand.cherishCherry}
               >
                 {graduate.instagram.startsWith('@')
                   ? graduate.instagram
@@ -152,13 +150,12 @@ function GraduateCard({ graduate }: {
             >
               <Mail
                 aria-hidden
-                color={colorVars.brand.cherishCherry}
+                color='currentColor'
                 size={16}
               />
 
               <Typography
                 variant='body.default'
-                color={colorVars.brand.cherishCherry}
               >
                 {graduate.email}
               </Typography>

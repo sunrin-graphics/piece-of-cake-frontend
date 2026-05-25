@@ -23,6 +23,9 @@ function ArtworkRow({ artwork }: {
   return (
     <div
       className={s.row}
+      style={{ backgroundColor: isHovered
+        ? colorVars.brand.cherishCherry
+        : colorVars.static.white }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={() => void navigate(`/works/${artwork.id}`)}
@@ -30,14 +33,14 @@ function ArtworkRow({ artwork }: {
       <div className={s.rowGrid}>
         <Typography
           variant='body.default'
-          color={colorVars.grayscale[6]}
+          color={isHovered ? colorVars.grayscale[100] : colorVars.grayscale[6]}
         >
           {artwork.name}
         </Typography>
 
         <Typography
           variant='body.default'
-          color={colorVars.grayscale[50]}
+          color={isHovered ? colorVars.static.white : colorVars.grayscale[50]}
           className={s.ingredientsCell}
         >
           {artwork.ingredients}
@@ -45,7 +48,7 @@ function ArtworkRow({ artwork }: {
 
         <Typography
           variant='body.default'
-          color={colorVars.grayscale[50]}
+          color={isHovered ? colorVars.static.white : colorVars.grayscale[50]}
           className={s.designersCell}
         >
           {artwork.designers}

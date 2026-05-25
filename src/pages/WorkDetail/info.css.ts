@@ -1,5 +1,5 @@
 import { colorVars } from '@/styles/theme/colors.css';
-import { interactive } from '@/styles/interactive.css';
+import { interactiveLinkCherry } from '@/styles/interactive.css';
 
 import { globalStyle, style } from '@vanilla-extract/css';
 
@@ -27,7 +27,7 @@ export const tableRow = style({
 globalStyle(`${tableHeader} + ${tableRow}`, { borderTop: 'none' });
 
 export const graduateLink = style([
-  interactive,
+  interactiveLinkCherry,
   {
     display: 'inline-flex',
     alignItems: 'center',
