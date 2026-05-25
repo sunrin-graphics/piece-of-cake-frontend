@@ -1,0 +1,31 @@
+import { z } from 'zod';
+
+export const graduateFeaturedWorkSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  thumbnailId: z.string(),
+});
+
+export const graduateWorkEntrySchema = z.object({
+  work: z.object({
+    id: z.string(),
+    title: z.string(),
+  }),
+});
+
+export const graduateListItemSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  photoUrl: z.string(),
+  email: z.string(),
+  instagram: z.string(),
+  featuredWorkId: z.string().nullable(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+  featuredWork: graduateFeaturedWorkSchema.nullable(),
+  works: z.array(graduateWorkEntrySchema),
+});
+
+export const graduatesResponseSchema = z.array(graduateListItemSchema);
+
+export type GraduateListItem = z.infer<typeof graduateListItemSchema>;

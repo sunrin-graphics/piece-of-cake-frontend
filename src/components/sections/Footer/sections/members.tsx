@@ -1,5 +1,6 @@
 import { colorVars } from '@/styles/theme/colors.css';
 
+import { Fragment } from 'react';
 import { DStack, HStack, VStack } from '@/components/layout/Stack';
 import { Separator } from '@/components/ui/Separator';
 import { Typography } from '@/components/ui/Typography';
@@ -112,7 +113,7 @@ export function FooterMembers() {
       }}
     >
       {members.map((section, index) => (
-        <>
+        <Fragment key={section.title}>
           <VStack
             key={section.title}
             fullWidth
@@ -159,7 +160,7 @@ export function FooterMembers() {
               }}
             />
           )}
-        </>
+        </Fragment>
       ))}
     </DStack>
   );

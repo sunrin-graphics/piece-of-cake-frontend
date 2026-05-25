@@ -3,13 +3,61 @@ import * as s from './page.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
 import { CircleAlert, ExternalLink, Loader2 } from 'lucide-react';
-import { useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { resolveAssetUrl } from '@/api/client';
 import { useWork } from '@/api/works';
 import type { Work } from '@/api/works/schema';
-import { VStack } from '@/components/layout/Stack';
+import { HStack, VStack } from '@/components/layout/Stack';
 import { Footer } from '@/components/sections/Footer';
 import { Typography } from '@/components/ui/Typography';
+
+function ArrowBack() {
+  return (
+    <svg
+      fill='none'
+      height='18'
+      viewBox='0 0 18 18'
+      width='18'
+      xmlns='http://www.w3.org/2000/svg'
+    >
+      <path
+        d='M8.30078 1.01172C8.57232 0.978349 8.84855 1.01592 9.10254 1.12109C9.35667 1.22637 9.57861 1.39555 9.74707 1.61133L9.81641 1.70605L9.87793 1.80664C10.0126 2.04465 10.0839 2.31409 10.084 2.58887V5.16699H14.917C15.3425 5.16699 15.7529 5.31469 16.0791 5.58203L16.2139 5.7041L16.335 5.83789C16.6024 6.16415 16.75 6.57444 16.75 7V10.333C16.75 10.8192 16.5576 11.2861 16.2139 11.6299C15.87 11.9737 15.4032 12.167 14.917 12.167H10.084V14.7441L10.0791 14.8613C10.059 15.1343 9.96912 15.3982 9.81641 15.627C9.64179 15.8884 9.39296 16.0926 9.10254 16.2129C8.81222 16.3331 8.49277 16.3641 8.18457 16.3027C7.87638 16.2414 7.5933 16.0903 7.37109 15.8682L1.58789 10.0859C1.40162 9.89968 1.25315 9.67794 1.15234 9.43457C1.05163 9.1913 1 8.93028 1 8.66699C1.00003 8.40365 1.05156 8.14271 1.15234 7.89941C1.25315 7.65606 1.40163 7.43528 1.58789 7.24902L7.37109 1.46582L7.45703 1.38574C7.66434 1.207 7.91481 1.08395 8.18457 1.03027L8.30078 1.01172Z'
+        fill='white'
+        stroke={colorVars.brand.cherishCherry}
+        strokeWidth='2'
+      />
+    </svg>
+  );
+}
+
+function WorkDetailHeader({ title }: {
+  title: string;
+}) {
+  const navigate = useNavigate();
+
+  return (
+    <button
+      type='button'
+      className={s.header}
+      onClick={() => navigate(-1)}
+    >
+      <HStack
+        align='center'
+        spacing={4}
+      >
+        <ArrowBack />
+
+        <Typography
+          variant='title.display'
+          color={colorVars.static.white}
+          className={s.titleStroke}
+        >
+          {title}
+        </Typography>
+      </HStack>
+    </button>
+  );
+}
 
 function WorkInfoTable({ data }: {
   data: Work;
@@ -197,6 +245,8 @@ function WorkDetailContent({ id }: {
 
   return (
     <VStack fullWidth>
+      <WorkDetailHeader title={data.title} />
+
       {hasMedia
         ? images.map(media => (
           <img
