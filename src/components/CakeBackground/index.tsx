@@ -55,33 +55,45 @@ function CakeColumn({
                 rotate,
                 flip,
                 offsetTopPercent,
-              }) => (
-                <div
-                  key={`${id}-${tileIndex}`}
-                  className={s.cakeItem}
-                  style={{
-                    top: resolvePlacementTop(topPercent),
-                    width: resolvePercent(widthPercent),
-                    ...align === 'left'
-                      ? { left: resolvePercent(xPercent) }
-                      : { right: resolvePercent(xPercent) },
-                    transform: `rotate(${rotate}deg)`,
-                    transformOrigin: align === 'left' ? 'top left' : 'top right',
-                  }}
-                >
-                  <Cake
+                parallaxFactor: cakeParallaxFactor,
+              }) => {
+                const factor = cakeParallaxFactor ?? parallaxFactor;
+                const extraY = (-scrollY * (factor - parallaxFactor)) / scale;
+
+                return (
+                  <div
+                    key={`${id}-${tileIndex}`}
+                    className={s.cakeItem}
                     style={{
-                      display: 'block',
-                      width: '100%',
-                      height: 'auto',
-                      transform: resolveCakeInnerTransform({
-                        offsetTopPercent,
-                        flip,
-                      }),
+                      top: resolvePlacementTop(topPercent),
+                      width: resolvePercent(widthPercent),
+                      ...align === 'left'
+                        ? { left: resolvePercent(xPercent) }
+                        : { right: resolvePercent(xPercent) },
+                      transform: `translateY(${extraY}px)`,
                     }}
-                  />
-                </div>
-              ))}
+                  >
+                    <div
+                      style={{
+                        transform: `rotate(${rotate}deg)`,
+                        transformOrigin: align === 'left' ? 'top left' : 'top right',
+                      }}
+                    >
+                      <Cake
+                        style={{
+                          display: 'block',
+                          width: '100%',
+                          height: 'auto',
+                          transform: resolveCakeInnerTransform({
+                            offsetTopPercent,
+                            flip,
+                          }),
+                        }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           ))}
         </div>
@@ -90,7 +102,9 @@ function CakeColumn({
   );
 }
 
-function CakeBackgroundLayer({ className }: { className?: string }) {
+function CakeBackgroundLayer({ className }: {
+  className?: string;
+}) {
   const {
     scrollY,
     scale,
