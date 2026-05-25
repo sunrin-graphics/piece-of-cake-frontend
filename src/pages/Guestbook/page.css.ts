@@ -1,0 +1,96 @@
+import { colorVars } from '@/styles/theme/colors.css';
+
+import { style } from '@vanilla-extract/css';
+import receiptBackground from '@/assets/images/receipt.png';
+import { BREAKPOINTS } from '@/components/layout/Stack/utils/breakpoints';
+
+export const page = style({ position: 'relative' });
+
+export const content = style({
+  position: 'relative',
+  zIndex: 1,
+});
+
+export const receipt = style({
+  width: '100%',
+  display: 'flex',
+  flexDirection: 'column',
+  backgroundImage: `url(${receiptBackground})`,
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
+  backgroundRepeat: 'no-repeat',
+  padding: 16,
+  '@media': {
+    [`screen and (min-width: ${BREAKPOINTS.tablet}px)`]: { padding: 24 },
+    [`screen and (min-width: ${BREAKPOINTS.desktop}px)`]: { padding: 40 },
+  },
+});
+
+export const receiptBlock = style({
+  width: '100%',
+  paddingBlock: 4,
+});
+
+export const titleLogo = style({
+  display: 'block',
+  width: '100%',
+  height: 'auto',
+});
+
+export const divider = style({
+  width: '100%',
+  height: 1,
+  border: 'none',
+  backgroundImage: `repeating-linear-gradient(to right, ${colorVars.grayscale[6]} 0, ${colorVars.grayscale[6]} 12px, transparent 12px, transparent 20px)`,
+  backgroundSize: '100% 1px',
+  backgroundRepeat: 'no-repeat',
+  backgroundPosition: 'center',
+});
+
+export const tableHeader = style({
+  display: 'grid',
+  gridTemplateColumns: '48px 1fr auto',
+  gap: 8,
+  width: '100%',
+});
+
+export const tableRow = style({
+  display: 'grid',
+  gridTemplateColumns: '48px 1fr auto',
+  gap: 8,
+  width: '100%',
+  alignItems: 'start',
+});
+
+export const authorCell = style({ textAlign: 'right' });
+
+export const summaryRow = style({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  width: '100%',
+  gap: 16,
+});
+
+export const closingReceiptBlock = style({
+  width: '100%',
+  paddingTop: 24,
+  paddingBottom: 4,
+});
+
+export const closingBlock = style({
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  gap: 16,
+  width: '100%',
+});
+
+export const closingText = style({ textAlign: 'center' });
+
+export const barcode = style({
+  display: 'block',
+  width: 'min(100%, 319px)',
+  height: 'auto',
+  marginInline: 'auto',
+});

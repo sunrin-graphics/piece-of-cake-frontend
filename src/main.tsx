@@ -4,6 +4,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router';
 import { RootLayout } from '@/layouts/RootLayout';
 import { ArtworksPage } from '@/pages/Artworks';
 import { GraduatesPage } from '@/pages/Graduates';
+import { GuestbookPage } from '@/pages/Guestbook';
 import { HomePage } from '@/pages/Home';
 import { InviteViewPage } from '@/pages/invite/[id]';
 import { InviteCreatePage } from '@/pages/invite/create';
@@ -33,6 +34,9 @@ const router = createBrowserRouter([
       },
       {
         path: 'members', Component: GraduatesPage,
+      },
+      {
+        path: 'guestbook', Component: GuestbookPage,
       },
       {
         path: 'invite', Component: InviteCreatePage,
