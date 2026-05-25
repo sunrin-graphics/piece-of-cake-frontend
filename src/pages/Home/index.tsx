@@ -1,25 +1,28 @@
 import * as s from './page.css';
 
 import { CakeBackground } from '@/components/CakeBackground';
+import { useHomeCakeBackgroundBounds } from '@/components/CakeBackground/useHomeCakeBackgroundBounds';
 import { HStack, VStack } from '@/components/layout/Stack';
 import { Footer } from '@/components/sections/Footer';
 import { Header } from '@/components/sections/Header';
 import { HomeExhibitionDescription, HomeHero, HomeThanks } from '@/pages/Home/sections';
 
 export function HomePage() {
+  const { clipTop, targetRef: heroBoxRef } = useHomeCakeBackgroundBounds();
+
   return (
     <VStack
       fullWidth
       className={s.page}
     >
-      <CakeBackground />
+      <CakeBackground clipTop={clipTop} />
 
       <VStack
         fullWidth
         className={s.content}
       >
         <Header />
-        <HomeHero />
+        <HomeHero boxRef={heroBoxRef} />
         <HomeExhibitionDescription />
         {/* <HomeYoutube /> */}
         <HomeThanks />

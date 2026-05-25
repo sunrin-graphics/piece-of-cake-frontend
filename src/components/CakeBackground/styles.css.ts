@@ -1,3 +1,5 @@
+import { colorVars } from '@/styles/theme/colors.css';
+
 import { style } from '@vanilla-extract/css';
 import { DESIGN_COLUMN_WIDTH } from './config';
 
@@ -7,7 +9,14 @@ export const fixed = style({
   zIndex: 0,
   overflow: 'hidden',
   pointerEvents: 'none',
-  backgroundColor: '#2F1611',
+  backgroundColor: colorVars.brand.brownie,
+});
+
+export const absolute = style({
+  position: 'absolute',
+  inset: 0,
+  overflow: 'hidden',
+  pointerEvents: 'none',
 });
 
 export const layer = style({

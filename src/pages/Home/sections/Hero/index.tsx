@@ -3,18 +3,31 @@ import { colorVars } from '@/styles/theme/colors.css';
 
 import { ClapperboardIcon } from 'lucide-react';
 import PieceOfCakeMain from '@/assets/images/piece-of-cake-main.svg?react';
+import { CakeBackground } from '@/components/CakeBackground';
 import { HStack, VStack } from '@/components/layout/Stack';
 import { Button } from '@/components/ui/Button';
 import { CustomTypo } from '@/components/ui/Typography';
 import InstagramIcon from './assets/instagram.svg?react';
 
-export function HomeHero() {
+export function HomeHero({ boxRef }: {
+  boxRef?: (element: HTMLDivElement | null) => void;
+}) {
   return (
     <HStack
       fullWidth
       padding={16}
     >
-      <div className={s.hero}>
+      <div
+        ref={boxRef}
+        className={s.hero}
+      >
+        <CakeBackground
+          className={s.heroCake}
+          fillHeight={640}
+          parallax={false}
+          placement='absolute'
+        />
+
         <div
           aria-hidden
           className={s.heroOverlay}

@@ -5,13 +5,16 @@ import {
   resolvePatternTileHeight,
   resolveVisualTileHeight,
 } from './config';
-import {
-  useDocumentHeight,
-  useViewportHeight,
-  useViewportWidth,
-} from './useParallaxScroll';
+import { useDocumentHeight, useViewportHeight, useViewportWidth } from './useParallaxScroll';
 
-export function useCakeBackgroundState() {
+type UseCakeBackgroundStateOptions = {
+  fillHeight?: number;
+  parallax?: boolean;
+};
+
+export function useCakeBackgroundState(options: UseCakeBackgroundStateOptions = {}) {
+  const parallax = options.parallax ?? true;
+  const fillHeight = options.fillHeight;
   const documentHeight = useDocumentHeight();
   const viewportHeight = useViewportHeight();
   const viewportWidth = useViewportWidth();
@@ -21,14 +24,16 @@ export function useCakeBackgroundState() {
   const rightTileHeight = resolvePatternTileHeight(rightPattern, 'right');
   const leftVisualTileHeight = resolveVisualTileHeight(viewportWidth, leftPattern, 'left');
   const rightVisualTileHeight = resolveVisualTileHeight(viewportWidth, rightPattern, 'right');
-  const maxFactor = Math.max(PARALLAX.left, PARALLAX.right);
-  const trackHeight = (Math.max(documentHeight - viewportHeight, 0) * maxFactor) + viewportHeight;
 
-  const leftRepeatCount = Math.max(4,
-    Math.ceil(trackHeight / leftVisualTileHeight) + 2);
+  const trackHeight = parallax
+    ? (Math.max(documentHeight - viewportHeight, 0) * Math.max(PARALLAX.left, PARALLAX.right)) + viewportHeight
+    : Math.max(fillHeight ?? viewportHeight, viewportHeight);
 
-  const rightRepeatCount = Math.max(4,
-    Math.ceil(trackHeight / rightVisualTileHeight) + 2);
+  const leftRepeatCount = Math.max(parallax ? 4 : 2,
+    Math.ceil(trackHeight / leftVisualTileHeight) + (parallax ? 2 : 1));
+
+  const rightRepeatCount = Math.max(parallax ? 4 : 2,
+    Math.ceil(trackHeight / rightVisualTileHeight) + (parallax ? 2 : 1));
 
   return {
     scale,

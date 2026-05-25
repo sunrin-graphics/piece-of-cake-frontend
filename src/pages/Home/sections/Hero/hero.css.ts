@@ -1,3 +1,5 @@
+import { colorVars } from '@/styles/theme/colors.css';
+
 import { style } from '@vanilla-extract/css';
 
 export const hero = style({
@@ -6,18 +8,24 @@ export const hero = style({
   minHeight: 640,
   borderRadius: 24,
   overflow: 'hidden',
+  backgroundColor: colorVars.brand.brownie,
 });
 
 export const heroOverlay = style({
   position: 'absolute',
   inset: 0,
-  backgroundColor: '#00000055',
+  zIndex: 1,
+  backgroundColor: '#00000033',
   pointerEvents: 'none',
+});
+
+export const heroCake = style({
+  zIndex: 0,
 });
 
 export const heroContent = style({
   position: 'relative',
-  zIndex: 1,
+  zIndex: 2,
   width: '100%',
   minHeight: 'inherit',
 });
