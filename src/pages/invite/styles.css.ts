@@ -12,6 +12,7 @@ export const cakeHeader = style({
   display: 'block',
   width: '100%',
   height: 'auto',
+  marginBottom: -1,
 });
 
 export const logoFrame = style({
