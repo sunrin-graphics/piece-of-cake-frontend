@@ -26,7 +26,7 @@ const members: MemberSection[] = [
       },
       {
         role: '웹 개발',
-        nameList: ['주현명', '권지원'],
+        nameList: ['권지원', '주현명'],
       },
     ],
   },
