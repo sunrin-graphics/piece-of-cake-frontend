@@ -21,3 +21,9 @@ export const heroContent = style({
   width: '100%',
   minHeight: 'inherit',
 });
+
+export const mainLogo = style({
+  display: 'block',
+  width: 'min(100%, 543px)',
+  height: 'auto',
+});

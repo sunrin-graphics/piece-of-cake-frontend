@@ -1,9 +1,12 @@
 import * as s from './hero.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
+import { ClapperboardIcon } from 'lucide-react';
 import PieceOfCakeMain from '@/assets/images/piece-of-cake-main.svg?react';
 import { HStack, VStack } from '@/components/layout/Stack';
+import { Button } from '@/components/ui/Button';
 import { CustomTypo } from '@/components/ui/Typography';
+import InstagramIcon from './assets/instagram.svg?react';
 
 export function HomeHero() {
   return (
@@ -21,7 +24,7 @@ export function HomeHero() {
           fullWidth
           fullHeight
           spacing={16}
-          padding={[24, 16]}
+          padding={[36, 0]}
           align='center'
           justify='center'
           className={s.heroContent}
@@ -42,7 +45,26 @@ export function HomeHero() {
             선린인터넷고등학교 제14회 콘텐츠디자인과 졸업전시회
           </CustomTypo>
 
-          <PieceOfCakeMain />
+          <PieceOfCakeMain
+            aria-label='PIECE OF CAKE!'
+            className={s.mainLogo}
+            role='img'
+          />
+
+          <HStack spacing={10}>
+            <Button
+              disabled
+              leading={(
+                <ClapperboardIcon
+                  size={20}
+                  color={colorVars.brand.chocolate}
+                />
+              )}
+            >공식 티저 보러가기
+            </Button>
+
+            <Button leading={<InstagramIcon color={colorVars.brand.chocolate} />}>인스타그램</Button>
+          </HStack>
         </VStack>
       </div>
     </HStack>
