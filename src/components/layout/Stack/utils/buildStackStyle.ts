@@ -12,6 +12,7 @@ import { resolveDimension } from './resolveDimension';
 import { resolveAlign, resolveJustify } from './resolveFlexAlignment';
 import { resolvePadding } from './resolvePadding';
 import { resolveResponsive } from './resolveResponsive';
+import { resolveRounded } from './resolveRounded';
 import { resolveSize } from './resolveSize';
 
 export interface StackStyleProps {
@@ -25,6 +26,7 @@ export interface StackStyleProps {
   padding?: Responsive<PaddingValue>;
   spacing?: Responsive<number>;
   background?: Responsive<StackBackgroundValue>;
+  rounded?: Responsive<number | string>;
 }
 
 export function buildStackStyle(props: StackStyleProps,
@@ -37,6 +39,7 @@ export function buildStackStyle(props: StackStyleProps,
   const padding = resolveResponsive(props.padding, breakpoint);
   const spacing = resolveResponsive(props.spacing, breakpoint);
   const background = resolveResponsive(props.background, breakpoint);
+  const rounded = resolveResponsive(props.rounded, breakpoint);
   const width = resolveDimension(props.width);
   const height = resolveDimension(props.height);
 
@@ -47,6 +50,7 @@ export function buildStackStyle(props: StackStyleProps,
     ...spacing != null ? { gap: `${spacing}px` } : {},
     ...resolvePadding(padding),
     ...resolveBackground(background),
+    ...resolveRounded(rounded),
     ...width != null ? { width } : resolveSize('width', fullWidth),
     ...height != null ? { height } : resolveSize('height', fullHeight),
   };

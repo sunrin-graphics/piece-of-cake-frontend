@@ -2,6 +2,11 @@ import type { ElementType } from 'react';
 import { joinClassNames } from '@/components/layout/Stack/utils/joinClassNames';
 import { typographyConfig } from './config';
 import type { TypographyProps } from './types';
+import { resolveTypographyEffects } from './utils/resolveTypographyEffects';
+
+export {
+  CustomTypo,
+} from './CustomTypo';
 
 export function Typography({
   variant,
@@ -10,6 +15,7 @@ export function Typography({
   children,
   color,
   whiteSpace,
+  blendMode,
   style,
   ...rest
 }: TypographyProps) {
@@ -20,8 +26,11 @@ export function Typography({
     <Component
       className={joinClassNames(typographyClassName, className)}
       style={{
-        ...color ? { color } : {},
-        ...whiteSpace ? { whiteSpace } : {},
+        ...resolveTypographyEffects({
+          color,
+          whiteSpace,
+          blendMode,
+        }),
         ...style,
       }}
       {...rest}
@@ -37,4 +46,11 @@ export type {
 export type {
   TypographyProps,
 } from './types';
+export type {
+  CustomTypoProps,
+  CustomTypoStyleProps,
+} from './customTypo.types';
+export type {
+  TypographyFontFamily,
+} from './utils/resolveCustomTypographyStyle';
 

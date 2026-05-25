@@ -7,7 +7,7 @@ export type Responsive<T> =
   | T |
   Partial<Record<Breakpoint, T>>;
 
-export type StackBackgroundValue =
+export type StackBackgroundLayer =
   | string |
   {
     grayscale: GrayscaleScale;
@@ -15,6 +15,8 @@ export type StackBackgroundValue =
   {
     brand: BrandColor;
   };
+
+export type StackBackgroundValue = StackBackgroundLayer | StackBackgroundLayer[];
 
 export type StackBackground = Responsive<StackBackgroundValue>;
 
@@ -54,6 +56,7 @@ type StackBaseProps = {
   padding?: Responsive<PaddingValue>;
   spacing?: Responsive<number>;
   background?: StackBackground;
+  rounded?: Responsive<number | string>;
   className?: string;
   children?: ReactNode;
 };

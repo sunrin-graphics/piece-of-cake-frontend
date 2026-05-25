@@ -51,3 +51,33 @@ export const cakeItem = style({
   position: 'absolute',
   display: 'block',
 });
+
+export const windowFrame = style({
+  position: 'relative',
+  width: '100%',
+  overflow: 'hidden',
+  isolation: 'isolate',
+});
+
+export const windowBackground = style({
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  zIndex: 0,
+  width: '100vw',
+  height: '100vh',
+  pointerEvents: 'none',
+  overflow: 'visible',
+});
+
+export const windowOverlay = style({
+  position: 'absolute',
+  inset: 0,
+  zIndex: 1,
+  pointerEvents: 'none',
+});
+
+export const windowContent = style({
+  position: 'relative',
+  zIndex: 2,
+});

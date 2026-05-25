@@ -12,6 +12,7 @@ type TypographyBaseProps = {
   children?: ReactNode;
   color?: string;
   whiteSpace?: CSSProperties['whiteSpace'];
+  blendMode?: CSSProperties['mixBlendMode'];
 };
 
 export type TypographyProps = TypographyBaseProps &

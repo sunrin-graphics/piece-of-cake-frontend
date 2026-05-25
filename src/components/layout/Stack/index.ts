@@ -22,4 +22,5 @@ export type {
   Breakpoint,
   StackBackground,
   StackBackgroundValue,
+  StackBackgroundLayer,
 } from './types';

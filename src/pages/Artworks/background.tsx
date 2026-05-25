@@ -1,24 +1,17 @@
 import * as s from './background.css';
 
+import { type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import {
   type CakePlacement,
   LEFT_COLUMN_PATTERN,
   PARALLAX,
   resolveCakeInnerTransform,
-  resolveColumnScale,
-  resolvePatternTileHeight,
   resolvePercent,
   resolvePlacementTop,
-  resolveVisualTileHeight,
   RIGHT_COLUMN_PATTERN,
 } from './background.config';
-import {
-  useDocumentHeight,
-  useParallaxScroll,
-  useViewportHeight,
-  useViewportWidth,
-} from './useParallaxScroll';
+import { useCakeBackgroundState } from './useCakeBackgroundState';
 
 function CakeColumn({
   pattern,
@@ -97,30 +90,24 @@ function CakeColumn({
   );
 }
 
-export function ArtworksBackground() {
-  const scrollY = useParallaxScroll();
-  const documentHeight = useDocumentHeight();
-  const viewportHeight = useViewportHeight();
-  const viewportWidth = useViewportWidth();
-  const scale = resolveColumnScale(viewportWidth);
-  const leftTileHeight = resolvePatternTileHeight(LEFT_COLUMN_PATTERN, 'left');
-  const rightTileHeight = resolvePatternTileHeight(RIGHT_COLUMN_PATTERN, 'right');
-  const leftVisualTileHeight = resolveVisualTileHeight(viewportWidth, LEFT_COLUMN_PATTERN, 'left');
-  const rightVisualTileHeight = resolveVisualTileHeight(viewportWidth, RIGHT_COLUMN_PATTERN, 'right');
-  const maxFactor = Math.max(PARALLAX.left, PARALLAX.right);
-  const maxScroll = Math.max(documentHeight - viewportHeight, 0);
-  const requiredTrackHeight = (maxScroll * maxFactor) + viewportHeight;
+export function CakeBackgroundLayer({ className, style }: {
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const {
+    scrollY,
+    scale,
+    leftRepeatCount,
+    rightRepeatCount,
+    leftTileHeight,
+    rightTileHeight,
+  } = useCakeBackgroundState();
 
-  const leftRepeatCount = Math.max(4,
-    Math.ceil(requiredTrackHeight / leftVisualTileHeight) + 2);
-
-  const rightRepeatCount = Math.max(4,
-    Math.ceil(requiredTrackHeight / rightVisualTileHeight) + 2);
-
-  return createPortal((
+  return (
     <div
       aria-hidden
-      className={s.base}
+      className={className}
+      style={style}
     >
       <CakeColumn
         pattern={LEFT_COLUMN_PATTERN}
@@ -141,6 +128,17 @@ export function ArtworksBackground() {
         scale={scale}
         tileHeight={rightTileHeight}
       />
+    </div>
+  );
+}
+
+export function ArtworksBackground() {
+  return createPortal((
+    <div
+      aria-hidden
+      className={s.base}
+    >
+      <CakeBackgroundLayer />
     </div>
   ),
   document.body);

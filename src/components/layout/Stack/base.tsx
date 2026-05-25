@@ -17,6 +17,7 @@ export function Stack({
   padding,
   spacing,
   background,
+  rounded,
   className,
   style,
   children,
@@ -36,6 +37,7 @@ export function Stack({
     padding,
     spacing,
     background,
+    rounded,
   }, breakpoint);
 
   return (
