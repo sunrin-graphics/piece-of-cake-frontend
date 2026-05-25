@@ -8,13 +8,11 @@ import {
 } from './config';
 import {
   useDocumentHeight,
-  useParallaxScroll,
   useViewportHeight,
   useViewportWidth,
 } from './useParallaxScroll';
 
 export function useCakeBackgroundState() {
-  const scrollY = useParallaxScroll();
   const documentHeight = useDocumentHeight();
   const viewportHeight = useViewportHeight();
   const viewportWidth = useViewportWidth();
@@ -33,7 +31,6 @@ export function useCakeBackgroundState() {
     Math.ceil(trackHeight / rightVisualTileHeight) + 2);
 
   return {
-    scrollY,
     scale,
     leftRepeatCount,
     rightRepeatCount,

@@ -1,15 +1,4 @@
-import { useLenis } from 'lenis/react';
 import { useEffect, useState } from 'react';
-
-export function useParallaxScroll() {
-  const [scrollY, setScrollY] = useState(0);
-
-  useLenis(lenis => {
-    setScrollY(lenis.scroll);
-  });
-
-  return scrollY;
-}
 
 export function useDocumentHeight() {
   const [height, setHeight] = useState(0);

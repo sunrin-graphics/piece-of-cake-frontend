@@ -1,6 +1,8 @@
 import * as s from './styles.css';
 
 import { createPortal } from 'react-dom';
+import { useEffect, useRef } from 'react';
+import { useLenis } from 'lenis/react';
 import { joinClassNames } from '@/components/layout/Stack/utils/joinClassNames';
 import {
   type CakePlacement,
@@ -17,7 +19,6 @@ function CakeColumn({
   pattern,
   align,
   parallaxFactor,
-  scrollY,
   repeatCount,
   scale,
   tileHeight,
@@ -25,11 +26,45 @@ function CakeColumn({
   pattern: CakePlacement[];
   align: 'left' | 'right';
   parallaxFactor: number;
-  scrollY: number;
   repeatCount: number;
   scale: number;
   tileHeight: number;
 }) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef(new Map<string, HTMLDivElement>());
+  const scaleRef = useRef(scale);
+  const scrollYRef = useRef(0);
+
+  useEffect(() => {
+    scaleRef.current = scale;
+    applyTransforms(scrollYRef.current, scale);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scale]);
+
+  function applyTransforms(scrollY: number, currentScale: number) {
+    if (trackRef.current) {
+      trackRef.current.style.transform = `translate3d(0, ${(-scrollY * parallaxFactor) / currentScale}px, 0)`;
+    }
+
+    for (const [key, el] of itemRefs.current) {
+      if (!el) continue;
+      const placementId = key.split('-tile-')[0];
+      const placement = pattern.find(p => p.id === placementId);
+
+      if (placement?.parallaxFactor != null) {
+        const factor = placement.parallaxFactor;
+        const extraY = (-scrollY * (factor - parallaxFactor)) / currentScale;
+
+        el.style.transform = `translateY(${extraY}px)`;
+      }
+    }
+  }
+
+  useLenis(lenis => {
+    scrollYRef.current = lenis.scroll;
+    applyTransforms(lenis.scroll, scaleRef.current);
+  });
+
   return (
     <div className={align === 'left' ? s.columnLeft : s.columnRight}>
       <div
@@ -37,8 +72,8 @@ function CakeColumn({
         style={{ transform: `scale(${scale})` }}
       >
         <div
+          ref={trackRef}
           className={s.columnTrack}
-          style={{ transform: `translate3d(0, ${(-scrollY * parallaxFactor) / scale}px, 0)` }}
         >
           {Array.from({ length: repeatCount }, (_, tileIndex) => (
             <div
@@ -56,44 +91,50 @@ function CakeColumn({
                 flip,
                 offsetTopPercent,
                 parallaxFactor: cakeParallaxFactor,
-              }) => {
-                const factor = cakeParallaxFactor ?? parallaxFactor;
-                const extraY = (-scrollY * (factor - parallaxFactor)) / scale;
+              }) => (
+                <div
+                  key={`${id}-${tileIndex}`}
+                  ref={el => {
+                    const key = `${id}-tile-${tileIndex}`;
 
-                return (
+                    if (cakeParallaxFactor != null) {
+                      if (el) {
+                        itemRefs.current.set(key, el);
+                      }
+                      else {
+                        itemRefs.current.delete(key);
+                      }
+                    }
+                  }}
+                  className={s.cakeItem}
+                  style={{
+                    top: resolvePlacementTop(topPercent),
+                    width: resolvePercent(widthPercent),
+                    ...align === 'left'
+                      ? { left: resolvePercent(xPercent) }
+                      : { right: resolvePercent(xPercent) },
+                  }}
+                >
                   <div
-                    key={`${id}-${tileIndex}`}
-                    className={s.cakeItem}
                     style={{
-                      top: resolvePlacementTop(topPercent),
-                      width: resolvePercent(widthPercent),
-                      ...align === 'left'
-                        ? { left: resolvePercent(xPercent) }
-                        : { right: resolvePercent(xPercent) },
-                      transform: `translateY(${extraY}px)`,
+                      transform: `rotate(${rotate}deg)`,
+                      transformOrigin: align === 'left' ? 'top left' : 'top right',
                     }}
                   >
-                    <div
+                    <Cake
                       style={{
-                        transform: `rotate(${rotate}deg)`,
-                        transformOrigin: align === 'left' ? 'top left' : 'top right',
+                        display: 'block',
+                        width: '100%',
+                        height: 'auto',
+                        transform: resolveCakeInnerTransform({
+                          offsetTopPercent,
+                          flip,
+                        }),
                       }}
-                    >
-                      <Cake
-                        style={{
-                          display: 'block',
-                          width: '100%',
-                          height: 'auto',
-                          transform: resolveCakeInnerTransform({
-                            offsetTopPercent,
-                            flip,
-                          }),
-                        }}
-                      />
-                    </div>
+                    />
                   </div>
-                );
-              })}
+                </div>
+              ))}
             </div>
           ))}
         </div>
@@ -106,7 +147,6 @@ function CakeBackgroundLayer({ className }: {
   className?: string;
 }) {
   const {
-    scrollY,
     scale,
     leftRepeatCount,
     rightRepeatCount,
@@ -123,7 +163,6 @@ function CakeBackgroundLayer({ className }: {
         pattern={LEFT_COLUMN_PATTERN}
         align='left'
         parallaxFactor={PARALLAX.left}
-        scrollY={scrollY}
         repeatCount={leftRepeatCount}
         scale={scale}
         tileHeight={leftTileHeight}
@@ -133,7 +172,6 @@ function CakeBackgroundLayer({ className }: {
         pattern={RIGHT_COLUMN_PATTERN}
         align='right'
         parallaxFactor={PARALLAX.right}
-        scrollY={scrollY}
         repeatCount={rightRepeatCount}
         scale={scale}
         tileHeight={rightTileHeight}
