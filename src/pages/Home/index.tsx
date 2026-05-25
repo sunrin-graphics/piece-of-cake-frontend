@@ -4,12 +4,7 @@ import { CakeBackground } from '@/components/CakeBackground';
 import { HStack, VStack } from '@/components/layout/Stack';
 import { Footer } from '@/components/sections/Footer';
 import { Header } from '@/components/sections/Header';
-import {
-  HomeExhibitionDescription,
-  HomeHero,
-  HomeThanks,
-  HomeYoutube,
-} from '@/pages/Home/sections';
+import { HomeExhibitionDescription, HomeHero, HomeThanks } from '@/pages/Home/sections';
 
 export function HomePage() {
   return (
@@ -26,7 +21,7 @@ export function HomePage() {
         <Header />
         <HomeHero />
         <HomeExhibitionDescription />
-        <HomeYoutube />
+        {/* <HomeYoutube /> */}
         <HomeThanks />
 
         <HStack

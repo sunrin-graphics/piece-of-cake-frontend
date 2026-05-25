@@ -13,3 +13,17 @@ export const link = style([
 ]);
 
 export const opacity = style({ opacity: 0.5 });
+
+export const disabled = style({
+  opacity: 0.5,
+  cursor: 'not-allowed',
+  pointerEvents: 'none',
+  selectors: {
+    '&:hover': {
+      color: 'inherit', transform: 'none',
+    },
+    '&:active': {
+      color: 'inherit', transform: 'none',
+    },
+  },
+});
