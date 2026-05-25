@@ -1,15 +1,22 @@
 import * as s from './page.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
+import { useWorks } from '@/api/works';
 import { CakeBackground } from '@/components/CakeBackground';
 import { HStack, VStack } from '@/components/layout/Stack';
 import { Footer } from '@/components/sections/Footer';
 import { Header } from '@/components/sections/Header';
 import { Typography } from '@/components/ui/Typography';
-
-const SCROLL_SECTION_COUNT = 300;
+import { ArtworkList } from '@/pages/Artworks/components/ArtworkList';
+import { mapWorksToListItems } from '@/pages/Artworks/data';
 
 export function ArtworksPage() {
+  const {
+    data,
+    isPending,
+    isError,
+  } = useWorks();
+
   return (
     <VStack
       fullWidth
@@ -25,20 +32,30 @@ export function ArtworksPage() {
 
         <VStack
           fullWidth
-          spacing={16}
+          padding={[24, 32]}
         >
-          {Array.from({ length: SCROLL_SECTION_COUNT }, (_, index) => (
-            <HStack
-              key={index}
-              padding={16}
+          {isPending && (
+            <Typography
+              variant='body.default'
+              color={colorVars.grayscale[100]}
+              textAlign='center'
             >
-              <Typography
-                color={colorVars.grayscale[100]}
-                variant='title.bigger'
-              >선린인터넷고등학교 콘텐츠디자인과
-              </Typography>
-            </HStack>
-          ))}
+              작품 목록을 불러오는 중입니다.
+            </Typography>
+          )}
+
+          {isError && (
+            <Typography
+              variant='body.default'
+              color={colorVars.brand.cherishCherry}
+              textAlign='center'
+            >
+              작품 목록을 불러오지 못했습니다.
+            </Typography>
+          )}
+
+          {data != null &&
+            <ArtworkList items={mapWorksToListItems(data)} />}
         </VStack>
 
         <HStack
