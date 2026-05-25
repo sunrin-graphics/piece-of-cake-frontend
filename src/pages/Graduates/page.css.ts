@@ -1,6 +1,6 @@
 import { colorVars } from '@/styles/theme/colors.css';
 
-import { globalStyle, keyframes, style } from '@vanilla-extract/css';
+import { keyframes, style } from '@vanilla-extract/css';
 import { BREAKPOINTS } from '@/components/layout/Stack/utils/breakpoints';
 
 export const page = style({ position: 'relative' });
