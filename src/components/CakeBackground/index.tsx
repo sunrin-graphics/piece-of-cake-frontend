@@ -231,14 +231,16 @@ export function CakeBackground({
       aria-hidden
       className={joinClassNames(placement === 'fixed' ? s.fixed : s.absolute, className)}
     >
-      <CakeBackgroundLayer
-        className={s.layer}
-        fillHeight={fillHeight}
-        parallax={effectiveParallax}
-        style={topOffset != null && topOffset > 0
-          ? { paddingTop: topOffset }
-          : undefined}
-      />
+      {!isMobile && (
+        <CakeBackgroundLayer
+          className={s.layer}
+          fillHeight={fillHeight}
+          parallax={effectiveParallax}
+          style={topOffset != null && topOffset > 0
+            ? { paddingTop: topOffset }
+            : undefined}
+        />
+      )}
     </div>
   );
 
