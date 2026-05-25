@@ -1,7 +1,8 @@
 import * as s from './page.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
-import type { ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
+import { useGuestbookEntries } from '@/api/guestbook';
 import PieceOfCakeLabel from '@/assets/icons/piece-of-cake-label.svg?react';
 import Barcode from '@/assets/images/barcode.svg?react';
 import { CakeBackground } from '@/components/CakeBackground';
@@ -9,12 +10,8 @@ import { VStack } from '@/components/layout/Stack';
 import { Footer } from '@/components/sections/Footer';
 import { Header } from '@/components/sections/Header';
 import { Typography } from '@/components/ui/Typography';
-import {
-  countCharacters,
-  countWords,
-  formatEntryNumber,
-  guestbookEntries,
-} from '@/pages/Guestbook/data';
+import { WriteGuestbookModal } from '@/pages/Guestbook/components/WriteModal';
+import { countCharacters, countWords, formatEntryNumber } from '@/pages/Guestbook/data';
 
 function ReceiptText({ children, className }: {
   children: ReactNode;
@@ -41,9 +38,11 @@ function ReceiptDivider() {
 }
 
 export function GuestbookPage() {
-  const itemCount = guestbookEntries.length;
-  const wordCount = countWords(guestbookEntries);
-  const characterCount = countCharacters(guestbookEntries);
+  const { data: entries = [] } = useGuestbookEntries();
+  const [modalOpen, setModalOpen] = useState(false);
+  const itemCount = entries.length;
+  const wordCount = countWords(entries);
+  const characterCount = countCharacters(entries);
 
   return (
     <VStack
@@ -88,7 +87,7 @@ export function GuestbookPage() {
 
           <ReceiptDivider />
 
-          {guestbookEntries.map((entry, index) => (
+          {entries.map((entry, index) => (
             <div
               key={entry.id}
               className={s.receiptBlock}
@@ -142,6 +141,22 @@ export function GuestbookPage() {
 
         <Footer />
       </VStack>
+
+      <button
+        aria-label='방명록 작성하기'
+        className={s.floatingButton}
+        type='button'
+        onClick={() => setModalOpen(true)}
+      >
+        <Typography
+          variant='body.default'
+          color={colorVars.static.white}
+        >
+          방명록 작성하기
+        </Typography>
+      </button>
+
+      {modalOpen && <WriteGuestbookModal onClose={() => setModalOpen(false)} />}
     </VStack>
   );
 }

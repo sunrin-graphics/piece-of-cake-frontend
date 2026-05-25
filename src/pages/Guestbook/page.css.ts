@@ -1,3 +1,4 @@
+import { interactive } from '@/styles/interactive.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
 import { style } from '@vanilla-extract/css';
@@ -94,3 +95,21 @@ export const barcode = style({
   height: 'auto',
   marginInline: 'auto',
 });
+
+export const floatingButton = style([
+  interactive,
+  {
+    position: 'fixed',
+    bottom: 24,
+    right: 24,
+    zIndex: 100,
+    paddingBlock: 12,
+    paddingInline: 24,
+    borderRadius: 100,
+    backgroundColor: colorVars.brand.cherishCherry,
+    outline: `2px solid ${colorVars.brand.brownie}`,
+    outlineOffset: 0,
+    border: 'none',
+    cursor: 'pointer',
+  },
+]);
