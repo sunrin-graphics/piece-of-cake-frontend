@@ -4,7 +4,7 @@ import { colorVars } from '@/styles/theme/colors.css';
 import { DStack, HStack, VStack } from '@/components/layout/Stack';
 import { FooterCopyright, FooterMembers } from '@/components/sections/Footer/sections';
 import { Separator } from '@/components/ui/Separator';
-import Label from './assets/label.svg?react';
+import PieceOfCakeLabel from '@/assets/icons/piece-of-cake-label.svg?react';
 
 export function Footer() {
   return (
@@ -43,7 +43,7 @@ export function Footer() {
         fullWidth
         padding={16}
       >
-        <Label
+        <PieceOfCakeLabel
           aria-label='Piece of Cake'
           role='img'
         />
