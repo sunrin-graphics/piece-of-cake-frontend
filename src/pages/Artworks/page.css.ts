@@ -12,14 +12,6 @@ const spin = keyframes({
   '100%': { transform: 'rotate(360deg)' },
 });
 
-export const statusState = style({
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  justifyContent: 'center',
-  gap: '8px',
-  width: '100%',
-  minHeight: '200px',
-});
+export const statusState = style({ minHeight: '200px' });
 
 export const spinner = style({ animation: `${spin} 1s linear infinite` });

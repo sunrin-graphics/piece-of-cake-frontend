@@ -4,7 +4,7 @@ import { colorVars } from '@/styles/theme/colors.css';
 import { CircleAlert, Loader2, RefreshCw } from 'lucide-react';
 import { useWorks } from '@/api/works';
 import { CakeBackground } from '@/components/CakeBackground';
-import { HStack, VStack } from '@/components/layout/Stack';
+import { VStack } from '@/components/layout/Stack';
 import { Footer } from '@/components/sections/Footer';
 import { Header } from '@/components/sections/Header';
 import { Button } from '@/components/ui/Button';
@@ -22,88 +22,156 @@ export function ArtworksPage() {
   } = useWorks();
 
   return (
+
     <VStack
+
       fullWidth
+
       className={s.page}
+
     >
+
       <CakeBackground />
+      <Header />
 
       <VStack
         fullWidth
+        spacing={16}
         className={s.content}
+        padding={24}
       >
-        <Header />
 
-        <VStack
-          fullWidth
-          padding={[24, 32]}
-        >
-          {isPending && (
-            <div className={s.statusState}>
-              <Loader2
-                aria-hidden
-                className={s.spinner}
-                color={colorVars.grayscale[100]}
-                size={24}
-              />
+        {isPending && (
 
-              <Typography
-                variant='body.default'
-                color={colorVars.grayscale[100]}
-                textAlign='center'
-              >
-                불러오는 중...
-              </Typography>
-            </div>
-          )}
+          <VStack
 
-          {isError && (
-            <div className={s.statusState}>
-              <CircleAlert
-                aria-hidden
-                color={colorVars.brand.cherishCherry}
-                size={24}
-              />
+            fullWidth
 
-              <Typography
-                variant='body.default'
-                color={colorVars.brand.cherishCherry}
-                textAlign='center'
-              >
-                작품 목록을 불러오지 못했습니다.
-              </Typography>
+            align='center'
 
-              <Button
-                type='button'
-                disabled={isFetching}
-                leading={(
-                  <RefreshCw
-                    aria-hidden
-                    className={isFetching ? s.spinner : undefined}
-                    color={colorVars.brand.chocolate}
-                    size={16}
-                  />
-                )}
-                onClick={() => {
-                  void refetch();
-                }}
-              >
-                다시 불러오기
-              </Button>
-            </div>
-          )}
+            justify='center'
 
-          {data != null &&
-            <ArtworkList items={mapWorksToListItems(data)} />}
-        </VStack>
+            spacing={8}
 
-        <HStack
-          fullWidth
-          padding={8}
-        >
-          <Footer />
-        </HStack>
+            className={s.statusState}
+
+          >
+
+            <Loader2
+
+              aria-hidden
+
+              className={s.spinner}
+
+              color={colorVars.grayscale[100]}
+
+              size={24}
+
+            />
+
+            <Typography
+
+              variant='body.default'
+
+              color={colorVars.grayscale[100]}
+
+              textAlign='center'
+
+            >
+
+              불러오는 중...
+
+            </Typography>
+
+          </VStack>
+
+        )}
+
+        {isError && (
+
+          <VStack
+
+            fullWidth
+
+            align='center'
+
+            justify='center'
+
+            spacing={8}
+
+            className={s.statusState}
+
+          >
+
+            <CircleAlert
+
+              aria-hidden
+
+              color={colorVars.brand.cherishCherry}
+
+              size={24}
+
+            />
+
+            <Typography
+
+              variant='body.default'
+
+              color={colorVars.brand.cherishCherry}
+
+              textAlign='center'
+
+            >
+
+              작품 목록을 불러오지 못했습니다.
+
+            </Typography>
+
+            <Button
+
+              type='button'
+
+              disabled={isFetching}
+
+              leading={(
+
+                <RefreshCw
+
+                  aria-hidden
+
+                  className={isFetching ? s.spinner : undefined}
+
+                  color={colorVars.brand.chocolate}
+
+                  size={16}
+
+                />
+
+              )}
+
+              onClick={() => {
+                void refetch();
+              }}
+
+            >
+
+              다시 불러오기
+
+            </Button>
+
+          </VStack>
+
+        )}
+
+        {data != null &&
+
+          <ArtworkList items={mapWorksToListItems(data)} />}
+
+        <Footer />
       </VStack>
+
     </VStack>
+
   );
 }
+

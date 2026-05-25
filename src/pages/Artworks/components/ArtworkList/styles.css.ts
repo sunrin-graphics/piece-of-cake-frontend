@@ -1,45 +1,62 @@
 import { colorVars } from '@/styles/theme/colors.css';
 
-import { style } from '@vanilla-extract/css';
+import { globalStyle, style } from '@vanilla-extract/css';
+import { BREAKPOINTS } from '@/components/layout/Stack/utils/breakpoints';
 
-export const list = style({
-  width: '100%',
-  backgroundColor: colorVars.static.white,
-});
+export const list = style({ width: '100%' });
 
 export const rowGrid = style({
   display: 'grid',
-  gridTemplateColumns: '1fr minmax(280px, auto) minmax(160px, auto)',
+  width: '100%',
+  gridTemplateColumns: 'minmax(0, 1fr) 40%',
   gap: 24,
   alignItems: 'center',
-  padding: '14px 32px',
+  padding: '6px 8px',
+  '@media': { [`screen and (min-width: ${BREAKPOINTS.tablet}px)`]: { gridTemplateColumns: 'minmax(0, 1fr) 25% 25%' } },
 });
 
-export const header = style([
-  rowGrid,
-  { backgroundColor: colorVars.static.black },
-]);
+export const header = style({
+  backgroundColor: colorVars.grayscale[6],
+  border: `1.5px solid ${colorVars.grayscale[6]}`,
+});
 
 export const row = style({
-  borderBottom: `1px solid ${colorVars.grayscale[90]}`,
+  backgroundColor: colorVars.static.white,
+  border: `1.5px solid ${colorVars.grayscale[6]}`,
+  transition: 'background-color 0.35s ease',
   cursor: 'pointer',
+  selectors: { '& + &': { borderTop: 'none' } },
 });
 
-export const rowExpanded = style({ backgroundColor: colorVars.brand.cherishCherry });
+globalStyle(`${header} + ${row}`, { borderTop: 'none' });
 
-export const ingredientsCell = style({ textAlign: 'right' });
+export const ingredientsCell = style({
+  '@media': { [`screen and (max-width: ${BREAKPOINTS.tablet - 1}px)`]: { display: 'none' } },
+});
 
-export const designersCell = style({ textAlign: 'right' });
+export const designersCell = style({});
 
-export const previewWrap = style({
-  padding: '0 32px 32px',
-  overflow: 'hidden',
+export const previewWrap = style({ padding: '4px 8px 6px' });
+
+export const documentPreview = style({
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: 8,
+  width: 320,
+  height: 200,
+  backgroundColor: colorVars.grayscale[90],
+  outline: `1.5px solid ${colorVars.grayscale[6]}`,
+  outlineOffset: '-1.5px',
 });
 
 export const previewImage = style({
   display: 'block',
-  width: 280,
-  height: 320,
+  width: 320,
+  height: 200,
   objectFit: 'cover',
   backgroundColor: colorVars.brand.cottonPink,
+  outline: `1.5px solid ${colorVars.grayscale[6]}`,
+  outlineOffset: '-1.5px',
 });

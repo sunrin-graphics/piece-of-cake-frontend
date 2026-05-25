@@ -9,6 +9,7 @@ import { joinClassNames } from '@/components/layout/Stack/utils/joinClassNames';
 import { HeaderLink } from '@/components/sections/Header/link';
 
 const SCROLL_THRESHOLD = 100;
+
 export function Header() {
   const [scrollY, setScrollY] = useState(0);
 
@@ -40,7 +41,9 @@ export function Header() {
           <Logo />
         </Link>
 
-        <HStack spacing={24}>          <HeaderLink
+        <HStack spacing={24}>
+
+          <HeaderLink
             href='/artworks'
             label='작품 목록'
           />
