@@ -1,4 +1,3 @@
-import { interactiveLinkCherryFlat, scaleTransition } from '@/styles/interactive.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
 import { globalStyle, keyframes, style } from '@vanilla-extract/css';
@@ -6,7 +5,9 @@ import { BREAKPOINTS } from '@/components/layout/Stack/utils/breakpoints';
 
 export const page = style({ position: 'relative' });
 
-export const content = style({ position: 'relative', zIndex: 1 });
+export const content = style({
+  position: 'relative', zIndex: 1,
+});
 
 const spin = keyframes({
   from: { transform: 'rotate(0deg)' },
@@ -22,11 +23,7 @@ export const grid = style({
   width: '100%',
   gridTemplateColumns: '1fr',
   gap: 12,
-  '@media': {
-    [`screen and (min-width: ${BREAKPOINTS.desktop}px)`]: {
-      gridTemplateColumns: 'repeat(3, 1fr)',
-    },
-  },
+  '@media': { [`screen and (min-width: ${BREAKPOINTS.desktop}px)`]: { gridTemplateColumns: 'repeat(3, 1fr)' } },
 });
 
 export const card = style({
@@ -101,30 +98,21 @@ export const infoValueText = style({
 });
 
 /* ── 링크 ── */
-export const infoValueLink = style([
-  interactiveLinkCherryFlat,
-  {
-    display: 'flex',
-    alignItems: 'center',
-    gap: 4,
-    minWidth: 0,
-    padding: '6px 8px',
-    textDecoration: 'none',
-  },
-]);
-
-export const infoValueLinkInner = style({
-  transform: 'scale(1)',
-  transformOrigin: 'left center',
-  transition: scaleTransition,
+export const infoValueLink = style({
+  color: colorVars.brand.cherishCherry,
   display: 'flex',
   alignItems: 'center',
   gap: 4,
   minWidth: 0,
-  selectors: {
-    [`${infoValueLink}:hover &`]: { transform: 'scale(1.05)' },
-    [`${infoValueLink}:active &`]: { transform: 'scale(0.95)' },
-  },
+  padding: '6px 8px',
+  textDecoration: 'none',
+});
+
+export const infoValueLinkInner = style({
+  display: 'flex',
+  alignItems: 'center',
+  gap: 4,
+  minWidth: 0,
 });
 
 globalStyle(`${infoValueLinkInner} svg`, { flexShrink: 0 });
