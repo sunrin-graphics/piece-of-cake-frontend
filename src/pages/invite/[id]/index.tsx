@@ -1,13 +1,13 @@
-import { useParams } from 'react-router';
-
-import { VStack } from '@/components/layout/Stack';
-import { Typography } from '@/components/ui/Typography';
-import { colorVars } from '@/styles/theme/colors.css';
 import * as styles from '../styles.css';
-import PieceOfCakeTextLogo from '@/assets/icons/piece-of-cake-text-logo.svg?react';
+import { colorVars } from '@/styles/theme/colors.css';
+
+import { Globe, MapPin } from 'lucide-react';
+import { useParams } from 'react-router';
 import CakeHeaderIcon from '@/assets/icons/cake-header.svg?react';
 import InstagramIcon from '@/assets/icons/instagram.svg?react';
-import { Globe, MapPin } from 'lucide-react';
+import PieceOfCakeTextLogo from '@/assets/icons/piece-of-cake-text-logo.svg?react';
+import { VStack } from '@/components/layout/Stack';
+import { Typography } from '@/components/ui/Typography';
 
 const EXHIBITION_MESSAGE = `완성된 결과물을 보며 사람들은 쉽게 말합니다.
 시선을 사로잡는 화려한 색감, 완벽한 레이아웃.
@@ -24,7 +24,9 @@ const ICON_SIZE = 20;
 const ICON_STROKE_WIDTH = 1.25;
 
 export function InviteViewPage() {
-  const { code } = useParams<{ code: string }>();
+  useParams<{
+    code: string;
+  }>();
 
   // TODO: fetch invite data by code
   const inviteData = {
@@ -33,11 +35,26 @@ export function InviteViewPage() {
   };
 
   return (
-    <VStack fullWidth align='center' className={styles.pageContainer}>
-      <VStack fullWidth spacing={0} padding={[0, 0, 32, 0]}>
+    <VStack
+      fullWidth
+      align='center'
+      className={styles.pageContainer}
+    >
+      <VStack
+        fullWidth
+        spacing={0}
+        padding={[
+          0, 0, 32, 0,
+        ]}
+      >
         <CakeHeaderIcon className={styles.cakeHeader} />
 
-        <VStack fullWidth padding={4} spacing={4} background='#ffffff'>
+        <VStack
+          fullWidth
+          padding={4}
+          spacing={4}
+          background='#ffffff'
+        >
           <div className={styles.logoFrame}>
             <div className={styles.logoInner}>
               <PieceOfCakeTextLogo />
@@ -55,9 +72,13 @@ export function InviteViewPage() {
           <div className={styles.letterFrame}>
             <div className={styles.letterInner}>
               <VStack spacing={12}>
-                <Typography variant='title.display' color={colorVars.brand.brownie}>
+                <Typography
+                  variant='title.display'
+                  color={colorVars.brand.brownie}
+                >
                   To. {inviteData.to}
                 </Typography>
+
                 <Typography
                   variant='body.paragraph'
                   color={colorVars.brand.brownie}
@@ -65,10 +86,13 @@ export function InviteViewPage() {
                 >
                   {EXHIBITION_MESSAGE}
                 </Typography>
+
                 <Typography
                   variant='title.display'
                   color={colorVars.brand.brownie}
-                  style={{ textAlign: 'right', width: '100%' }}
+                  style={{
+                    textAlign: 'right', width: '100%',
+                  }}
                 >
                   From. {inviteData.from}
                 </Typography>
@@ -79,13 +103,24 @@ export function InviteViewPage() {
           <div className={styles.infoFrame}>
             <div className={styles.infoInner}>
               <VStack spacing={8}>
-                <Typography variant='title.primary' color={colorVars.brand.brownie}>
+                <Typography
+                  variant='title.primary'
+                  color={colorVars.brand.brownie}
+                >
                   전시 정보
                 </Typography>
-                <Typography variant='body.default' color={colorVars.brand.brownie}>
+
+                <Typography
+                  variant='body.default'
+                  color={colorVars.brand.brownie}
+                >
                   {EXHIBITION_LOCATION}
                 </Typography>
-                <Typography variant='body.default' color={colorVars.brand.brownie}>
+
+                <Typography
+                  variant='body.default'
+                  color={colorVars.brand.brownie}
+                >
                   {EXHIBITION_DATE}
                 </Typography>
               </VStack>
@@ -100,30 +135,55 @@ export function InviteViewPage() {
                 rel='noopener noreferrer'
                 className={styles.actionButton}
               >
-                <Globe width={ICON_SIZE} height={ICON_SIZE} strokeWidth={ICON_STROKE_WIDTH} />
-                <Typography variant='body.default' color={colorVars.brand.brownie}>
+                <Globe
+                  width={ICON_SIZE}
+                  height={ICON_SIZE}
+                  strokeWidth={ICON_STROKE_WIDTH}
+                />
+
+                <Typography
+                  variant='body.default'
+                  color={colorVars.brand.brownie}
+                >
                   웹사이트
                 </Typography>
               </a>
+
               <a
                 href='https://instagram.com'
                 target='_blank'
                 rel='noopener noreferrer'
                 className={styles.actionButton}
               >
-                <InstagramIcon width={ICON_SIZE} height={ICON_SIZE} />
-                <Typography variant='body.default' color={colorVars.brand.brownie}>
+                <InstagramIcon
+                  width={ICON_SIZE}
+                  height={ICON_SIZE}
+                />
+
+                <Typography
+                  variant='body.default'
+                  color={colorVars.brand.brownie}
+                >
                   인스타그램
                 </Typography>
               </a>
+
               <a
                 href='https://map.naver.com'
                 target='_blank'
                 rel='noopener noreferrer'
                 className={styles.actionButton}
               >
-                <MapPin width={ICON_SIZE} height={ICON_SIZE} strokeWidth={ICON_STROKE_WIDTH} />
-                <Typography variant='body.default' color={colorVars.brand.brownie}>
+                <MapPin
+                  width={ICON_SIZE}
+                  height={ICON_SIZE}
+                  strokeWidth={ICON_STROKE_WIDTH}
+                />
+
+                <Typography
+                  variant='body.default'
+                  color={colorVars.brand.brownie}
+                >
                   지도 보기
                 </Typography>
               </a>

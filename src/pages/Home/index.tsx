@@ -1,11 +1,11 @@
 import * as s from './page.css';
+import { colorVars } from '@/styles/theme/colors.css';
 
 import { CakeBackground } from '@/components/CakeBackground';
 import { HStack, VStack } from '@/components/layout/Stack';
 import { Footer } from '@/components/sections/Footer';
 import { Header } from '@/components/sections/Header';
-import { HomeExhibitionDescription, Hero } from '@/pages/Home/sections';
-import { colorVars } from '@/styles/theme/colors.css';
+import { HomeExhibitionDescription, HomeHero, HomeThanks } from '@/pages/Home/sections';
 
 export function HomePage() {
   return (
@@ -20,10 +20,9 @@ export function HomePage() {
         className={s.content}
       >
         <Header />
-
-        <Hero />
-
+        <HomeHero />
         <HomeExhibitionDescription />
+        <HomeThanks />
 
         <HStack
           fullWidth

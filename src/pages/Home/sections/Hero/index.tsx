@@ -5,7 +5,7 @@ import PieceOfCakeMain from '@/assets/images/piece-of-cake-main.svg?react';
 import { HStack, VStack } from '@/components/layout/Stack';
 import { CustomTypo } from '@/components/ui/Typography';
 
-export function Hero() {
+export function HomeHero() {
   return (
     <HStack
       fullWidth
