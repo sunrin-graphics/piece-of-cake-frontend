@@ -11,7 +11,7 @@ export const rowGrid = style({
   gridTemplateColumns: 'minmax(0, 1fr) 40%',
   gap: 24,
   alignItems: 'center',
-  padding: '6px 8px',
+  padding: '6px 8px 0',
   '@media': { [`screen and (min-width: ${BREAKPOINTS.tablet}px)`]: { gridTemplateColumns: 'minmax(0, 1fr) 25% 25%' } },
 });
 
