@@ -11,12 +11,14 @@ type MemberEntry = {
 
 type MemberSection = {
   title: string;
+  href?: string;
   members: MemberEntry[];
 };
 
 const members: MemberSection[] = [
   {
     title: '선린인터넷고등학교\n콘텐츠디자인과 졸업전시회',
+    href: 'https://www.instagram.com/sunrin.design_exhibit/',
     members: [
       {
         role: '웹 디자인',
@@ -117,13 +119,32 @@ export function FooterMembers() {
             padding={16}
             spacing={4}
           >
-            <Typography
-              whiteSpace='pre-line'
-              variant='body.accent'
-              color={colorVars.grayscale[6]}
-            >
-              {section.title}
-            </Typography>
+            {section.href != null
+              ? (
+                <a
+                  href={section.href}
+                  rel='noreferrer'
+                  target='_blank'
+                  style={{ textDecoration: 'none' }}
+                >
+                  <Typography
+                    whiteSpace='pre-line'
+                    variant='body.accent'
+                    color={colorVars.grayscale[6]}
+                  >
+                    {section.title}
+                  </Typography>
+                </a>
+              )
+              : (
+                <Typography
+                  whiteSpace='pre-line'
+                  variant='body.accent'
+                  color={colorVars.grayscale[6]}
+                >
+                  {section.title}
+                </Typography>
+              )}
 
             <MemberSectionContent entries={section.members} />
           </VStack>
