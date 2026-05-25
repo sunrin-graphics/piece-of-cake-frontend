@@ -3,6 +3,7 @@ import * as s from './styles.css';
 import { useLenis } from 'lenis/react';
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { BREAKPOINTS } from '@/components/layout/Stack/utils/breakpoints';
 import { joinClassNames } from '@/components/layout/Stack/utils/joinClassNames';
 import {
   type CakePlacement,
@@ -12,6 +13,7 @@ import {
   resolvePlacementTop,
 } from './config';
 import { useCakeBackgroundState } from './useCakeBackgroundState';
+import { useViewportWidth } from './useParallaxScroll';
 
 function CakeColumn({
   pattern,
@@ -220,6 +222,10 @@ export function CakeBackground({
   placement = 'fixed',
   topOffset,
 }: CakeBackgroundProps) {
+  const viewportWidth = useViewportWidth();
+  const isMobile = viewportWidth > 0 && viewportWidth < BREAKPOINTS.tablet;
+  const effectiveParallax = parallax && !isMobile;
+
   const content = (
     <div
       aria-hidden
@@ -228,7 +234,7 @@ export function CakeBackground({
       <CakeBackgroundLayer
         className={s.layer}
         fillHeight={fillHeight}
-        parallax={parallax}
+        parallax={effectiveParallax}
         style={topOffset != null && topOffset > 0
           ? { paddingTop: topOffset }
           : undefined}
