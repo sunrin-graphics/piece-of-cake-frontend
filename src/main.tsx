@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import { RootLayout } from '@/layouts/RootLayout';
 import { AboutPage } from '@/pages/AboutPage';
-import { HomePage } from '@/pages/HomePage';
+import { HomePage } from '@/pages/Home';
 
 import '@/styles/base.css.ts';
 import '@/styles/reset.css.ts';

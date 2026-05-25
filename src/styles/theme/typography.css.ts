@@ -22,7 +22,7 @@ function resolveTypographyStyle({
     fontWeight,
     fontSize: `${fontSize}px`,
     lineHeight,
-    ...(letterSpacing ? { letterSpacing } : {}),
+    ...letterSpacing ? { letterSpacing } : {},
   };
 }
 

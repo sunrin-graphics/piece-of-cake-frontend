@@ -2,7 +2,7 @@ import * as s from './styles.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
 import { DStack, HStack, VStack } from '@/components/layout/Stack';
-import { FooterCopyright, FooterMembers } from '@/components/ui/Footer/sections';
+import { FooterCopyright, FooterMembers } from '@/components/sections/Footer/sections';
 import { Separator } from '@/components/ui/Separator';
 import Label from './assets/label.svg?react';
 
@@ -10,6 +10,7 @@ export function Footer() {
   return (
     <VStack
       fullWidth
+      as='footer'
       background={colorVars.static.white}
       className={s.base}
     >

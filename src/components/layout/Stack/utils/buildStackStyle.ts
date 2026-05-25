@@ -8,6 +8,7 @@ import type {
   StackDirection,
 } from '../types';
 import { resolveBackground } from './resolveBackground';
+import { resolveDimension } from './resolveDimension';
 import { resolveAlign, resolveJustify } from './resolveFlexAlignment';
 import { resolvePadding } from './resolvePadding';
 import { resolveResponsive } from './resolveResponsive';
@@ -19,6 +20,8 @@ export interface StackStyleProps {
   align?: Responsive<FlexPosition>;
   fullWidth?: Responsive<boolean>;
   fullHeight?: Responsive<boolean>;
+  width?: number | string;
+  height?: number | string;
   padding?: Responsive<PaddingValue>;
   spacing?: Responsive<number>;
   background?: Responsive<StackBackgroundValue>;
@@ -34,6 +37,8 @@ export function buildStackStyle(props: StackStyleProps,
   const padding = resolveResponsive(props.padding, breakpoint);
   const spacing = resolveResponsive(props.spacing, breakpoint);
   const background = resolveResponsive(props.background, breakpoint);
+  const width = resolveDimension(props.width);
+  const height = resolveDimension(props.height);
 
   return {
     flexDirection: direction === 'vertical' ? 'column' : 'row',
@@ -42,7 +47,7 @@ export function buildStackStyle(props: StackStyleProps,
     ...spacing != null ? { gap: `${spacing}px` } : {},
     ...resolvePadding(padding),
     ...resolveBackground(background),
-    ...resolveSize('width', fullWidth),
-    ...resolveSize('height', fullHeight),
+    ...width != null ? { width } : resolveSize('width', fullWidth),
+    ...height != null ? { height } : resolveSize('height', fullHeight),
   };
 }

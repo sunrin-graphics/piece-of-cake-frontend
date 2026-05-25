@@ -51,5 +51,5 @@ export type BodyTypographyVariant = keyof typeof typography.body;
 export type TitleTypographyVariant = keyof typeof typography.title;
 
 export type TypographyToken =
-  | (typeof typography.body)[BodyTypographyVariant]
-  | (typeof typography.title)[TitleTypographyVariant];
+  | (typeof typography.body)[BodyTypographyVariant] |
+  (typeof typography.title)[TitleTypographyVariant];

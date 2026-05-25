@@ -1,0 +1,40 @@
+import { Link } from 'react-router';
+import Logo from '@/assets/icons/piece-of-cake.svg?react';
+import { HStack } from '@/components/layout/Stack';
+import { HeaderLink } from '@/components/sections/Header/link';
+
+export function Header() {
+  return (
+    <HStack
+      fullWidth
+      height={60}
+      align='center'
+      as='header'
+      justify='between'
+      padding={{
+        mobile: [0, 16], desktop: [0, 24], tablet: [0, 20],
+      }}
+    >
+      <Link to='/'>
+        <Logo />
+      </Link>
+
+      <HStack spacing={24}>
+        <HeaderLink
+          href='/works'
+          label='작품 목록'
+        />
+
+        <HeaderLink
+          href='/members'
+          label='참여 인원'
+        />
+
+        <HeaderLink
+          href='/guestbook'
+          label='방명록'
+        />
+      </HStack>
+    </HStack>
+  );
+}

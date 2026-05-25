@@ -1,7 +1,4 @@
-import {
-  bodyTypography,
-  titleTypography,
-} from '@/styles/theme';
+import { bodyTypography, titleTypography } from '@/styles/theme';
 
 export const typographyConfig = {
   'body.default': {

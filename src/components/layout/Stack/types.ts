@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef } from 'react';
+import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react';
 import type { BrandColor, GrayscaleScale } from '@/styles/theme/palette';
 
 export type Breakpoint = 'mobile' | 'tablet' | 'desktop';
@@ -8,11 +8,11 @@ export type Responsive<T> =
   Partial<Record<Breakpoint, T>>;
 
 export type StackBackgroundValue =
-  | string
-  | {
+  | string |
+  {
     grayscale: GrayscaleScale;
-  }
-  | {
+  } |
+  {
     brand: BrandColor;
   };
 
@@ -42,18 +42,24 @@ export type PaddingValue =
   [number, number, number, number] |
   PaddingSides;
 
-export interface StackProps extends ComponentPropsWithoutRef<'div'> {
+type StackBaseProps = {
+  as?: ElementType;
   direction?: Responsive<StackDirection>;
   justify?: Responsive<FlexPosition>;
   align?: Responsive<FlexPosition>;
   fullWidth?: Responsive<boolean>;
   fullHeight?: Responsive<boolean>;
+  width?: number | string;
+  height?: number | string;
   padding?: Responsive<PaddingValue>;
   spacing?: Responsive<number>;
   background?: StackBackground;
   className?: string;
-  children?: React.ReactNode;
-}
+  children?: ReactNode;
+};
+
+export type StackProps = StackBaseProps &
+  Omit<ComponentPropsWithoutRef<'div'>, keyof StackBaseProps>;
 
 export type VStackProps = Omit<StackProps, 'direction'>;
 export type HStackProps = Omit<StackProps, 'direction'>;
