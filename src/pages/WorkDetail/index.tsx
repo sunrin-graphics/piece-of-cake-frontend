@@ -84,7 +84,7 @@ function WorkInfoTable({ data }: {
 
       {data.graduates.length > 0 && (
         <div className={t.tableRow}>
-          <div className={t.grid}>
+          <div className={t.gridCenter}>
             <Typography
               variant='body.default'
               color={colorVars.grayscale[6]}
@@ -153,7 +153,7 @@ function WorkInfoTable({ data }: {
       </div>
 
       <div className={t.tableRow}>
-        <div className={t.grid}>
+        <div className={t.gridCenter}>
           <Typography
             variant='body.default'
             color={colorVars.grayscale[6]}

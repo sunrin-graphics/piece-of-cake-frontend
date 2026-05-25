@@ -13,6 +13,11 @@ export const grid = style({
   padding: '6px 8px',
 });
 
+export const gridCenter = style([
+  grid,
+  { alignItems: 'center' },
+]);
+
 export const tableHeader = style({
   backgroundColor: colorVars.grayscale[6],
   border: `1.5px solid ${colorVars.grayscale[6]}`,
