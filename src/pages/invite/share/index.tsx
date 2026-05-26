@@ -14,6 +14,23 @@ interface InviteShareProps {
   onReset: () => void;
 }
 
+const EXHIBITION_MESSAGE = (from: string, to: string, inviteUrl: string) => `
+안녕하세요!
+
+선린인터넷고등학교 콘텐츠디자인과 제14회 졸업전시회,
+〈PIECE OF CAKE!〉의 온라인 초대장을 보내드립니다. 🍰
+
+한 조각의 케이크처럼 쉽게 완성된 것처럼 보이지만,
+그 속에는 우리의 노력과 이야기가 겹겹이 쌓여 있습니다.
+함께 즐겨주세요.
+
+Enjoy your piece!
+
+${from}님이 ${to}님께 드립니다.
+
+초대장 링크: ${inviteUrl}
+`.trim();
+
 export function InviteShare({
   id,
   to,
@@ -21,14 +38,13 @@ export function InviteShare({
   onReset,
 }: InviteShareProps) {
   const [copyMessage, setCopyMessage] = useState<string | null>(null);
-  const inviteUrl = `${window.location.origin}/invite/${id}`;
+  const inviteUrl = `https://sunrin.graphics/2026/invite/${id}`;
 
   const handleShare = async () => {
     if (navigator.share) {
       await navigator.share({
-        title: 'PIECE OF CAKE! 졸업전시회 초대장',
-        text: `${from}님이 ${to}님을 졸업전시회에 초대합니다!`,
-        url: inviteUrl,
+        title: 'PIECE OF CAKE! 온라인 초대장',
+        text: EXHIBITION_MESSAGE(from, to, inviteUrl),
       });
     } else {
       await navigator.clipboard.writeText(inviteUrl);
