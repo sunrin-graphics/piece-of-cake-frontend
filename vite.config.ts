@@ -14,6 +14,7 @@ export default defineConfig(({ mode }) => {
   const isDevelopment = process.env.NODE_ENV === 'development';
 
   return {
+    base: isDevelopment ? '/' : '/2026/',
     resolve: { alias: { '@': path.resolve(__dirname, './src') } },
     plugins: [
       react(),
