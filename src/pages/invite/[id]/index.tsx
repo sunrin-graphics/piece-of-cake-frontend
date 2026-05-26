@@ -24,10 +24,16 @@ const EXHIBITION_DATE = '2026.05.27(수) - 2026.06.12(금)';
 const ICON_SIZE = 20;
 const ICON_STROKE_WIDTH = 1.25;
 
-export function InviteViewPage() {
-  const { id } = useParams<{
+interface InviteViewPageProps {
+  inviteId?: string;
+}
+
+export function InviteViewPage({ inviteId }: InviteViewPageProps = {}) {
+  const { id: paramId } = useParams<{
     id: string;
   }>();
+
+  const id = inviteId ?? paramId;
 
   const {
     data: invitation,

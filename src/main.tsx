@@ -17,6 +17,8 @@ import '@/styles/theme/typography.css.ts';
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
 
+const WELCOME_INVITE_ID = '6dd8d171-a6d8-4f87-9af8-e4751fd9dc4b';
+
 const router = createBrowserRouter([
   {
     path: '/',
@@ -39,6 +41,10 @@ const router = createBrowserRouter([
       },
       {
         path: 'guestbook', Component: GuestbookPage,
+      },
+      {
+        path: 'welcome',
+        element: <InviteViewPage inviteId={WELCOME_INVITE_ID} />,
       },
       {
         path: 'invite', Component: InviteCreatePage,
