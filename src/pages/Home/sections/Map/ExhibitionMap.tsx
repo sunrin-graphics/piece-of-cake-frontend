@@ -4,7 +4,6 @@ import { colorVars } from '@/styles/theme/colors.css';
 import { AdvancedMarker, APIProvider, Map } from '@vis.gl/react-google-maps';
 import { Typography } from '@/components/ui/Typography';
 import { EXHIBITION_VENUE } from '@/constants/exhibition';
-import { mapStyles } from '@/pages/Home/sections/Map/mapStyles';
 
 const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 const mapId = import.meta.env.VITE_GOOGLE_MAPS_MAP_ID;
@@ -55,7 +54,6 @@ export function ExhibitionMap() {
           defaultCenter={EXHIBITION_VENUE.center}
           defaultZoom={16}
           gestureHandling='greedy'
-          styles={mapStyles}
         >
           <AdvancedMarker position={EXHIBITION_VENUE.center} />
         </Map>
