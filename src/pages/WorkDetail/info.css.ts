@@ -1,4 +1,4 @@
-import { interactiveLinkCherry } from '@/styles/interactive.css';
+import { interactiveLinkCherryFlat } from '@/styles/interactive.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
 import { globalStyle, style } from '@vanilla-extract/css';
@@ -32,13 +32,23 @@ export const tableRow = style({
 globalStyle(`${tableHeader} + ${tableRow}`, { borderTop: 'none' });
 
 export const graduateLink = style([
-  interactiveLinkCherry,
+  interactiveLinkCherryFlat,
   {
     display: 'inline-flex',
     alignItems: 'center',
     gap: 4,
     padding: '4px 6px',
-    borderRadius: 4,
     textDecoration: 'none',
   },
 ]);
+
+globalStyle(`${graduateLink} span`, {
+  color: 'inherit',
+  display: 'inline-block',
+  transition: 'transform 0.2s ease',
+  transformOrigin: 'left center',
+});
+
+globalStyle(`${graduateLink}:hover span`, { transform: 'scale(1.05)' });
+
+globalStyle(`${graduateLink}:active span`, { transform: 'scale(0.95)' });

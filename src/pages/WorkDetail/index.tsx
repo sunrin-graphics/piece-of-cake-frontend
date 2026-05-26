@@ -108,7 +108,6 @@ function WorkInfoTable({ data }: {
                   >
                     <SquareArrowOutUpRight
                       aria-hidden
-                      color='currentColor'
                       size={16}
                     />
 
