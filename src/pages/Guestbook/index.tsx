@@ -2,7 +2,7 @@ import * as s from './page.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
 import { CircleAlert, Loader2, RefreshCw } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { useGuestbookEntries } from '@/api/guestbook';
 import PieceOfCakeLabel from '@/assets/icons/piece-of-cake-label.svg?react';
 import Barcode from '@/assets/images/barcode.svg?react';
@@ -12,6 +12,7 @@ import { Footer } from '@/components/sections/Footer';
 import { Header } from '@/components/sections/Header';
 import { Button } from '@/components/ui/Button';
 import { Typography } from '@/components/ui/Typography';
+import { GuestbookToast } from '@/pages/Guestbook/components/Toast';
 import { WriteGuestbookModal } from '@/pages/Guestbook/components/WriteModal';
 import {
   countCharacters,
@@ -54,10 +55,25 @@ export function GuestbookPage() {
   } = useGuestbookEntries();
 
   const [modalOpen, setModalOpen] = useState(false);
+  const [toastVisible, setToastVisible] = useState(false);
   const entries = data ?? [];
   const itemCount = entries.length;
   const wordCount = countWords(entries);
   const characterCount = countCharacters(entries);
+
+  useEffect(() => {
+    if (!toastVisible) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setToastVisible(false);
+    }, 3000);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [toastVisible]);
 
   return (
     <VStack
@@ -234,7 +250,14 @@ export function GuestbookPage() {
         </Typography>
       </button>
 
-      {modalOpen && <WriteGuestbookModal onClose={() => setModalOpen(false)} />}
+      {modalOpen && (
+        <WriteGuestbookModal
+          onClose={() => setModalOpen(false)}
+          onSuccess={() => setToastVisible(true)}
+        />
+      )}
+
+      <GuestbookToast visible={toastVisible} />
     </VStack>
   );
 }

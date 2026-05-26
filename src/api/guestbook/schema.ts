@@ -10,7 +10,7 @@ export const guestbookEntrySchema = z.object({
 export const guestbookEntriesResponseSchema = z.array(guestbookEntrySchema);
 
 export const createGuestbookEntryBodySchema = z.object({
-  nickname: z.string(),
+  nickname: z.string().max(49),
   content: z.string(),
 });
 

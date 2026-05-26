@@ -9,14 +9,16 @@ import { guestbookQueryKey, useCreateGuestbookEntry } from '@/api/guestbook';
 import { Typography } from '@/components/ui/Typography';
 import { CustomTypo } from '@/components/ui/Typography/CustomTypo';
 
-const MAX_LENGTH = 300;
+const MAX_CONTENT_LENGTH = 300;
+const MAX_NAME_LENGTH = 49;
 const CLOSE_DELAY_MS = 220;
 
 interface WriteGuestbookModalProps {
   onClose: () => void;
+  onSuccess?: () => void;
 }
 
-export function WriteGuestbookModal({ onClose }: WriteGuestbookModalProps) {
+export function WriteGuestbookModal({ onClose, onSuccess }: WriteGuestbookModalProps) {
   const [content, setContent] = useState('');
   const [name, setName] = useState('');
   const [isClosing, setIsClosing] = useState(false);
@@ -34,18 +36,22 @@ export function WriteGuestbookModal({ onClose }: WriteGuestbookModalProps) {
   }
 
   function handleSubmit() {
-    if (!name.trim() || !content.trim()) return;
+    const trimmedName = name.trim();
+    const trimmedContent = content.trim();
 
-    const onSuccess = () => {
-      queryClient.invalidateQueries({ queryKey: guestbookQueryKey });
-
-      handleClose();
-    };
+    if (!trimmedName || !trimmedContent || trimmedName.length >= 50) return;
 
     mutate({
-      nickname: name.trim(),
-      content: content.trim(),
-    }, { onSuccess });
+      nickname: trimmedName,
+      content: trimmedContent,
+    }, {
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: guestbookQueryKey });
+
+        handleClose();
+        onSuccess?.();
+      },
+    });
   }
 
   return (
@@ -78,7 +84,7 @@ export function WriteGuestbookModal({ onClose }: WriteGuestbookModalProps) {
         <div className={s.textareaBox}>
           <textarea
             className={s.textarea}
-            maxLength={MAX_LENGTH}
+            maxLength={MAX_CONTENT_LENGTH}
             placeholder='전시회에 대한 감상이나 응원의 말을 남겨주세요'
             value={content}
             onChange={e => setContent(e.target.value)}
@@ -93,7 +99,7 @@ export function WriteGuestbookModal({ onClose }: WriteGuestbookModalProps) {
               letterSpacing='-0.05em'
               color={colorVars.grayscale[65]}
             >
-              {content.length}/{MAX_LENGTH} 자
+              {content.length}/{MAX_CONTENT_LENGTH} 자
             </CustomTypo>
           </div>
         </div>
@@ -102,6 +108,7 @@ export function WriteGuestbookModal({ onClose }: WriteGuestbookModalProps) {
           <div className={s.nameInputBox}>
             <input
               className={s.nameInput}
+              maxLength={MAX_NAME_LENGTH}
               placeholder='이름을 입력해주세요'
               type='text'
               value={name}
