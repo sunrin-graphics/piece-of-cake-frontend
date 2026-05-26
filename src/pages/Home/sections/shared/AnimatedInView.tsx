@@ -1,5 +1,6 @@
-import { motion, useInView } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useRef, type CSSProperties, type ReactNode } from 'react';
+import { useInViewHysteresis } from '@/pages/Home/sections/shared/useInViewHysteresis';
 
 const EASE: [number, number, number, number] = [
   0.25, 0.46, 0.45, 0.94,
@@ -31,6 +32,7 @@ type AnimatedInViewProps = {
   className?: string;
   style?: CSSProperties;
   inViewMargin?: string;
+  exitMargin?: string;
 };
 
 export function AnimatedInView({
@@ -39,12 +41,13 @@ export function AnimatedInView({
   className,
   style,
   inViewMargin = '0px 0px -200px 0px',
+  exitMargin = '0px 0px -80px 0px',
 }: AnimatedInViewProps) {
   const ref = useRef<HTMLDivElement>(null);
 
-  const inView = useInView(ref, {
-    once: false,
-    margin: inViewMargin,
+  const isActive = useInViewHysteresis(ref, {
+    enterMargin: inViewMargin,
+    exitMargin,
   });
 
   return (
@@ -52,7 +55,7 @@ export function AnimatedInView({
       ref={ref}
       variants={makeVariants(index)}
       initial='hidden'
-      animate={inView ? 'visible' : 'hidden'}
+      animate={isActive ? 'visible' : 'hidden'}
       className={className}
       style={style}
     >

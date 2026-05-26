@@ -1,11 +1,12 @@
 import * as s from './thanks.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
-import { motion, useInView } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useRef } from 'react';
 import PieceOfCakeLabel from '@/assets/icons/piece-of-cake-label.svg?react';
 import { HStack, VStack } from '@/components/layout/Stack';
 import { Typography } from '@/components/ui/Typography';
+import { useInViewHysteresis } from '@/pages/Home/sections/shared/useInViewHysteresis';
 import Logo from './assets/logo.svg?react';
 
 type ThanksEntry = {
@@ -188,9 +189,9 @@ function ThanksBlock(props: ThanksBlockProps) {
 export function HomeThanks() {
   const receiptRef = useRef<HTMLElement>(null);
 
-  const receiptInView = useInView(receiptRef, {
-    once: true,
-    margin: '0px 0px -120px 0px',
+  const receiptInView = useInViewHysteresis(receiptRef, {
+    enterMargin: '0px 0px -280px 0px',
+    exitMargin: '0px 0px -120px 0px',
   });
 
   return (
