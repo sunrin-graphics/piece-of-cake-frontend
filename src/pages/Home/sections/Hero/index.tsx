@@ -3,7 +3,6 @@ import { colorVars } from '@/styles/theme/colors.css';
 
 import { ClapperboardIcon } from 'lucide-react';
 import PieceOfCakeMain from '@/assets/images/piece-of-cake-main.svg?react';
-import { CakeBackground } from '@/components/CakeBackground';
 import { Countdown } from '@/components/Countdown';
 import { HStack, VStack } from '@/components/layout/Stack';
 import { Button } from '@/components/ui/Button';
@@ -15,6 +14,7 @@ export function HomeHero({ boxRef }: {
   boxRef?: (element: HTMLDivElement | null) => void;
 }) {
   const { isOpen } = useExhibition();
+
   return (
     <div
       ref={boxRef}
