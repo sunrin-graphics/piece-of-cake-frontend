@@ -269,7 +269,7 @@ export function CakeBackground({
       aria-hidden
       className={joinClassNames(placement === 'fixed' ? s.fixed : s.absolute, className)}
     >
-      {overlayRect != null && overlayRect.height > 0 && (
+      {!isMobile && overlayRect != null && overlayRect.height > 0 && (
         <div
           className={s.heroOverlay}
           style={{

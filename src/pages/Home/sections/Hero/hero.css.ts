@@ -26,6 +26,11 @@ export const hero = style({
   width: '100%',
   height: '100%',
   borderRadius: 24,
+  '@media': {
+    '(max-width: 767px)': {
+      backgroundColor: '#00000033',
+    },
+  },
 });
 
 export const heroCake = style({ zIndex: 0 });
@@ -40,8 +45,8 @@ export const heroContent = style({
 export const mainLogo = style({
   display: 'block',
   flex: 1,
-  width: 'auto',
-  maxWidth: '100%',
+  width: '100%',
+  height: '100%',
   minHeight: 0,
   objectFit: 'contain',
   vars: {
@@ -50,17 +55,32 @@ export const mainLogo = style({
     '--logo-dark': '#50372A',
     '--logo-pink': '#FEC8FC',
   },
-  transition: '--logo-dark 0.24s ease, --logo-pink 0.24s ease',
   animation: `${logoBounceIn} 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both`,
-  ':hover': { vars: {
-    [logoDark]: '#2F1611',
-    [logoPink]: '#2F1611',
-    '--logo-dark': '#2F1611',
-    '--logo-pink': '#2F1611',
-  } },
 });
 
-globalStyle(`${mainLogo}:hover .inner-shape path, ${mainLogo}:hover .outer-shape path`, {
+export const logoWrapper = style({
+  position: 'relative',
+  flex: 1,
+  width: '100%',
+  maxWidth: '100%',
+  minHeight: 0,
+  display: 'flex',
+  cursor: 'pointer',
+});
+
+export const photoOverlay = style({
+  position: 'absolute',
+  inset: 0,
+  opacity: 0,
+  transition: 'opacity 0.4s ease',
+  pointerEvents: 'none',
+  selectors: {
+    [`${logoWrapper}:hover &`]: {
+      opacity: 1,
+    },
+  },
+});
+
+globalStyle(`${photoOverlay} .inner-shape path, ${photoOverlay} .outer-shape path`, {
   fill: 'url(#photo-fill)',
-  transition: 'fill 0.3s ease',
 });

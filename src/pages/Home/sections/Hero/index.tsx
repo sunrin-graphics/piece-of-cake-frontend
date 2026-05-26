@@ -22,14 +22,14 @@ export function HomeHero({ boxRef }: {
       ref={boxRef}
       className={s.heroWrapper}
     >
-      <svg width="0" height="0" style={{ position: 'absolute' }}>
-        <defs>
-          <pattern id="photo-fill" patternUnits="userSpaceOnUse" width="543" height="760">
-            <image href={`${BASE_URL}joljunwui.png`} width="543" height="760" preserveAspectRatio="xMidYMid slice" />
-          </pattern>
-        </defs>
-      </svg>
       <div className={s.hero}>
+        <svg width="0" height="0" style={{ position: 'absolute' }}>
+          <defs>
+            <pattern id="photo-fill" patternUnits="userSpaceOnUse" width="543" height="760">
+              <image href={`${BASE_URL}joljunwui.png`} width="543" height="760" preserveAspectRatio="xMidYMid slice" />
+            </pattern>
+          </defs>
+        </svg>
         <VStack
           fullWidth
           fullHeight
@@ -57,11 +57,17 @@ export function HomeHero({ boxRef }: {
 
           {!isOpen && <Countdown />}
 
-          <PieceOfCakeMain
-            aria-label='PIECE OF CAKE!'
-            className={s.mainLogo}
-            role='img'
-          />
+          <div className={s.logoWrapper}>
+            <PieceOfCakeMain
+              aria-label='PIECE OF CAKE!'
+              className={s.mainLogo}
+              role='img'
+            />
+            <PieceOfCakeMain
+              aria-hidden
+              className={`${s.mainLogo} ${s.photoOverlay}`}
+            />
+          </div>
 
           <HStack spacing={10}>
             <Button
