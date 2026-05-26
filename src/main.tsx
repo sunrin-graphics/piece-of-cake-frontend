@@ -15,7 +15,7 @@ import '@/styles/reset.css.ts';
 import '@/styles/theme/colors.css.ts';
 import '@/styles/theme/typography.css.ts';
 
-const basename = import.meta.env.BASE_URL;
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const router = createBrowserRouter([
   {
