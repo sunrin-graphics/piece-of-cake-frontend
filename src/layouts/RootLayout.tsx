@@ -3,20 +3,23 @@ import 'lenis/dist/lenis.css';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { ReactLenis } from 'lenis/react';
 import { queryClient } from '@/api/queryClient';
+import { ExhibitionProvider } from '@/contexts/ExhibitionContext';
 import { AnimatedOutlet } from '@/layouts/AnimatedOutlet';
 
 export function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
-      <ReactLenis
-        root
-        options={{
-          autoRaf: true,
-          smoothWheel: false,
-        }}
-      >
-        <AnimatedOutlet />
-      </ReactLenis>
+      <ExhibitionProvider>
+        <ReactLenis
+          root
+          options={{
+            autoRaf: true,
+            smoothWheel: false,
+          }}
+        >
+          <AnimatedOutlet />
+        </ReactLenis>
+      </ExhibitionProvider>
     </QueryClientProvider>
   );
 }

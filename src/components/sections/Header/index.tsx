@@ -4,8 +4,11 @@ import { Link } from 'react-router';
 import Logo from '@/assets/icons/piece-of-cake.svg?react';
 import { HStack, VStack } from '@/components/layout/Stack';
 import { HeaderLink } from '@/components/sections/Header/link';
+import { useExhibition } from '@/contexts/ExhibitionContext';
 
 export function Header() {
+  const { isOpen } = useExhibition();
+
   return (
     <VStack>
       <HStack
@@ -31,28 +34,30 @@ export function Header() {
           <Logo />
         </Link>
 
-        <HStack
-          spacing={24}
-          className={s.nav}
-        >
+        {isOpen && (
+          <HStack
+            spacing={24}
+            className={s.nav}
+          >
 
-          <HeaderLink
-            disabled
-            href='/artworks'
-            label='작품 목록'
-          />
+            <HeaderLink
+              disabled
+              href='/artworks'
+              label='작품 목록'
+            />
 
-          <HeaderLink
-            href='/members'
-            label='참여 인원'
-          />
+            <HeaderLink
+              href='/members'
+              label='참여 인원'
+            />
 
-          <HeaderLink
-            disabled
-            href='/guestbook'
-            label='방명록'
-          />
-        </HStack>
+            <HeaderLink
+              disabled
+              href='/guestbook'
+              label='방명록'
+            />
+          </HStack>
+        )}
       </HStack>
     </VStack>
   );

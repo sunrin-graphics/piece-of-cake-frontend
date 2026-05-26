@@ -13,14 +13,15 @@ export const hero = style({
   minHeight: 640,
   borderRadius: 24,
   overflow: 'hidden',
-  backgroundColor: colorVars.brand.brownie,
+  // backgroundColor: `color-mix(in srgb, ${colorVars.brand.brownie} 20%, transparent)`,
+  // backdropFilter: 'blur(20px)',
 });
 
 export const heroOverlay = style({
   position: 'absolute',
   inset: 0,
   zIndex: 1,
-  backgroundColor: '#00000033',
+  // backgroundColor: '#00000033',
   pointerEvents: 'none',
 });
 

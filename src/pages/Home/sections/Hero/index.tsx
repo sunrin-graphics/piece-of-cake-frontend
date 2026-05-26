@@ -4,26 +4,29 @@ import { colorVars } from '@/styles/theme/colors.css';
 import { ClapperboardIcon } from 'lucide-react';
 import PieceOfCakeMain from '@/assets/images/piece-of-cake-main.svg?react';
 import { CakeBackground } from '@/components/CakeBackground';
+import { Countdown } from '@/components/Countdown';
 import { HStack, VStack } from '@/components/layout/Stack';
 import { Button } from '@/components/ui/Button';
 import { CustomTypo } from '@/components/ui/Typography';
+import { useExhibition } from '@/contexts/ExhibitionContext';
 import InstagramIcon from './assets/instagram.svg?react';
 
 export function HomeHero({ boxRef }: {
   boxRef?: (element: HTMLDivElement | null) => void;
 }) {
+  const { isOpen } = useExhibition();
   return (
     <div
       ref={boxRef}
       className={s.heroWrapper}
     >
       <div className={s.hero}>
-        <CakeBackground
+        {/* <CakeBackground
           className={s.heroCake}
           fillHeight={640}
           parallax={false}
           placement='absolute'
-        />
+        /> */}
 
         <div
           aria-hidden
@@ -54,6 +57,8 @@ export function HomeHero({ boxRef }: {
           >
             선린인터넷고등학교 제14회 콘텐츠디자인과 졸업전시회
           </CustomTypo>
+
+          {!isOpen && <Countdown />}
 
           <PieceOfCakeMain
             aria-label='PIECE OF CAKE!'

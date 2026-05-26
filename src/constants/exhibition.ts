@@ -1,0 +1,1 @@
+export const EXHIBITION_OPEN_DATE = new Date('2026-05-27T11:30:00+09:00');
