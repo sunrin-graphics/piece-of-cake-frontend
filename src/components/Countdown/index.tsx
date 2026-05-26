@@ -36,6 +36,7 @@ export function Countdown() {
   useEffect(() => {
     const timer = setInterval(() => {
       const next = calcTimeLeft();
+
       setTimeLeft(next);
 
       if (!next) clearInterval(timer);
@@ -52,7 +53,10 @@ export function Countdown() {
 
   return (
     <div className={s.container}>
-      <Typography variant='title.bigger' color='inherit'>
+      <Typography
+        variant='title.bigger'
+        color='inherit'
+      >
         전시 오픈까지 {label}
       </Typography>
     </div>

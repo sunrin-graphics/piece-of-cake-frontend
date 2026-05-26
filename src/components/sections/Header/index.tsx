@@ -41,7 +41,6 @@ export function Header() {
           >
 
             <HeaderLink
-              disabled
               href='/artworks'
               label='작품 목록'
             />
@@ -52,7 +51,6 @@ export function Header() {
             />
 
             <HeaderLink
-              disabled
               href='/guestbook'
               label='방명록'
             />
