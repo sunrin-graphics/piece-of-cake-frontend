@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { createBrowserRouter, RouterProvider } from 'react-router';
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router';
 import { RootLayout } from '@/layouts/RootLayout';
 import { ArtworksPage } from '@/pages/Artworks';
 import { GraduatesPage } from '@/pages/Graduates';
@@ -20,30 +20,15 @@ const router = createBrowserRouter([
     path: '/',
     Component: RootLayout,
     children: [
-      {
-        index: true, Component: HomePage,
-      },
-      {
-        path: 'artworks', Component: ArtworksPage,
-      },
-      {
-        path: 'works/:id', Component: WorkDetailPage,
-      },
-      {
-        path: 'graduates', Component: GraduatesPage,
-      },
-      {
-        path: 'members', Component: GraduatesPage,
-      },
-      {
-        path: 'guestbook', Component: GuestbookPage,
-      },
-      {
-        path: 'invite', Component: InviteCreatePage,
-      },
-      {
-        path: 'invite/:id', Component: InviteViewPage,
-      },
+      { index: true, Component: HomePage },
+      { path: 'artworks', Component: ArtworksPage },
+      { path: 'works/:id', Component: WorkDetailPage },
+      { path: 'graduates', Component: GraduatesPage },
+      { path: 'members', Component: GraduatesPage },
+      { path: 'guestbook', Component: GuestbookPage },
+      { path: 'invite', Component: InviteCreatePage },
+      { path: 'invite/:id', Component: InviteViewPage },
+      { path: '*', element: <Navigate to="/" replace /> },
     ],
   },
 ]);
