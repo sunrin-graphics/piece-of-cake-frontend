@@ -86,24 +86,24 @@ const receiptVariants = {
     filter: 'blur(0px)',
     transition: {
       opacity: {
-        duration: 0.35,
+        duration: 0.55,
         ease: 'easeOut',
       },
       filter: {
-        duration: 0.45,
+        duration: 0.65,
         ease: 'easeOut',
       },
       y: {
         type: 'spring',
-        stiffness: 120,
-        damping: 20,
-        mass: 1.1,
+        stiffness: 75,
+        damping: 18,
+        mass: 1.4,
       },
       rotate: {
         type: 'spring',
-        stiffness: 160,
-        damping: 20,
-        mass: 0.9,
+        stiffness: 90,
+        damping: 18,
+        mass: 1.2,
       },
     },
   },
