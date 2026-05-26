@@ -1,7 +1,24 @@
 import { colorVars } from '@/styles/theme/colors.css';
 
-import { style } from '@vanilla-extract/css';
+import { keyframes, style } from '@vanilla-extract/css';
 import { DESIGN_COLUMN_WIDTH } from './config';
+
+const dropIn = keyframes({
+  '0%': {
+    transform: 'translateY(-60px) scale(0.8)',
+    opacity: 0,
+  },
+  '60%': {
+    transform: 'translateY(8px) scale(1.02)',
+  },
+  '100%': {
+    transform: 'translateY(0) scale(1)',
+  },
+});
+
+export const cakeItemAnimated = style({
+  animation: `${dropIn} 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both`,
+});
 
 export const fixed = style({
   position: 'fixed',
@@ -10,6 +27,9 @@ export const fixed = style({
   overflow: 'hidden',
   pointerEvents: 'none',
   backgroundColor: colorVars.brand.brownie,
+  backgroundImage: 'url(/background.png)',
+  backgroundSize: 'cover',
+  backgroundRepeat: 'repeat',
 });
 
 export const absolute = style({
