@@ -61,10 +61,11 @@ export const mainLogo = style({
 export const logoWrapper = style({
   position: 'relative',
   flex: 1,
-  width: '100%',
+  width: 'fit-content',
   maxWidth: '100%',
   minHeight: 0,
   display: 'flex',
+  alignSelf: 'center',
   cursor: 'pointer',
 });
 
@@ -74,6 +75,7 @@ export const photoOverlay = style({
   opacity: 0,
   transition: 'opacity 0.4s ease',
   pointerEvents: 'none',
+  animation: 'none',
   selectors: {
     [`${logoWrapper}:hover &`]: {
       opacity: 1,

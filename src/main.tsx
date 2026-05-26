@@ -9,6 +9,7 @@ import { HomePage } from '@/pages/Home';
 import { InviteViewPage } from '@/pages/invite/[id]';
 import { InviteCreatePage } from '@/pages/invite/create';
 import { WorkDetailPage } from '@/pages/WorkDetail';
+import { ExhibitionGuard } from '@/contexts/ExhibitionContext';
 
 import '@/styles/base.css.ts';
 import '@/styles/reset.css.ts';
@@ -28,19 +29,19 @@ const router = createBrowserRouter([
         index: true, Component: HomePage,
       },
       {
-        path: 'artworks', Component: ArtworksPage,
+        path: 'artworks', element: <ExhibitionGuard><ArtworksPage /></ExhibitionGuard>,
       },
       {
-        path: 'works/:id', Component: WorkDetailPage,
+        path: 'works/:id', element: <ExhibitionGuard><WorkDetailPage /></ExhibitionGuard>,
       },
       {
-        path: 'graduates', Component: GraduatesPage,
+        path: 'graduates', element: <ExhibitionGuard><GraduatesPage /></ExhibitionGuard>,
       },
       {
-        path: 'members', Component: GraduatesPage,
+        path: 'members', element: <ExhibitionGuard><GraduatesPage /></ExhibitionGuard>,
       },
       {
-        path: 'guestbook', Component: GuestbookPage,
+        path: 'guestbook', element: <ExhibitionGuard><GuestbookPage /></ExhibitionGuard>,
       },
       {
         path: 'welcome',
