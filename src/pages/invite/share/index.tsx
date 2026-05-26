@@ -26,8 +26,6 @@ const EXHIBITION_MESSAGE = (from: string, to: string, inviteUrl: string) => `
 
 Enjoy your piece!
 
-${from}님이 ${to}님께 드립니다.
-
 초대장 링크: ${inviteUrl}
 `.trim();
 
