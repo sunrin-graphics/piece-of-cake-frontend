@@ -65,12 +65,12 @@ export const divider = style({
 
 const tableGrid = {
   display: 'grid',
-  gridTemplateColumns: '32px 1fr 80px',
+  gridTemplateColumns: '32px minmax(0, 1fr) minmax(0, 80px)',
   gap: 12,
   width: '100%',
   '@media': {
-    [`screen and (min-width: ${BREAKPOINTS.tablet}px)`]: { gridTemplateColumns: '32px 1fr 96px' },
-    [`screen and (min-width: ${BREAKPOINTS.desktop}px)`]: { gridTemplateColumns: '32px 1fr 128px' },
+    [`screen and (min-width: ${BREAKPOINTS.tablet}px)`]: { gridTemplateColumns: '32px minmax(0, 1fr) minmax(0, 96px)' },
+    [`screen and (min-width: ${BREAKPOINTS.desktop}px)`]: { gridTemplateColumns: '32px minmax(0, 1fr) minmax(0, 128px)' },
   },
 } as const;
 
@@ -80,6 +80,7 @@ export const tableBody = style({
   gap: 4,
   width: '100%',
   paddingBlock: 4,
+  position: 'relative',
 });
 
 export const tableHeader = style([
@@ -92,9 +93,26 @@ export const tableRow = style([
   { alignItems: 'start' },
 ]);
 
-export const contentCell = style({ minWidth: 0 });
+const wrapCell = style({
+  minWidth: 0,
+  whiteSpace: 'normal',
+  overflowWrap: 'break-word',
+  wordBreak: 'break-word',
+});
 
-export const authorCell = style({ textAlign: 'left' });
+export const contentCell = wrapCell;
+
+export const authorCell = style([
+  wrapCell,
+  { textAlign: 'left' },
+]);
+
+globalStyle(`${contentCell} > *, ${authorCell} > *`, {
+  display: 'block',
+  whiteSpace: 'normal',
+  overflowWrap: 'break-word',
+  wordBreak: 'break-word',
+});
 
 export const addEntryButton = style([
   interactiveLinkCherryFlat,

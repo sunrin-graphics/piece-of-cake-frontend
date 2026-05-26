@@ -6,6 +6,7 @@ import clsx from 'clsx';
 import { Loader2, X } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { guestbookQueryKey, useCreateGuestbookEntry } from '@/api/guestbook';
+import type { GuestbookEntry } from '@/api/guestbook/schema';
 import { Typography } from '@/components/ui/Typography';
 import { CustomTypo } from '@/components/ui/Typography/CustomTypo';
 
@@ -15,7 +16,7 @@ const CLOSE_DELAY_MS = 220;
 
 interface WriteGuestbookModalProps {
   onClose: () => void;
-  onSuccess?: () => void;
+  onSuccess?: (entry: GuestbookEntry) => void;
 }
 
 export function WriteGuestbookModal({ onClose, onSuccess }: WriteGuestbookModalProps) {
@@ -45,11 +46,21 @@ export function WriteGuestbookModal({ onClose, onSuccess }: WriteGuestbookModalP
       nickname: trimmedName,
       content: trimmedContent,
     }, {
-      onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: guestbookQueryKey });
+      onSuccess: (newEntry) => {
+        queryClient.setQueryData<GuestbookEntry[]>(guestbookQueryKey, (current) => {
+          if (current == null) {
+            return [newEntry];
+          }
+
+          if (current.some(entry => entry.id === newEntry.id)) {
+            return current;
+          }
+
+          return [newEntry, ...current];
+        });
 
         handleClose();
-        onSuccess?.();
+        onSuccess?.(newEntry);
       },
     });
   }

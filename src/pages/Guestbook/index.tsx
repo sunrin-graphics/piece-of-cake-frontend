@@ -12,12 +12,12 @@ import { Footer } from '@/components/sections/Footer';
 import { Header } from '@/components/sections/Header';
 import { Button } from '@/components/ui/Button';
 import { Typography } from '@/components/ui/Typography';
+import { GuestbookEntryList } from '@/pages/Guestbook/components/EntryList';
 import { GuestbookToast } from '@/pages/Guestbook/components/Toast';
 import { WriteGuestbookModal } from '@/pages/Guestbook/components/WriteModal';
 import {
   countCharacters,
   countWords,
-  formatEntryNumber,
   formatSummaryCount,
 } from '@/pages/Guestbook/data';
 
@@ -56,6 +56,7 @@ export function GuestbookPage() {
 
   const [modalOpen, setModalOpen] = useState(false);
   const [toastVisible, setToastVisible] = useState(false);
+  const [recentEntryId, setRecentEntryId] = useState<string | null>(null);
   const entries = data ?? [];
   const itemCount = entries.length;
   const wordCount = countWords(entries);
@@ -74,6 +75,25 @@ export function GuestbookPage() {
       window.clearTimeout(timer);
     };
   }, [toastVisible]);
+
+  useEffect(() => {
+    if (recentEntryId == null) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setRecentEntryId(null);
+    }, 900);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [recentEntryId]);
+
+  function handleEntryCreated(entryId: string) {
+    setRecentEntryId(entryId);
+    setToastVisible(true);
+  }
 
   return (
     <VStack
@@ -176,43 +196,11 @@ export function GuestbookPage() {
           )}
 
           {data != null && (
-            <div className={s.tableBody}>
-              <div className={s.tableRow}>
-                <ReceiptText>000</ReceiptText>
-
-                <div className={s.contentCell}>
-                  <button
-                    className={s.addEntryButton}
-                    type='button'
-                    onClick={() => setModalOpen(true)}
-                  >
-                    <Typography
-                      as='span'
-                      variant='body.default'
-                      color={colorVars.brand.cherishCherry}
-                    >
-                      방명록 추가하기 +
-                    </Typography>
-                  </button>
-                </div>
-
-                <div
-                  aria-hidden
-                  className={s.authorCell}
-                />
-              </div>
-
-              {entries.map((entry, index) => (
-                <div
-                  key={entry.id}
-                  className={s.tableRow}
-                >
-                  <ReceiptText>{formatEntryNumber(index)}</ReceiptText>
-                  <ReceiptText className={s.contentCell}>{entry.content}</ReceiptText>
-                  <ReceiptText className={s.authorCell}>{entry.nickname}</ReceiptText>
-                </div>
-              ))}
-            </div>
+            <GuestbookEntryList
+              entries={entries}
+              recentEntryId={recentEntryId}
+              onAddClick={() => setModalOpen(true)}
+            />
           )}
 
           {data != null && (
@@ -278,7 +266,7 @@ export function GuestbookPage() {
       {modalOpen && (
         <WriteGuestbookModal
           onClose={() => setModalOpen(false)}
-          onSuccess={() => setToastVisible(true)}
+          onSuccess={entry => handleEntryCreated(entry.id)}
         />
       )}
 
