@@ -7,12 +7,20 @@ import {
 } from 'react';
 import { useBreakpoint } from '@/components/layout/Stack/utils/useBreakpoint';
 
+export interface HeroOverlayRect {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+}
+
 export function useHomeCakeBackgroundBounds() {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint === 'mobile';
   const elementRef = useRef<HTMLElement | null>(null);
   const [targetElement, setTargetElement] = useState<HTMLElement | null>(null);
   const [topOffset, setTopOffset] = useState(0);
+  const [overlayRect, setOverlayRect] = useState<HeroOverlayRect | null>(null);
 
   const measure = useCallback(() => {
     if (isMobile) return;
@@ -21,7 +29,21 @@ export function useHomeCakeBackgroundBounds() {
 
     if (!el) return;
 
-    setTopOffset(Math.max(0, el.getBoundingClientRect().bottom));
+    const rect = el.getBoundingClientRect();
+    setTopOffset(Math.max(0, rect.bottom));
+
+    // heroWrapper 안의 .hero div (첫 번째 자식)
+    const heroBox = el.firstElementChild as HTMLElement | null;
+
+    if (heroBox) {
+      const heroRect = heroBox.getBoundingClientRect();
+      setOverlayRect({
+        top: heroRect.top,
+        left: heroRect.left,
+        width: heroRect.width,
+        height: heroRect.height,
+      });
+    }
   }, [isMobile]);
 
   const targetRef = useCallback((element: HTMLElement | null) => {
@@ -61,6 +83,6 @@ export function useHomeCakeBackgroundBounds() {
   });
 
   return {
-    topOffset, targetRef,
+    topOffset, targetRef, overlayRect,
   };
 }

@@ -30,20 +30,11 @@ export const hero = style({
   borderRadius: 24,
 });
 
-export const heroOverlay = style({
-  position: 'absolute',
-  inset: 0,
-  zIndex: -1,
-  backgroundColor: '#00000033',
-  borderRadius: 24,
-  pointerEvents: 'none',
-});
-
 export const heroCake = style({ zIndex: 0 });
 
 export const heroContent = style({
   position: 'relative',
-  zIndex: 2,
+  zIndex: 1,
   width: '100%',
   minHeight: 'inherit',
 });
@@ -51,7 +42,8 @@ export const heroContent = style({
 export const mainLogo = style({
   display: 'block',
   flex: 1,
-  width: '100%',
+  width: 'auto',
+  maxWidth: '100%',
   minHeight: 0,
   objectFit: 'contain',
   vars: {

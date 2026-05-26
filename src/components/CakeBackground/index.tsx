@@ -238,12 +238,15 @@ function CakeBackgroundLayer({
   );
 }
 
+import type { HeroOverlayRect } from './useHomeCakeBackgroundBounds';
+
 type CakeBackgroundProps = {
   className?: string;
   fillHeight?: number;
   parallax?: boolean;
   placement?: 'absolute' | 'fixed';
   topOffset?: number;
+  overlayRect?: HeroOverlayRect | null;
 };
 
 export function CakeBackground({
@@ -252,6 +255,7 @@ export function CakeBackground({
   parallax = true,
   placement = 'fixed',
   topOffset,
+  overlayRect,
 }: CakeBackgroundProps) {
   const viewportWidth = useViewportWidth();
   const isMobile = viewportWidth > 0 && viewportWidth < BREAKPOINTS.tablet;
@@ -262,6 +266,17 @@ export function CakeBackground({
       aria-hidden
       className={joinClassNames(placement === 'fixed' ? s.fixed : s.absolute, className)}
     >
+      {overlayRect != null && overlayRect.height > 0 && (
+        <div
+          className={s.heroOverlay}
+          style={{
+            top: overlayRect.top,
+            left: overlayRect.left,
+            width: overlayRect.width,
+            height: overlayRect.height,
+          }}
+        />
+      )}
       {!isMobile && (
         <CakeBackgroundLayer
           className={s.layer}
