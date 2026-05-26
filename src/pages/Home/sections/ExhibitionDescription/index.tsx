@@ -35,9 +35,9 @@ function makeVariants(i: number) {
       y: 0,
       filter: 'blur(0px)',
       transition: {
-        duration: 0.45,
+        duration: 0.7,
         ease: EASE,
-        delay: i * 0.10,
+        delay: i * 0.2,
       },
     },
   };
@@ -49,8 +49,8 @@ function AnimatedDescription({ text, index }: {
   const ref = useRef<HTMLDivElement>(null);
 
   const inView = useInView(ref, {
-    once: true,
-    margin: '0px 0px -60px 0px',
+    once: false,
+    margin: '0px 0px -200px 0px',
   });
 
   return (
@@ -81,8 +81,8 @@ export function HomeExhibitionDescription() {
   const titleRef = useRef<HTMLDivElement>(null);
 
   const titleInView = useInView(titleRef, {
-    once: true,
-    margin: '0px 0px -40px 0px',
+    once: false,
+    margin: '0px 0px -160px 0px',
   });
 
   return (
