@@ -177,6 +177,31 @@ export function GuestbookPage() {
 
           {data != null && (
             <div className={s.tableBody}>
+              <div className={s.tableRow}>
+                <ReceiptText>000</ReceiptText>
+
+                <div className={s.contentCell}>
+                  <button
+                    className={s.addEntryButton}
+                    type='button'
+                    onClick={() => setModalOpen(true)}
+                  >
+                    <Typography
+                      as='span'
+                      variant='body.default'
+                      color={colorVars.brand.cherishCherry}
+                    >
+                      방명록 추가하기 +
+                    </Typography>
+                  </button>
+                </div>
+
+                <div
+                  aria-hidden
+                  className={s.authorCell}
+                />
+              </div>
+
               {entries.map((entry, index) => (
                 <div
                   key={entry.id}

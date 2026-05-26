@@ -15,7 +15,7 @@ export const guestbookEntries: GuestbookEntry[] = [
 ];
 
 export function formatEntryNumber(index: number) {
-  return String(index).padStart(3, '0');
+  return String(index + 1).padStart(3, '0');
 }
 
 export function formatSummaryCount(value: number) {

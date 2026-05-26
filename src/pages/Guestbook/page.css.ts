@@ -1,7 +1,7 @@
-import { interactive } from '@/styles/interactive.css';
+import { interactive, interactiveLinkCherryFlat } from '@/styles/interactive.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
-import { keyframes, style } from '@vanilla-extract/css';
+import { globalStyle, keyframes, style } from '@vanilla-extract/css';
 import receiptBackground from '@/assets/images/receipt.png';
 import { BREAKPOINTS } from '@/components/layout/Stack/utils/breakpoints';
 
@@ -14,6 +14,9 @@ export const content = style({
 
 export const receipt = style({
   width: '100%',
+  maxWidth: '100%',
+  marginInline: 'auto',
+  boxSizing: 'border-box',
   display: 'flex',
   flexDirection: 'column',
   backgroundImage: `url(${receiptBackground})`,
@@ -22,8 +25,15 @@ export const receipt = style({
   backgroundRepeat: 'no-repeat',
   padding: 16,
   '@media': {
-    [`screen and (min-width: ${BREAKPOINTS.tablet}px)`]: { padding: 24 },
-    [`screen and (min-width: ${BREAKPOINTS.desktop}px)`]: { padding: 40 },
+    [`screen and (min-width: ${BREAKPOINTS.tablet}px)`]: {
+      padding: 24,
+      maxWidth: 520,
+    },
+    [`screen and (min-width: ${BREAKPOINTS.desktop}px)`]: {
+      padding: 32,
+      width: 560,
+      maxWidth: 560,
+    },
   },
 });
 
@@ -84,7 +94,32 @@ export const tableRow = style([
 
 export const contentCell = style({ minWidth: 0 });
 
-export const authorCell = style({ textAlign: 'right' });
+export const authorCell = style({ textAlign: 'left' });
+
+export const addEntryButton = style([
+  interactiveLinkCherryFlat,
+  {
+    display: 'inline-flex',
+    alignItems: 'center',
+    padding: 0,
+    margin: 0,
+    border: 'none',
+    background: 'none',
+    cursor: 'pointer',
+    textAlign: 'left',
+  },
+]);
+
+globalStyle(`${addEntryButton} span`, {
+  color: 'inherit',
+  display: 'inline-block',
+  transition: 'transform 0.2s ease',
+  transformOrigin: 'left center',
+});
+
+globalStyle(`${addEntryButton}:hover span`, { transform: 'scale(1.05)' });
+
+globalStyle(`${addEntryButton}:active span`, { transform: 'scale(0.95)' });
 
 export const summaryBlock = style({
   display: 'flex',
