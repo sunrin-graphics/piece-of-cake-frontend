@@ -3,10 +3,9 @@ import { colorVars } from '@/styles/theme/colors.css';
 
 import {
   CircleAlert,
-  ExternalLink,
-  ExternalLinkIcon,
   Loader2,
   RefreshCw,
+  SquareArrowOutUpRight,
   User,
 } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
@@ -135,7 +134,7 @@ function GraduateCard({ graduate }: {
               <InfoLink
                 href={`/works/${graduate.featuredWork.id}`}
                 icon={(
-                  <ExternalLink
+                  <SquareArrowOutUpRight
                     aria-hidden
                     color='currentColor'
                     size={16}
@@ -163,7 +162,7 @@ function GraduateCard({ graduate }: {
               external
               href={`https://instagram.com/${graduate.instagram.replace('@', '')}`}
               icon={(
-                <ExternalLink
+                <SquareArrowOutUpRight
                   aria-hidden
                   color='currentColor'
                   size={16}
@@ -180,7 +179,7 @@ function GraduateCard({ graduate }: {
             <InfoLink
               href={`mailto:${graduate.email}`}
               icon={(
-                <ExternalLinkIcon
+                <SquareArrowOutUpRight
                   aria-hidden
                   color='currentColor'
                   size={16}

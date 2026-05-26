@@ -2,7 +2,7 @@ import * as t from './info.css';
 import * as s from './page.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
-import { CircleAlert, ExternalLink, Loader2 } from 'lucide-react';
+import { CircleAlert, Loader2, SquareArrowOutUpRight } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router';
 import { resolveAssetUrl } from '@/api/client';
 import { useWork } from '@/api/works';
@@ -106,7 +106,7 @@ function WorkInfoTable({ data }: {
                     rel='noreferrer'
                     target='_blank'
                   >
-                    <ExternalLink
+                    <SquareArrowOutUpRight
                       aria-hidden
                       color='currentColor'
                       size={16}
