@@ -18,6 +18,10 @@ export function formatEntryNumber(index: number) {
   return String(index).padStart(3, '0');
 }
 
+export function formatSummaryCount(value: number) {
+  return value.toLocaleString('en-US');
+}
+
 export function countWords(entries: GuestbookEntry[]) {
   return entries.reduce((total, entry) => {
     const words = entry.content.trim().split(/\s+/)

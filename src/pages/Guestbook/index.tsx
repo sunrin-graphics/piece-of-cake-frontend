@@ -13,7 +13,7 @@ import { Header } from '@/components/sections/Header';
 import { Button } from '@/components/ui/Button';
 import { Typography } from '@/components/ui/Typography';
 import { WriteGuestbookModal } from '@/pages/Guestbook/components/WriteModal';
-import { countCharacters, countWords, formatEntryNumber } from '@/pages/Guestbook/data';
+import { countCharacters, countWords, formatEntryNumber, formatSummaryCount } from '@/pages/Guestbook/data';
 
 function ReceiptText({ children, className }: {
   children: ReactNode;
@@ -76,7 +76,7 @@ export function GuestbookPage() {
         }}
       >
         <section className={s.receipt}>
-          <div className={s.receiptBlock}>
+          <div className={s.titleBlock}>
             <PieceOfCakeLabel
               aria-label='PIECE OF CAKE!'
               className={s.titleLogo}
@@ -86,12 +86,10 @@ export function GuestbookPage() {
 
           <ReceiptDivider />
 
-          <div className={s.receiptBlock}>
-            <div className={s.tableHeader}>
-              <ReceiptText>순번</ReceiptText>
-              <ReceiptText>내용</ReceiptText>
-              <ReceiptText className={s.authorCell}>작성자</ReceiptText>
-            </div>
+          <div className={s.tableHeader}>
+            <ReceiptText>순번</ReceiptText>
+            <ReceiptText className={s.contentCell}>내용</ReceiptText>
+            <ReceiptText className={s.authorCell}>작성자</ReceiptText>
           </div>
 
           <ReceiptDivider />
@@ -155,37 +153,39 @@ export function GuestbookPage() {
             </div>
           )}
 
-          {data != null && entries.map((entry, index) => (
-            <div
-              key={entry.id}
-              className={s.receiptBlock}
-            >
-              <div className={s.tableRow}>
-                <ReceiptText>{formatEntryNumber(index)}</ReceiptText>
-                <ReceiptText>{entry.content}</ReceiptText>
-                <ReceiptText className={s.authorCell}>{entry.nickname}</ReceiptText>
-              </div>
+          {data != null && (
+            <div className={s.tableBody}>
+              {entries.map((entry, index) => (
+                <div
+                  key={entry.id}
+                  className={s.tableRow}
+                >
+                  <ReceiptText>{formatEntryNumber(index)}</ReceiptText>
+                  <ReceiptText className={s.contentCell}>{entry.content}</ReceiptText>
+                  <ReceiptText className={s.authorCell}>{entry.nickname}</ReceiptText>
+                </div>
+              ))}
             </div>
-          ))}
+          )}
 
           {data != null && (
             <>
               <ReceiptDivider />
 
-              <div className={s.receiptBlock}>
+              <div className={s.summaryBlock}>
                 <div className={s.summaryRow}>
                   <ReceiptText>ITEM COUNT :</ReceiptText>
-                  <ReceiptText>{itemCount.toLocaleString()}</ReceiptText>
+                  <ReceiptText>{formatSummaryCount(itemCount)}</ReceiptText>
                 </div>
 
                 <div className={s.summaryRow}>
                   <ReceiptText>NUMBER OF WORDS :</ReceiptText>
-                  <ReceiptText>{wordCount.toLocaleString()}</ReceiptText>
+                  <ReceiptText>{formatSummaryCount(wordCount)}</ReceiptText>
                 </div>
 
                 <div className={s.summaryRow}>
                   <ReceiptText>NUMBER OF CHARACTERS :</ReceiptText>
-                  <ReceiptText>{characterCount.toLocaleString()}</ReceiptText>
+                  <ReceiptText>{formatSummaryCount(characterCount)}</ReceiptText>
                 </div>
               </div>
 

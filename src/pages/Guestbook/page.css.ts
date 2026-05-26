@@ -32,6 +32,11 @@ export const receiptBlock = style({
   paddingBlock: 4,
 });
 
+export const titleBlock = style({
+  width: '100%',
+  marginBottom: 24,
+});
+
 export const titleLogo = style({
   display: 'block',
   width: '100%',
@@ -48,22 +53,50 @@ export const divider = style({
   backgroundPosition: 'center',
 });
 
-export const tableHeader = style({
+const tableGrid = {
   display: 'grid',
-  gridTemplateColumns: '48px 1fr auto',
-  gap: 8,
+  gridTemplateColumns: '32px 1fr 80px',
+  gap: 12,
   width: '100%',
+  '@media': {
+    [`screen and (min-width: ${BREAKPOINTS.tablet}px)`]: {
+      gridTemplateColumns: '32px 1fr 96px',
+    },
+    [`screen and (min-width: ${BREAKPOINTS.desktop}px)`]: {
+      gridTemplateColumns: '32px 1fr 128px',
+    },
+  },
+} as const;
+
+export const tableBody = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 4,
+  width: '100%',
+  paddingBlock: 4,
 });
 
-export const tableRow = style({
-  display: 'grid',
-  gridTemplateColumns: '48px 1fr auto',
-  gap: 8,
-  width: '100%',
-  alignItems: 'start',
-});
+export const tableHeader = style([
+  tableGrid,
+  { paddingBlock: 4 },
+]);
+
+export const tableRow = style([
+  tableGrid,
+  { alignItems: 'start' },
+]);
+
+export const contentCell = style({ minWidth: 0 });
 
 export const authorCell = style({ textAlign: 'right' });
+
+export const summaryBlock = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 0,
+  width: '100%',
+  paddingBlock: 4,
+});
 
 export const summaryRow = style({
   display: 'flex',
