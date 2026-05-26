@@ -31,10 +31,12 @@ export function HomeMap() {
           style={{ textAlign: 'center' }}
         >
           <Typography
-            variant='title.bigger'
             whiteSpace='pre-line'
             color={colorVars.static.white}
             textAlign='center'
+            variant={{
+              mobile: 'title.primary', tablet: 'title.bigger', desktop: 'title.bigger',
+            }}
           >
             선린인터넷고등학교 콘텐츠디자인과{'\n'}제14회 졸업전시회
           </Typography>
