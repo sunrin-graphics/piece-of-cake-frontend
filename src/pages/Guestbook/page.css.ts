@@ -1,7 +1,7 @@
 import { interactive } from '@/styles/interactive.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
-import { style } from '@vanilla-extract/css';
+import { keyframes, style } from '@vanilla-extract/css';
 import receiptBackground from '@/assets/images/receipt.png';
 import { BREAKPOINTS } from '@/components/layout/Stack/utils/breakpoints';
 
@@ -113,3 +113,15 @@ export const floatingButton = style([
     cursor: 'pointer',
   },
 ]);
+
+const spin = keyframes({
+  '0%': { transform: 'rotate(0deg)' },
+  '100%': { transform: 'rotate(360deg)' },
+});
+
+export const statusState = style({
+  minHeight: 120,
+  paddingBlock: 24,
+});
+
+export const spinner = style({ animation: `${spin} 1s linear infinite` });

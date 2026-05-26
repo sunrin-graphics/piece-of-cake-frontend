@@ -1,6 +1,7 @@
 import * as s from './page.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
+import { CircleAlert, Loader2, RefreshCw } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { useGuestbookEntries } from '@/api/guestbook';
 import PieceOfCakeLabel from '@/assets/icons/piece-of-cake-label.svg?react';
@@ -9,6 +10,7 @@ import { CakeBackground } from '@/components/CakeBackground';
 import { VStack } from '@/components/layout/Stack';
 import { Footer } from '@/components/sections/Footer';
 import { Header } from '@/components/sections/Header';
+import { Button } from '@/components/ui/Button';
 import { Typography } from '@/components/ui/Typography';
 import { WriteGuestbookModal } from '@/pages/Guestbook/components/WriteModal';
 import { countCharacters, countWords, formatEntryNumber } from '@/pages/Guestbook/data';
@@ -38,8 +40,15 @@ function ReceiptDivider() {
 }
 
 export function GuestbookPage() {
-  const { data: entries = [] } = useGuestbookEntries();
+  const {
+    data,
+    isPending,
+    isError,
+    isFetching,
+    refetch,
+  } = useGuestbookEntries();
   const [modalOpen, setModalOpen] = useState(false);
+  const entries = data ?? [];
   const itemCount = entries.length;
   const wordCount = countWords(entries);
   const characterCount = countCharacters(entries);
@@ -87,7 +96,66 @@ export function GuestbookPage() {
 
           <ReceiptDivider />
 
-          {entries.map((entry, index) => (
+          {isPending && (
+            <div className={s.receiptBlock}>
+              <VStack
+                fullWidth
+                align='center'
+                justify='center'
+                spacing={8}
+                className={s.statusState}
+              >
+                <Loader2
+                  aria-hidden
+                  className={s.spinner}
+                  color={colorVars.grayscale[6]}
+                  size={24}
+                />
+
+                <ReceiptText>불러오는 중...</ReceiptText>
+              </VStack>
+            </div>
+          )}
+
+          {isError && (
+            <div className={s.receiptBlock}>
+              <VStack
+                fullWidth
+                align='center'
+                justify='center'
+                spacing={8}
+                className={s.statusState}
+              >
+                <CircleAlert
+                  aria-hidden
+                  color={colorVars.brand.cherishCherry}
+                  size={24}
+                />
+
+                <ReceiptText>방명록을 불러오지 못했습니다.</ReceiptText>
+
+                <Button
+                  type='button'
+                  disabled={isFetching}
+                  leading={(
+                    <RefreshCw
+                      aria-hidden
+                      className={isFetching ? s.spinner : undefined}
+                      color={colorVars.brand.chocolate}
+                      size={16}
+                    />
+                  )}
+                  onClick={() => {
+                    void refetch();
+                  }}
+                >
+                  다시 불러오기
+                </Button>
+              </VStack>
+            </div>
+          )}
+
+          {data != null && entries.map((entry, index) => (
             <div
               key={entry.id}
               className={s.receiptBlock}
@@ -100,43 +168,47 @@ export function GuestbookPage() {
             </div>
           ))}
 
-          <ReceiptDivider />
+          {data != null && (
+            <>
+              <ReceiptDivider />
 
-          <div className={s.receiptBlock}>
-            <div className={s.summaryRow}>
-              <ReceiptText>ITEM COUNT :</ReceiptText>
-              <ReceiptText>{itemCount.toLocaleString()}</ReceiptText>
-            </div>
+              <div className={s.receiptBlock}>
+                <div className={s.summaryRow}>
+                  <ReceiptText>ITEM COUNT :</ReceiptText>
+                  <ReceiptText>{itemCount.toLocaleString()}</ReceiptText>
+                </div>
 
-            <div className={s.summaryRow}>
-              <ReceiptText>NUMBER OF WORDS :</ReceiptText>
-              <ReceiptText>{wordCount.toLocaleString()}</ReceiptText>
-            </div>
+                <div className={s.summaryRow}>
+                  <ReceiptText>NUMBER OF WORDS :</ReceiptText>
+                  <ReceiptText>{wordCount.toLocaleString()}</ReceiptText>
+                </div>
 
-            <div className={s.summaryRow}>
-              <ReceiptText>NUMBER OF CHARACTERS :</ReceiptText>
-              <ReceiptText>{characterCount.toLocaleString()}</ReceiptText>
-            </div>
-          </div>
+                <div className={s.summaryRow}>
+                  <ReceiptText>NUMBER OF CHARACTERS :</ReceiptText>
+                  <ReceiptText>{characterCount.toLocaleString()}</ReceiptText>
+                </div>
+              </div>
 
-          <ReceiptDivider />
+              <ReceiptDivider />
 
-          <div className={s.closingReceiptBlock}>
-            <div className={s.closingBlock}>
-              <Typography
-                variant='title.primary'
-                color={colorVars.grayscale[6]}
-                className={s.closingText}
-              >
-                ENJOY YOUR PIECE!
-              </Typography>
+              <div className={s.closingReceiptBlock}>
+                <div className={s.closingBlock}>
+                  <Typography
+                    variant='title.primary'
+                    color={colorVars.grayscale[6]}
+                    className={s.closingText}
+                  >
+                    ENJOY YOUR PIECE!
+                  </Typography>
 
-              <Barcode
-                aria-hidden
-                className={s.barcode}
-              />
-            </div>
-          </div>
+                  <Barcode
+                    aria-hidden
+                    className={s.barcode}
+                  />
+                </div>
+              </div>
+            </>
+          )}
         </section>
 
         <Footer />
