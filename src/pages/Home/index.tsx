@@ -32,6 +32,7 @@ export function HomePage() {
       <VStack
         fullWidth
         className={s.content}
+        align='center'
       >
         <Header />
         <HomeHero boxRef={heroBoxRef} />

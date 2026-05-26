@@ -1,81 +1,133 @@
 import * as s from './thanks.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
-import CakeHeaderIcon from '@/assets/icons/cake-header.svg?react';
-import PieceOfCakeTextLogo from '@/assets/icons/piece-of-cake-text-logo.svg?react';
-import { InviteFrame, inviteStyles } from '@/components/invite';
+import PieceOfCakeLabel from '@/assets/icons/piece-of-cake-label.svg?react';
 import { HStack, VStack } from '@/components/layout/Stack';
 import { Typography } from '@/components/ui/Typography';
+import Logo from './assets/logo.svg?react';
 
 type ThanksEntry = {
-  title: string;
-  names: string;
+  part: string;
+  rows: string[][];
 };
 
-const supervisingTeacher: ThanksEntry = {
-  title: '졸업전시회 지도 선생님',
-  names: '김호담 선생님',
-};
-
-const collaboratingTeachers: ThanksEntry = {
-  title: '함께해주신 선생님',
-  names: '김호담 선생님, 이윤형 선생님, 최문선 선생님',
-};
-
-const designRoles: [ThanksEntry, ThanksEntry][] = [
-  [
-    {
-      title: '메인 디자인', names: '강승연, 정시안',
-    },
-    {
-      title: '영상 디자인', names: '김래현, 김태양',
-    },
-  ],
-  [
-    {
-      title: '웹 디자인', names: '김유담, 안하빈',
-    },
-    {
-      title: '도록', names: '김은진, 김태선',
-    },
-  ],
+const thanksEntries: ThanksEntry[] = [
+  {
+    part: '졸업전시회 지도 선생님',
+    rows: [['김호담 선생님']],
+  },
+  {
+    part: '함께해주신 선생님',
+    rows: [
+      ['김호담 선생님'],
+      ['이윤형 선생님'],
+      ['최문선 선생님'],
+    ],
+  },
+  {
+    part: '졸업전시회 위원장',
+    rows: [['김승호', '신우진']],
+  },
+  {
+    part: '전시기획장',
+    rows: [['박시현']],
+  },
+  {
+    part: '메인 디자인',
+    rows: [['강승연', '정시안']],
+  },
+  {
+    part: '영상 디자인',
+    rows: [['김래현', '김태양']],
+  },
+  {
+    part: '웹 디자인',
+    rows: [['김유담', '안하빈']],
+  },
+  {
+    part: '도록',
+    rows: [['김은진', '김태선']],
+  },
+  {
+    part: '전시 기획',
+    rows: [
+      ['박시현', '유나빈'],
+      ['장우빈', '김은진'],
+      ['김태선', '김하람'],
+      ['김한교'],
+    ],
+  },
+  {
+    part: '도움 주신 분들',
+    rows: [
+      ['강건호', '권지원'],
+      ['류세하', '박민석'],
+      ['박시원', '박정우'],
+      ['이경준', '주현명'],
+      ['최인성'],
+    ],
+  },
 ];
 
-const exhibitionPlanning: ThanksEntry = {
-  title: '전시 기획',
-  names: '박시현, 유나빈, 장우빈, 김은진, 김태선, 김하람, 김한교',
-};
-
-const contributors: ThanksEntry = {
-  title: '도와주신 분들',
-  names: '류세하, 박민석, 박시원, 박정우, 이경준, 주현명, 최인성',
-};
-
-function ThanksBlock({
-  title,
-  names,
-  className,
-}: ThanksEntry & {
+interface ThanksBlockProps extends ThanksEntry {
   className?: string;
-}) {
-  return (
-    <InviteFrame className={className}>
-      <VStack spacing={4}>
-        <Typography
-          variant='body.default'
-          color={colorVars.brand.brownie}
-        >
-          {title}
-        </Typography>
+}
 
-        <Typography
-          variant='body.accent'
-          color={colorVars.brand.brownie}
-        >
-          {names}
-        </Typography>
+function ThanksBlock(props: ThanksBlockProps) {
+  const {
+    part,
+    rows,
+    className,
+  } = props;
+
+  return (
+    <HStack
+      fullWidth
+      spacing={4}
+      align='start'
+      className={className}
+    >
+      <Typography
+        variant='body.default'
+        color={colorVars.grayscale[6]}
+        className={s.partLabel}
+      >{part}
+      </Typography>
+
+      <HStack
+        fullWidth
+        height={24}
+      >
+        <div
+          aria-hidden
+          className={s.dashedStroke}
+        />
+      </HStack>
+
+      <VStack
+        className={s.namesColumn}
+        align='end'
+        spacing={0}
+      >
+        {rows.map((row, rowIndex) => (
+          <HStack
+            key={rowIndex}
+            spacing={8}
+            justify='end'
+          >
+            {row.map((name, nameIndex) => (
+              <Typography
+                key={`${rowIndex}-${nameIndex}`}
+                variant='body.default'
+                color={colorVars.grayscale[6]}
+              >
+                {name}
+              </Typography>
+            ))}
+          </HStack>
+        ))}
       </VStack>
-    </InviteFrame>
+    </HStack>
   );
 }
 
@@ -83,57 +135,69 @@ export function HomeThanks() {
   return (
     <VStack
       fullWidth
-      padding={[64, 16]}
+      padding={[48, 64]}
       align='center'
     >
-      <VStack
-        fullWidth
-        spacing={0}
-        style={{ maxWidth: 480 }}
-      >
-        <CakeHeaderIcon className={inviteStyles.cakeHeader} />
-
+      <section className={s.receipt}>
         <VStack
           fullWidth
-          padding={4}
-          spacing={4}
-          background={colorVars.static.white}
+          align='center'
         >
-          <InviteFrame variant='logo'>
-            <PieceOfCakeTextLogo />
-          </InviteFrame>
-        </VStack>
+          <VStack
+            fullWidth
+            spacing={12}
+          >
+            <VStack
+              fullWidth
+              spacing={8}
+            >
+              <Typography
+                nowrap
+                variant='body.default'
+                color='#2F1611'
+              >선린인터넷고등학교 콘텐츠디자인과 제14회 졸업전시회
+              </Typography>
 
-        <VStack
-          fullWidth
-          padding={4}
-          spacing={4}
-          background={colorVars.static.white}
-          className={inviteStyles.letterFrameContainer}
-        >
-          <ThanksBlock {...supervisingTeacher} />
-          <ThanksBlock {...collaboratingTeachers} />
+              <PieceOfCakeLabel
+                aria-label='Piece of Cake'
+                role='img'
+              />
+            </VStack>
 
-          {designRoles.map(row => (
-            <HStack
-              key={row.map(({ title }) => title).join('-')}
+            <VStack
               fullWidth
               spacing={4}
             >
-              {row.map(entry => (
-                <ThanksBlock
-                  key={entry.title}
-                  {...entry}
-                  className={s.halfFrame}
-                />
-              ))}
-            </HStack>
-          ))}
+              <HStack
+                fullWidth
+                justify='between'
+                className={s.partNameHeader}
+              >
+                <Typography
+                  variant='body.default'
+                  color={colorVars.grayscale[6]}
+                >PART
+                </Typography>
 
-          <ThanksBlock {...exhibitionPlanning} />
-          <ThanksBlock {...contributors} />
+                <Typography
+                  variant='body.default'
+                  color={colorVars.grayscale[6]}
+                >NAME
+                </Typography>
+              </HStack>
+            </VStack>
+
+            {thanksEntries.map(entry => (
+              <ThanksBlock
+                key={entry.part}
+                {...entry}
+              />
+            ))}
+          </VStack>
+
+          <Logo />
         </VStack>
-      </VStack>
+      </section>
     </VStack>
   );
 }

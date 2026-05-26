@@ -18,6 +18,7 @@ export function Typography({
   color,
   textAlign,
   whiteSpace,
+  nowrap,
   blendMode,
   style,
   ...rest
@@ -35,6 +36,7 @@ export function Typography({
           color,
           textAlign,
           whiteSpace,
+          nowrap,
           blendMode,
         }),
         ...style,
