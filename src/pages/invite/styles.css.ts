@@ -8,10 +8,16 @@ export {
   cakeHeader, frame as infoFrame, frameInner as infoInner, frame as letterFrame, letterFrameContainer, frameInner as letterInner, frame as logoFrame, frameInnerLogo as logoInner,
 } from '@/components/invite/styles.css';
 
+export const IdpageContainer = style({
+  minHeight: '100dvh',
+  paddingTop: 44,
+  backgroundColor: colorVars.brand.chocolate,
+});
+
 export const pageContainer = style({
   minHeight: '100dvh',
   paddingTop: 44,
-  backgroundColor: colorVars.brand.webBack,
+  backgroundColor: 'white',
 });
 
 export const actionBar = style({
@@ -34,7 +40,7 @@ export const actionButton = style([
     cursor: 'pointer',
     textDecoration: 'none',
     color: colorVars.brand.brownie,
-    backgroundColor: '#EED583',
+    backgroundColor: '#FFF1C1',
     borderRadius: 0,
   },
 ]);
@@ -45,7 +51,7 @@ export const inputField = style({
   height: 55,
   border: `1px solid ${colorVars.grayscale[90]}`,
   borderRadius: 12,
-  backgroundColor: colorVars.brand.backWeb,
+  backgroundColor: 'white',
   fontSize: 15,
   fontWeight: 500,
   fontFamily: fontFamily.sans,
@@ -75,8 +81,8 @@ export const secondaryButton = style([
   {
     width: '100%',
     padding: 16,
-    backgroundColor: colorVars.brand.backWeb,
-    color: colorVars.brand.brownie,
+    backgroundColor: colorVars.brand.custardCream,
+    color: colorVars.brand.chocolate,
     borderRadius: 12,
     cursor: 'pointer',
     textAlign: 'center',
