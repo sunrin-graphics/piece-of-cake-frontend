@@ -15,6 +15,8 @@ import '@/styles/reset.css.ts';
 import '@/styles/theme/colors.css.ts';
 import '@/styles/theme/typography.css.ts';
 
+const basename = import.meta.env.BASE_URL;
+
 const router = createBrowserRouter([
   {
     path: '/',
@@ -31,7 +33,7 @@ const router = createBrowserRouter([
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },
-]);
+], { basename });
 
 createRoot(document.getElementById('root')!).render((
   <StrictMode>
