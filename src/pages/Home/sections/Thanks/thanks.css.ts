@@ -53,13 +53,6 @@ export const namesColumn = style({
   minWidth: 0,
 });
 
-export const partLabel = style({
-  flex: '0 1 auto',
-  minWidth: 0,
-  maxWidth: '46%',
-  whiteSpace: 'nowrap',
-});
-
 export const titleLogo = style({
   display: 'block',
   width: '100%',
@@ -81,7 +74,6 @@ export const partNameHeader = style({
 
 export const dashedStroke = style({
   flex: 1,
-  minWidth: 8,
   height: 1,
   flexShrink: 1,
   alignSelf: 'center',

@@ -128,16 +128,21 @@ function ThanksBlock(props: ThanksBlockProps) {
       className={className ?? s.thanksBlock}
     >
       <Typography
+        nowrap
         variant='body.default'
         color={colorVars.grayscale[6]}
-        className={s.partLabel}
       >{part}
       </Typography>
 
-      <div
-        aria-hidden
-        className={s.dashedStroke}
-      />
+      <HStack
+        fullWidth
+        height={24}
+      >
+        <div
+          aria-hidden
+          className={s.dashedStroke}
+        />
+      </HStack>
 
       <VStack
         className={s.namesColumn}
