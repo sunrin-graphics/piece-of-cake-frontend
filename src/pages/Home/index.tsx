@@ -5,17 +5,29 @@ import { useHomeCakeBackgroundBounds } from '@/components/CakeBackground/useHome
 import { HStack, VStack } from '@/components/layout/Stack';
 import { Footer } from '@/components/sections/Footer';
 import { Header } from '@/components/sections/Header';
-import { HomeExhibitionDescription, HomeHero, HomeThanks } from '@/pages/Home/sections';
+import {
+  HomeExhibitionDescription,
+  HomeHero,
+  HomeMap,
+  HomeThanks,
+} from '@/pages/Home/sections';
 
 export function HomePage() {
-  const { topOffset, targetRef: heroBoxRef, overlayRect } = useHomeCakeBackgroundBounds();
+  const {
+    topOffset,
+    targetRef: heroBoxRef,
+    overlayRect,
+  } = useHomeCakeBackgroundBounds();
 
   return (
     <VStack
       fullWidth
       className={s.page}
     >
-      <CakeBackground topOffset={topOffset} overlayRect={overlayRect} />
+      <CakeBackground
+        topOffset={topOffset}
+        overlayRect={overlayRect}
+      />
 
       <VStack
         fullWidth
@@ -26,6 +38,7 @@ export function HomePage() {
         <HomeExhibitionDescription />
         {/* <HomeYoutube /> */}
         <HomeThanks />
+        <HomeMap />
 
         <HStack
           fullWidth
