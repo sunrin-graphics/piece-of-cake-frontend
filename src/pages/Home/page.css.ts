@@ -7,5 +7,4 @@ export const page = style({
 
 export const content = style({
   position: 'relative',
-  zIndex: 1,
 });

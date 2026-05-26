@@ -21,18 +21,6 @@ export function HomeHero({ boxRef }: {
       className={s.heroWrapper}
     >
       <div className={s.hero}>
-        {/* <CakeBackground
-          className={s.heroCake}
-          fillHeight={640}
-          parallax={false}
-          placement='absolute'
-        /> */}
-
-        <div
-          aria-hidden
-          className={s.heroOverlay}
-        />
-
         <VStack
           fullWidth
           fullHeight

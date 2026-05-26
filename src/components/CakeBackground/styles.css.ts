@@ -87,3 +87,11 @@ export const cakeItem = style({
   position: 'absolute',
   display: 'block',
 });
+
+export const heroOverlay = style({
+  position: 'absolute',
+  borderRadius: 24,
+  backgroundColor: '#00000033',
+  pointerEvents: 'none',
+  zIndex: -1,
+});
