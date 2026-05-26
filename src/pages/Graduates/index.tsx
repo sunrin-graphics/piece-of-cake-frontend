@@ -4,8 +4,8 @@ import { colorVars } from '@/styles/theme/colors.css';
 import {
   CircleAlert,
   ExternalLink,
+  ExternalLinkIcon,
   Loader2,
-  Mail,
   RefreshCw,
   User,
 } from 'lucide-react';
@@ -58,7 +58,7 @@ function InfoRow({ label, children }: {
       <div className={s.infoLabel}>
         <Typography
           variant='body.default'
-          color={colorVars.grayscale[38]}
+          color={colorVars.grayscale[6]}
         >
           {label}
         </Typography>
@@ -180,7 +180,7 @@ function GraduateCard({ graduate }: {
             <InfoLink
               href={`mailto:${graduate.email}`}
               icon={(
-                <Mail
+                <ExternalLinkIcon
                   aria-hidden
                   color='currentColor'
                   size={16}
