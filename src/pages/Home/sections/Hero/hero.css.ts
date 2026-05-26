@@ -33,8 +33,9 @@ export const hero = style({
 export const heroOverlay = style({
   position: 'absolute',
   inset: 0,
-  zIndex: 1,
+  zIndex: -1,
   backgroundColor: '#00000033',
+  borderRadius: 24,
   pointerEvents: 'none',
 });
 
