@@ -19,23 +19,22 @@ const logoBounceIn = keyframes({
 export const heroWrapper = style({
   width: '100%',
   padding: 16,
+  height: 'calc(100vh - 60px - 60px)',
+  minHeight: 400,
 });
 
 export const hero = style({
   position: 'relative',
   width: '100%',
-  minHeight: 640,
+  height: '100%',
   borderRadius: 24,
-  overflow: 'hidden',
-  // backgroundColor: `color-mix(in srgb, ${colorVars.brand.brownie} 20%, transparent)`,
-  // backdropFilter: 'blur(20px)',
 });
 
 export const heroOverlay = style({
   position: 'absolute',
   inset: 0,
   zIndex: 1,
-  // backgroundColor: '#00000033',
+  backgroundColor: '#00000033',
   pointerEvents: 'none',
 });
 
@@ -50,8 +49,10 @@ export const heroContent = style({
 
 export const mainLogo = style({
   display: 'block',
-  width: 'min(100%, 543px)',
-  height: 'auto',
+  flex: 1,
+  width: '100%',
+  minHeight: 0,
+  objectFit: 'contain',
   vars: {
     [logoDark]: '#50372A',
     [logoPink]: '#FEC8FC',
