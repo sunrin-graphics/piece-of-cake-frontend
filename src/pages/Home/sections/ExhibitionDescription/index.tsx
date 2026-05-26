@@ -1,9 +1,8 @@
 import { colorVars } from '@/styles/theme/colors.css';
 
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
 import { VStack } from '@/components/layout/Stack';
 import { Typography } from '@/components/ui/Typography';
+import { AnimatedInView } from '@/pages/Home/sections/shared/AnimatedInView';
 
 const descriptions = [
   `완성된 결과물을 보며 사람들은 쉽게 말합니다.
@@ -19,72 +18,7 @@ const descriptions = [
   'Enjoy your piece!',
 ];
 
-const EASE: [number, number, number, number] = [
-  0.25, 0.46, 0.45, 0.94,
-];
-
-function makeVariants(i: number) {
-  return {
-    hidden: {
-      opacity: 0,
-      y: -10,
-      filter: 'blur(3px)',
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      filter: 'blur(0px)',
-      transition: {
-        duration: 0.7,
-        ease: EASE,
-        delay: i * 0.2,
-      },
-    },
-  };
-}
-
-function AnimatedDescription({ text, index }: {
-  text: string; index: number;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  const inView = useInView(ref, {
-    once: false,
-    margin: '0px 0px -200px 0px',
-  });
-
-  return (
-    <motion.div
-      ref={ref}
-      variants={makeVariants(index)}
-      initial='hidden'
-      animate={inView ? 'visible' : 'hidden'}
-      style={{ textAlign: 'center' }}
-    >
-      <Typography
-        textAlign='center'
-        color={colorVars.grayscale[100]}
-        whiteSpace='pre-wrap'
-        variant={{
-          mobile: 'body.paragraph',
-          tablet: 'body.bigger2',
-          desktop: 'body.bigger2',
-        }}
-      >
-        {text}
-      </Typography>
-    </motion.div>
-  );
-}
-
 export function HomeExhibitionDescription() {
-  const titleRef = useRef<HTMLDivElement>(null);
-
-  const titleInView = useInView(titleRef, {
-    once: false,
-    margin: '0px 0px -160px 0px',
-  });
-
   return (
     <VStack
       fullWidth
@@ -93,11 +27,9 @@ export function HomeExhibitionDescription() {
       align='center'
       padding={[48, 0]}
     >
-      <motion.div
-        ref={titleRef}
-        variants={makeVariants(0)}
-        initial='hidden'
-        animate={titleInView ? 'visible' : 'hidden'}
+      <AnimatedInView
+        index={0}
+        inViewMargin='0px 0px -160px 0px'
       >
         <Typography
           variant='body.accent'
@@ -105,7 +37,7 @@ export function HomeExhibitionDescription() {
         >
           전시 설명
         </Typography>
-      </motion.div>
+      </AnimatedInView>
 
       <VStack
         fullWidth
@@ -113,11 +45,24 @@ export function HomeExhibitionDescription() {
         spacing={16}
       >
         {descriptions.map((description, index) => (
-          <AnimatedDescription
+          <AnimatedInView
             key={index}
-            text={description}
             index={index}
-          />
+            style={{ textAlign: 'center' }}
+          >
+            <Typography
+              textAlign='center'
+              color={colorVars.grayscale[100]}
+              whiteSpace='pre-wrap'
+              variant={{
+                mobile: 'body.paragraph',
+                tablet: 'body.bigger2',
+                desktop: 'body.bigger2',
+              }}
+            >
+              {description}
+            </Typography>
+          </AnimatedInView>
         ))}
       </VStack>
     </VStack>
