@@ -3,7 +3,7 @@ import { colorVars } from '@/styles/theme/colors.css';
 
 import CakeHeaderIcon from '@/assets/icons/cake-header.svg?react';
 import PieceOfCakeTextLogo from '@/assets/icons/piece-of-cake-text-logo.svg?react';
-import { InviteFrame, inviteStyles } from '@/components/Invite';
+import { InviteFrame, inviteStyles } from '@/components/invite';
 import { HStack, VStack } from '@/components/layout/Stack';
 import { Typography } from '@/components/ui/Typography';
 

@@ -6,7 +6,7 @@ import { style } from '@vanilla-extract/css';
 
 export {
   cakeHeader, frame as infoFrame, frameInner as infoInner, frame as letterFrame, letterFrameContainer, frameInner as letterInner, frame as logoFrame, frameInnerLogo as logoInner,
-} from '@/components/Invite/styles.css';
+} from '@/components/invite/styles.css';
 
 export const pageContainer = style({
   minHeight: '100dvh',

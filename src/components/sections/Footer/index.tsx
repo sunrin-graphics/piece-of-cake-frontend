@@ -2,7 +2,7 @@ import * as s from './styles.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
 import PieceOfCakeLabel from '@/assets/icons/piece-of-cake-label.svg?react';
-import { DStack, HStack, VStack } from '@/components/layout/Stack';
+import { DStack, VStack } from '@/components/layout/Stack';
 import { FooterCopyright, FooterMembers } from '@/components/sections/Footer/sections';
 import { Separator } from '@/components/ui/Separator';
 
@@ -39,15 +39,16 @@ export function Footer() {
         direction='horizontal'
       />
 
-      <HStack
+      <VStack
         fullWidth
         padding={16}
       >
         <PieceOfCakeLabel
           aria-label='Piece of Cake'
+          className={s.label}
           role='img'
         />
-      </HStack>
+      </VStack>
     </VStack>
   );
 }

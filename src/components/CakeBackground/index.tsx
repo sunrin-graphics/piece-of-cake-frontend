@@ -226,21 +226,23 @@ export function CakeBackground({
   const isMobile = viewportWidth > 0 && viewportWidth < BREAKPOINTS.tablet;
   const effectiveParallax = parallax && !isMobile;
 
+  if (isMobile) {
+    return null;
+  }
+
   const content = (
     <div
       aria-hidden
       className={joinClassNames(placement === 'fixed' ? s.fixed : s.absolute, className)}
     >
-      {!isMobile && (
-        <CakeBackgroundLayer
-          className={s.layer}
-          fillHeight={fillHeight}
-          parallax={effectiveParallax}
-          style={topOffset != null && topOffset > 0
-            ? { paddingTop: topOffset }
-            : undefined}
-        />
-      )}
+      <CakeBackgroundLayer
+        className={s.layer}
+        fillHeight={fillHeight}
+        parallax={effectiveParallax}
+        style={topOffset != null && topOffset > 0
+          ? { paddingTop: topOffset }
+          : undefined}
+      />
     </div>
   );
 

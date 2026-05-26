@@ -5,19 +5,24 @@ import {
   useRef,
   useState,
 } from 'react';
+import { useBreakpoint } from '@/components/layout/Stack/utils/useBreakpoint';
 
 export function useHomeCakeBackgroundBounds() {
+  const breakpoint = useBreakpoint();
+  const isMobile = breakpoint === 'mobile';
   const elementRef = useRef<HTMLElement | null>(null);
   const [targetElement, setTargetElement] = useState<HTMLElement | null>(null);
   const [topOffset, setTopOffset] = useState(0);
 
   const measure = useCallback(() => {
+    if (isMobile) return;
+
     const el = elementRef.current;
 
     if (!el) return;
 
     setTopOffset(Math.max(0, el.getBoundingClientRect().bottom));
-  }, []);
+  }, [isMobile]);
 
   const targetRef = useCallback((element: HTMLElement | null) => {
     elementRef.current = element;
@@ -28,6 +33,8 @@ export function useHomeCakeBackgroundBounds() {
   }, [measure]);
 
   useEffect(() => {
+    if (isMobile) return;
+
     const onResize = () => measure();
 
     window.addEventListener('resize', onResize);
@@ -45,9 +52,13 @@ export function useHomeCakeBackgroundBounds() {
 
       observer.disconnect();
     };
-  }, [measure, targetElement]);
+  }, [isMobile, measure, targetElement]);
 
-  useLenis(() => measure());
+  useLenis(() => {
+    if (isMobile) return;
+
+    measure();
+  });
 
   return {
     topOffset, targetRef,

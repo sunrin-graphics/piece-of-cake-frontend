@@ -2,7 +2,7 @@ import { style } from '@vanilla-extract/css';
 
 export const page = style({
   position: 'relative',
-  minHeight: '100vh',
+  minHeight: '100dvh',
 });
 
 export const content = style({

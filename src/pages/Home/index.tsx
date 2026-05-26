@@ -2,7 +2,7 @@ import * as s from './page.css';
 
 import { CakeBackground } from '@/components/CakeBackground';
 import { useHomeCakeBackgroundBounds } from '@/components/CakeBackground/useHomeCakeBackgroundBounds';
-import { HStack, VStack } from '@/components/layout/Stack';
+import { VStack } from '@/components/layout/Stack';
 import { Footer } from '@/components/sections/Footer';
 import { Header } from '@/components/sections/Header';
 import { HomeExhibitionDescription, HomeHero, HomeThanks } from '@/pages/Home/sections';
@@ -27,12 +27,7 @@ export function HomePage() {
         {/* <HomeYoutube /> */}
         <HomeThanks />
 
-        <HStack
-          fullWidth
-          padding={8}
-        >
-          <Footer />
-        </HStack>
+        <Footer />
       </VStack>
     </VStack>
   );
