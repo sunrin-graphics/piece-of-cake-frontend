@@ -5,34 +5,66 @@ import receiptBackground from '@/assets/images/receipt.png';
 
 const thanksDashColor = '#2F1611';
 
-export const receiptStage = style({
+export const thanksSection = style({
+  position: 'relative',
+  zIndex: 1,
   width: '100%',
-  display: 'flex',
-  justifyContent: 'center',
-  perspective: 900,
-  overflow: 'visible',
+  maxWidth: '100%',
+  overflowX: 'clip',
 });
 
-export const receipt = style({
-  width: 340,
-  maxWidth: '100%',
-  display: 'flex',
-  flexDirection: 'column',
-  gap: 8,
-  backgroundImage: `url(${receiptBackground})`,
-  backgroundSize: 'cover',
-  backgroundPosition: 'center',
-  backgroundRepeat: 'no-repeat',
-  padding: 20,
+export const receiptStage = style({
+  width: '100%',
+  maxWidth: 340,
+  marginInline: 'auto',
+});
+
+export const receiptMotion = style({
+  width: '100%',
+  maxWidth: 340,
+  marginInline: 'auto',
   transformOrigin: '50% 12%',
   willChange: 'transform, opacity',
 });
 
-export const namesColumn = style({ flexShrink: 0 });
+export const receipt = style({
+  width: '100%',
+  maxWidth: 340,
+  minWidth: 0,
+  boxSizing: 'border-box',
+  overflow: 'hidden',
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 8,
+  backgroundImage: `url(${receiptBackground})`,
+  backgroundSize: '100% 100%',
+  backgroundPosition: 'top center',
+  backgroundRepeat: 'no-repeat',
+  padding: 20,
+});
+
+export const thanksBlock = style({
+  width: '100%',
+  minWidth: 0,
+});
+
+export const namesColumn = style({
+  flexShrink: 0,
+  minWidth: 0,
+});
 
 export const partLabel = style({
-  flexShrink: 0,
+  flex: '0 1 auto',
+  minWidth: 0,
+  maxWidth: '46%',
   whiteSpace: 'nowrap',
+});
+
+export const titleLogo = style({
+  display: 'block',
+  width: '100%',
+  maxWidth: '100%',
+  height: 'auto',
 });
 
 export const partNameHeader = style({

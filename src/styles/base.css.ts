@@ -13,7 +13,7 @@ baseStyle('body', {
   fontSize: '15px',
   lineHeight: '150%',
   letterSpacing: '-0.05em',
-  backgroundImage: `url(/background.png)`,
+  backgroundImage: 'url(/background.png)',
   backgroundRepeat: 'repeat',
   color: colorVars.brand.brownie,
 });

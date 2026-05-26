@@ -13,7 +13,12 @@ import { Header } from '@/components/sections/Header';
 import { Button } from '@/components/ui/Button';
 import { Typography } from '@/components/ui/Typography';
 import { WriteGuestbookModal } from '@/pages/Guestbook/components/WriteModal';
-import { countCharacters, countWords, formatEntryNumber, formatSummaryCount } from '@/pages/Guestbook/data';
+import {
+  countCharacters,
+  countWords,
+  formatEntryNumber,
+  formatSummaryCount,
+} from '@/pages/Guestbook/data';
 
 function ReceiptText({ children, className }: {
   children: ReactNode;
@@ -47,6 +52,7 @@ export function GuestbookPage() {
     isFetching,
     refetch,
   } = useGuestbookEntries();
+
   const [modalOpen, setModalOpen] = useState(false);
   const entries = data ?? [];
   const itemCount = entries.length;

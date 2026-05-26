@@ -1,9 +1,9 @@
 import type { FC, SVGProps } from 'react';
-import { BREAKPOINTS } from '@/components/layout/Stack/utils/breakpoints';
 import Cake01 from '@/assets/images/cake01.svg?react';
 import Cake02 from '@/assets/images/cake02.svg?react';
 import Cake03 from '@/assets/images/cake03.svg?react';
 import Cake04 from '@/assets/images/cake04.svg?react';
+import { BREAKPOINTS } from '@/components/layout/Stack/utils/breakpoints';
 
 export type CakeIcon = FC<SVGProps<SVGSVGElement>>;
 

@@ -6,9 +6,7 @@ const mapFrame = {
   aspectRatio: '16 / 9',
   borderRadius: 16,
   overflow: 'hidden',
-  '@media': {
-    [`screen and (min-width: ${BREAKPOINTS.tablet}px)`]: { width: 480 },
-  },
+  '@media': { [`screen and (min-width: ${BREAKPOINTS.tablet}px)`]: { width: 480 } },
 } as const;
 
 export const mapContainer = style(mapFrame);

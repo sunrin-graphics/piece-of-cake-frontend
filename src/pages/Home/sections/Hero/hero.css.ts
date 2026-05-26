@@ -1,5 +1,3 @@
-import { colorVars } from '@/styles/theme/colors.css';
-
 import { createVar, keyframes, style } from '@vanilla-extract/css';
 
 const logoDark = createVar();
@@ -54,12 +52,10 @@ export const mainLogo = style({
   },
   transition: '--logo-dark 0.24s ease, --logo-pink 0.24s ease',
   animation: `${logoBounceIn} 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both`,
-  ':hover': {
-    vars: {
-      [logoDark]: '#2F1611',
-      [logoPink]: '#2F1611',
-      '--logo-dark': '#2F1611',
-      '--logo-pink': '#2F1611',
-    },
-  },
+  ':hover': { vars: {
+    [logoDark]: '#2F1611',
+    [logoPink]: '#2F1611',
+    '--logo-dark': '#2F1611',
+    '--logo-pink': '#2F1611',
+  } },
 });

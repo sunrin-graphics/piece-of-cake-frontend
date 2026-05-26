@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { useRef, type CSSProperties, type ReactNode } from 'react';
+import { type CSSProperties, type ReactNode, useRef } from 'react';
 import { useInViewHysteresis } from '@/pages/Home/sections/shared/useInViewHysteresis';
 
 const EASE: [number, number, number, number] = [

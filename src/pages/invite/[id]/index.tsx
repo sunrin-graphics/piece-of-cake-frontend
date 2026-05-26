@@ -3,12 +3,12 @@ import { colorVars } from '@/styles/theme/colors.css';
 
 import { Globe, MapPin } from 'lucide-react';
 import { useParams } from 'react-router';
+import { useInvitation } from '@/api/invitations';
 import CakeHeaderIcon from '@/assets/icons/cake-header.svg?react';
 import InstagramIcon from '@/assets/icons/instagram.svg?react';
 import PieceOfCakeTextLogo from '@/assets/icons/piece-of-cake-text-logo.svg?react';
 import { VStack } from '@/components/layout/Stack';
 import { Typography } from '@/components/ui/Typography';
-import { useInvitation } from '@/api/invitations';
 
 const EXHIBITION_MESSAGE = `완성된 결과물을 보며 사람들은 쉽게 말합니다.
 시선을 사로잡는 화려한 색감, 완벽한 레이아웃.
@@ -25,13 +25,27 @@ const ICON_SIZE = 20;
 const ICON_STROKE_WIDTH = 1.25;
 
 export function InviteViewPage() {
-  const { id } = useParams<{ id: string }>();
-  const { data: invitation, isLoading, isError } = useInvitation(id);
+  const { id } = useParams<{
+    id: string;
+  }>();
+
+  const {
+    data: invitation,
+    isLoading,
+    isError,
+  } = useInvitation(id);
 
   if (isLoading) {
     return (
-      <VStack fullWidth align='center' className={styles.pageContainer}>
-        <Typography variant='body.default' color={colorVars.brand.brownie}>
+      <VStack
+        fullWidth
+        align='center'
+        className={styles.pageContainer}
+      >
+        <Typography
+          variant='body.default'
+          color={colorVars.brand.brownie}
+        >
           초대장을 불러오는 중...
         </Typography>
       </VStack>
@@ -40,8 +54,15 @@ export function InviteViewPage() {
 
   if (isError || !invitation) {
     return (
-      <VStack fullWidth align='center' className={styles.pageContainer}>
-        <Typography variant='body.default' color={colorVars.brand.brownie}>
+      <VStack
+        fullWidth
+        align='center'
+        className={styles.pageContainer}
+      >
+        <Typography
+          variant='body.default'
+          color={colorVars.brand.brownie}
+        >
           초대장을 찾을 수 없습니다.
         </Typography>
       </VStack>
@@ -57,10 +78,10 @@ export function InviteViewPage() {
       <VStack
         fullWidth
         spacing={0}
+        style={{ maxWidth: '480px' }}
         padding={[
           0, 0, 32, 0,
         ]}
-        style={{ maxWidth: '480px' }}
       >
         <CakeHeaderIcon className={styles.cakeHeader} />
 

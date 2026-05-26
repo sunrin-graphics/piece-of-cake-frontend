@@ -59,12 +59,8 @@ const tableGrid = {
   gap: 12,
   width: '100%',
   '@media': {
-    [`screen and (min-width: ${BREAKPOINTS.tablet}px)`]: {
-      gridTemplateColumns: '32px 1fr 96px',
-    },
-    [`screen and (min-width: ${BREAKPOINTS.desktop}px)`]: {
-      gridTemplateColumns: '32px 1fr 128px',
-    },
+    [`screen and (min-width: ${BREAKPOINTS.tablet}px)`]: { gridTemplateColumns: '32px 1fr 96px' },
+    [`screen and (min-width: ${BREAKPOINTS.desktop}px)`]: { gridTemplateColumns: '32px 1fr 128px' },
   },
 } as const;
 

@@ -22,15 +22,37 @@ const router = createBrowserRouter([
     path: '/',
     Component: RootLayout,
     children: [
-      { index: true, Component: HomePage },
-      { path: 'artworks', Component: ArtworksPage },
-      { path: 'works/:id', Component: WorkDetailPage },
-      { path: 'graduates', Component: GraduatesPage },
-      { path: 'members', Component: GraduatesPage },
-      { path: 'guestbook', Component: GuestbookPage },
-      { path: 'invite', Component: InviteCreatePage },
-      { path: 'invite/:id', Component: InviteViewPage },
-      { path: '*', element: <Navigate to="/" replace /> },
+      {
+        index: true, Component: HomePage,
+      },
+      {
+        path: 'artworks', Component: ArtworksPage,
+      },
+      {
+        path: 'works/:id', Component: WorkDetailPage,
+      },
+      {
+        path: 'graduates', Component: GraduatesPage,
+      },
+      {
+        path: 'members', Component: GraduatesPage,
+      },
+      {
+        path: 'guestbook', Component: GuestbookPage,
+      },
+      {
+        path: 'invite', Component: InviteCreatePage,
+      },
+      {
+        path: 'invite/:id', Component: InviteViewPage,
+      },
+      {
+        path: '*',
+        element: (<Navigate
+          replace
+          to='/'
+        />),
+      },
     ],
   },
 ], { basename });

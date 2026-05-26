@@ -17,9 +17,8 @@ export function HeaderLink(props: HeaderLinkProps) {
     disabled,
   } = props;
 
-  const content = (
-    <Typography variant='body.default'>{label}</Typography>
-  );
+  const content =
+    <Typography variant='body.default'>{label}</Typography>;
 
   if (disabled) {
     return <span className={clsx(s.link, s.disabled)}>{content}</span>;

@@ -17,7 +17,8 @@ import { useViewportWidth } from './useParallaxScroll';
 
 function useDropDelays(pattern: CakePlacement[], repeatCount: number) {
   return useMemo(() => {
-    const delays = new Map<string, number>();
+    const delays = new Map<string, number>;
+
     let index = 0;
 
     for (let tile = 0; tile < repeatCount; tile++) {
@@ -25,7 +26,9 @@ function useDropDelays(pattern: CakePlacement[], repeatCount: number) {
         const key = `${p.id}-${tile}`;
         const baseDelay = index * 0.08;
         const jitter = (Math.sin(index * 7.3) + 1) * 0.15;
+
         delays.set(key, baseDelay + jitter);
+
         index++;
       }
     }
@@ -277,6 +280,7 @@ export function CakeBackground({
           }}
         />
       )}
+
       {!isMobile && (
         <CakeBackgroundLayer
           className={s.layer}

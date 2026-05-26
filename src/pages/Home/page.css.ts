@@ -5,6 +5,4 @@ export const page = style({
   minHeight: '100dvh',
 });
 
-export const content = style({
-  position: 'relative',
-});
+export const content = style({ position: 'relative' });

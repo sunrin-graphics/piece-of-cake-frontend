@@ -75,18 +75,14 @@ const thanksEntries: ThanksEntry[] = [
 const receiptVariants = {
   hidden: {
     opacity: 0,
-    y: -140,
-    x: 72,
-    rotate: -16,
-    scale: 0.9,
+    y: -120,
+    rotate: -8,
     filter: 'blur(3px)',
   },
   visible: {
     opacity: 1,
     y: 0,
-    x: 0,
     rotate: -2.5,
-    scale: 1,
     filter: 'blur(0px)',
     transition: {
       opacity: {
@@ -100,25 +96,14 @@ const receiptVariants = {
       y: {
         type: 'spring',
         stiffness: 120,
-        damping: 16,
-        mass: 1.1,
-      },
-      x: {
-        type: 'spring',
-        stiffness: 120,
-        damping: 16,
+        damping: 20,
         mass: 1.1,
       },
       rotate: {
         type: 'spring',
         stiffness: 160,
-        damping: 14,
+        damping: 20,
         mass: 0.9,
-      },
-      scale: {
-        type: 'spring',
-        stiffness: 180,
-        damping: 18,
       },
     },
   },
@@ -140,7 +125,7 @@ function ThanksBlock(props: ThanksBlockProps) {
       fullWidth
       spacing={4}
       align='start'
-      className={className}
+      className={className ?? s.thanksBlock}
     >
       <Typography
         variant='body.default'
@@ -149,15 +134,10 @@ function ThanksBlock(props: ThanksBlockProps) {
       >{part}
       </Typography>
 
-      <HStack
-        fullWidth
-        height={24}
-      >
-        <div
-          aria-hidden
-          className={s.dashedStroke}
-        />
-      </HStack>
+      <div
+        aria-hidden
+        className={s.dashedStroke}
+      />
 
       <VStack
         className={s.namesColumn}
@@ -187,7 +167,7 @@ function ThanksBlock(props: ThanksBlockProps) {
 }
 
 export function HomeThanks() {
-  const receiptRef = useRef<HTMLElement>(null);
+  const receiptRef = useRef<HTMLDivElement>(null);
 
   const receiptInView = useInViewHysteresis(receiptRef, {
     enterMargin: '0px 0px -280px 0px',
@@ -197,76 +177,85 @@ export function HomeThanks() {
   return (
     <VStack
       fullWidth
-      padding={[48, 64]}
+      className={s.thanksSection}
       align='center'
+      padding={{
+        mobile: [48, 16],
+        tablet: [48, 32],
+        desktop: [48, 64],
+      }}
     >
       <div className={s.receiptStage}>
-        <motion.section
+        <motion.div
           ref={receiptRef}
-          className={s.receipt}
+          className={s.receiptMotion}
           variants={receiptVariants}
           initial='hidden'
           animate={receiptInView ? 'visible' : 'hidden'}
         >
-          <VStack
-            fullWidth
-            align='center'
-          >
+          <section className={s.receipt}>
             <VStack
               fullWidth
-              spacing={12}
+              align='center'
             >
               <VStack
                 fullWidth
-                spacing={8}
+                spacing={12}
               >
-                <Typography
-                  nowrap
-                  variant='body.default'
-                  color='#2F1611'
-                >선린인터넷고등학교 콘텐츠디자인과 제14회 졸업전시회
-                </Typography>
-
-                <PieceOfCakeLabel
-                  aria-label='Piece of Cake'
-                  role='img'
-                />
-              </VStack>
-
-              <VStack
-                fullWidth
-                spacing={4}
-              >
-                <HStack
+                <VStack
                   fullWidth
-                  justify='between'
-                  className={s.partNameHeader}
+                  spacing={8}
                 >
                   <Typography
+                    nowrap
                     variant='body.default'
-                    color={colorVars.grayscale[6]}
-                  >PART
+                    color='#2F1611'
+                    textAlign='center'
+                  >선린인터넷고등학교 콘텐츠디자인과 제14회 졸업전시회
                   </Typography>
 
-                  <Typography
-                    variant='body.default'
-                    color={colorVars.grayscale[6]}
-                  >NAME
-                  </Typography>
-                </HStack>
+                  <PieceOfCakeLabel
+                    aria-label='Piece of Cake'
+                    role='img'
+                    className={s.titleLogo}
+                  />
+                </VStack>
+
+                <VStack
+                  fullWidth
+                  spacing={4}
+                >
+                  <HStack
+                    fullWidth
+                    justify='between'
+                    className={s.partNameHeader}
+                  >
+                    <Typography
+                      variant='body.default'
+                      color={colorVars.grayscale[6]}
+                    >PART
+                    </Typography>
+
+                    <Typography
+                      variant='body.default'
+                      color={colorVars.grayscale[6]}
+                    >NAME
+                    </Typography>
+                  </HStack>
+                </VStack>
+
+                {thanksEntries.map(entry => (
+                  <ThanksBlock
+                    key={entry.part}
+                    {...entry}
+                  />
+                ))}
               </VStack>
 
-              {thanksEntries.map(entry => (
-                <ThanksBlock
-                  key={entry.part}
-                  {...entry}
-                />
-              ))}
+              <Logo />
             </VStack>
-
-            <Logo />
-          </VStack>
-        </motion.section>
+          </section>
+        </motion.div>
       </div>
     </VStack>
   );

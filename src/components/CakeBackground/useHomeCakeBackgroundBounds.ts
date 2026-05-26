@@ -30,6 +30,7 @@ export function useHomeCakeBackgroundBounds() {
     if (!el) return;
 
     const rect = el.getBoundingClientRect();
+
     setTopOffset(Math.max(0, rect.bottom));
 
     // heroWrapper 안의 .hero div (첫 번째 자식)
@@ -37,6 +38,7 @@ export function useHomeCakeBackgroundBounds() {
 
     if (heroBox) {
       const heroRect = heroBox.getBoundingClientRect();
+
       setOverlayRect({
         top: heroRect.top,
         left: heroRect.left,
@@ -74,7 +76,9 @@ export function useHomeCakeBackgroundBounds() {
 
       observer.disconnect();
     };
-  }, [isMobile, measure, targetElement]);
+  }, [
+    isMobile, measure, targetElement,
+  ]);
 
   useLenis(() => {
     if (isMobile) return;

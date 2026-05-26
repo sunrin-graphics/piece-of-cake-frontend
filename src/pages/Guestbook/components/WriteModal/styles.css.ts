@@ -16,13 +16,21 @@ const overlayExit = keyframes({
 });
 
 const modalEnter = keyframes({
-  from: { opacity: 0, transform: 'translateY(10px) scale(0.97)' },
-  to: { opacity: 1, transform: 'translateY(0) scale(1)' },
+  from: {
+    opacity: 0, transform: 'translateY(10px) scale(0.97)',
+  },
+  to: {
+    opacity: 1, transform: 'translateY(0) scale(1)',
+  },
 });
 
 const modalExit = keyframes({
-  from: { opacity: 1, transform: 'translateY(0) scale(1)' },
-  to: { opacity: 0, transform: 'translateY(10px) scale(0.97)' },
+  from: {
+    opacity: 1, transform: 'translateY(0) scale(1)',
+  },
+  to: {
+    opacity: 0, transform: 'translateY(10px) scale(0.97)',
+  },
 });
 
 export const overlay = style({
@@ -37,9 +45,7 @@ export const overlay = style({
   animation: `${overlayEnter} ${DURATION} ${EASING} both`,
 });
 
-export const overlayClosing = style({
-  animation: `${overlayExit} ${DURATION} ${EASING} both`,
-});
+export const overlayClosing = style({ animation: `${overlayExit} ${DURATION} ${EASING} both` });
 
 export const modal = style({
   width: '100%',
@@ -53,9 +59,7 @@ export const modal = style({
   animation: `${modalEnter} ${DURATION} ${EASING} both`,
 });
 
-export const modalClosing = style({
-  animation: `${modalExit} ${DURATION} ${EASING} both`,
-});
+export const modalClosing = style({ animation: `${modalExit} ${DURATION} ${EASING} both` });
 
 export const titleRow = style({
   display: 'flex',
@@ -101,9 +105,7 @@ export const textarea = style({
   fontSize: 'inherit',
 });
 
-globalStyle(`${textarea}::placeholder`, {
-  color: colorVars.grayscale[50],
-});
+globalStyle(`${textarea}::placeholder`, { color: colorVars.grayscale[50] });
 
 export const letterCount = style({
   textAlign: 'right',
@@ -138,9 +140,7 @@ export const nameInput = style({
   fontSize: 'inherit',
 });
 
-globalStyle(`${nameInput}::placeholder`, {
-  color: colorVars.grayscale[50],
-});
+globalStyle(`${nameInput}::placeholder`, { color: colorVars.grayscale[50] });
 
 const spin = keyframes({
   from: { transform: 'rotate(0deg)' },
