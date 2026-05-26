@@ -25,7 +25,7 @@ export function HomeHero({ boxRef }: {
       <div className={s.hero}>
         <svg width="0" height="0" style={{ position: 'absolute' }}>
           <defs>
-            <pattern id="photo-fill" patternUnits="userSpaceOnUse" width="543" height="760">
+            <pattern id="photo-fill" patternUnits="objectBoundingBox" width="1" height="1">
               <image href={`${BASE_URL}joljunwui.png`} width="543" height="760" preserveAspectRatio="xMidYMid slice" />
             </pattern>
           </defs>
@@ -71,13 +71,13 @@ export function HomeHero({ boxRef }: {
 
           <HStack spacing={10}>
             <Button
-              disabled
               leading={(
                 <ClapperboardIcon
                   size={20}
                   color={colorVars.brand.chocolate}
                 />
               )}
+              href='https://www.youtube.com/watch?v=FDYafDxJTjQ'
             >공식 티저 보러가기
             </Button>
 

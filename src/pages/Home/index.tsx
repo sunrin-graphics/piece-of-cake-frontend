@@ -10,6 +10,7 @@ import {
   HomeHero,
   HomeMap,
   HomeThanks,
+  HomeYoutube,
 } from '@/pages/Home/sections';
 
 export function HomePage() {
@@ -38,7 +39,7 @@ export function HomePage() {
         <HomeHero boxRef={heroBoxRef} />
         <HomeExhibitionDescription />
         <HomeMap />
-        {/* <HomeYoutube /> */}
+        <HomeYoutube />
         <HomeThanks />
 
         <HStack
