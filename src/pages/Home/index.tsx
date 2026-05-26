@@ -36,9 +36,9 @@ export function HomePage() {
         <Header />
         <HomeHero boxRef={heroBoxRef} />
         <HomeExhibitionDescription />
+        <HomeMap />
         {/* <HomeYoutube /> */}
         <HomeThanks />
-        <HomeMap />
 
         <HStack
           fullWidth
