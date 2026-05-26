@@ -1,7 +1,7 @@
 import * as s from './styles.css';
 
 import { useLenis } from 'lenis/react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { BREAKPOINTS } from '@/components/layout/Stack/utils/breakpoints';
 import { joinClassNames } from '@/components/layout/Stack/utils/joinClassNames';
@@ -14,6 +14,34 @@ import {
 } from './config';
 import { useCakeBackgroundState } from './useCakeBackgroundState';
 import { useViewportWidth } from './useParallaxScroll';
+
+function useDropDelays(pattern: CakePlacement[], repeatCount: number) {
+  return useMemo(() => {
+    const delays = new Map<string, number>();
+    let index = 0;
+
+    for (let tile = 0; tile < repeatCount; tile++) {
+      for (const p of pattern) {
+        const key = `${p.id}-${tile}`;
+        const baseDelay = index * 0.08;
+        const jitter = (Math.sin(index * 7.3) + 1) * 0.15;
+        delays.set(key, baseDelay + jitter);
+        index++;
+      }
+    }
+
+    return delays;
+  }, [pattern, repeatCount]);
+}
+
+function resolveCakeOpacity(parallaxFactor?: number): number {
+  if (parallaxFactor == null || parallaxFactor <= 0.4) return 1;
+
+  // 0.4 ~ 0.65 범위를 1.0 ~ 0.3으로 매핑
+  const t = (parallaxFactor - 0.4) / 0.25;
+
+  return Math.max(0.3, 1 - t * 0.7);
+}
 
 function CakeColumn({
   pattern,
@@ -36,6 +64,7 @@ function CakeColumn({
   const itemRefs = useRef(new Map<string, HTMLDivElement>);
   const scaleRef = useRef(scale);
   const scrollYRef = useRef(0);
+  const dropDelays = useDropDelays(pattern, repeatCount);
 
   useEffect(() => {
     scaleRef.current = scale;
@@ -118,10 +147,12 @@ function CakeColumn({
                       }
                     }
                   }}
-                  className={s.cakeItem}
+                  className={joinClassNames(s.cakeItem, s.cakeItemAnimated)}
                   style={{
                     top: resolvePlacementTop(topPercent),
                     width: resolvePercent(widthPercent),
+                    opacity: resolveCakeOpacity(cakeParallaxFactor),
+                    animationDelay: `${dropDelays.get(`${id}-${tileIndex}`) ?? 0}s`,
                     ...align === 'left'
                       ? { left: resolvePercent(xPercent) }
                       : { right: resolvePercent(xPercent) },
