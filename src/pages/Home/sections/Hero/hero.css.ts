@@ -17,7 +17,7 @@ const logoBounceIn = keyframes({
 export const heroWrapper = style({
   width: '100%',
   padding: 16,
-  height: 'calc(100vh - 60px - 60px)',
+  height: 'calc(100vh - 60px)',
   minHeight: 400,
 });
 
