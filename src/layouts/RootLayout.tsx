@@ -14,7 +14,7 @@ export function RootLayout() {
           root
           options={{
             autoRaf: true,
-            smoothWheel: false,
+            smoothWheel: true,
           }}
         >
           <AnimatedOutlet />
