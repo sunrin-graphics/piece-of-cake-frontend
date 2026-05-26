@@ -1,4 +1,4 @@
-import { createVar, keyframes, style } from '@vanilla-extract/css';
+import { createVar, globalStyle, keyframes, style } from '@vanilla-extract/css';
 
 const logoDark = createVar();
 const logoPink = createVar();
@@ -58,4 +58,9 @@ export const mainLogo = style({
     '--logo-dark': '#2F1611',
     '--logo-pink': '#2F1611',
   } },
+});
+
+globalStyle(`${mainLogo}:hover .inner-shape path, ${mainLogo}:hover .outer-shape path`, {
+  fill: 'url(#photo-fill)',
+  transition: 'fill 0.3s ease',
 });

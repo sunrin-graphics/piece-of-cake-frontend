@@ -211,7 +211,7 @@ export function InviteViewPage({ inviteId }: InviteViewPageProps = {}) {
               </a>
 
               <a
-                href='https://map.naver.com'
+                href='https://map.naver.com/p/entry/place/37406251?c=17.50,0,0,0,dh&placePath=/home?from=map&fromPanelNum=1&additionalHeight=76&timestamp=202605261510&locale=ko&svcName=map_pcv5'
                 target='_blank'
                 rel='noopener noreferrer'
                 className={styles.actionButton}

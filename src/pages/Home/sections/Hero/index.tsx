@@ -10,6 +10,8 @@ import { CustomTypo } from '@/components/ui/Typography';
 import { useExhibition } from '@/contexts/ExhibitionContext';
 import InstagramIcon from './assets/instagram.svg?react';
 
+const BASE_URL = import.meta.env.BASE_URL;
+
 export function HomeHero({ boxRef }: {
   boxRef?: (element: HTMLDivElement | null) => void;
 }) {
@@ -20,6 +22,13 @@ export function HomeHero({ boxRef }: {
       ref={boxRef}
       className={s.heroWrapper}
     >
+      <svg width="0" height="0" style={{ position: 'absolute' }}>
+        <defs>
+          <pattern id="photo-fill" patternUnits="userSpaceOnUse" width="543" height="760">
+            <image href={`${BASE_URL}joljunwui.png`} width="543" height="760" preserveAspectRatio="xMidYMid slice" />
+          </pattern>
+        </defs>
+      </svg>
       <div className={s.hero}>
         <VStack
           fullWidth
