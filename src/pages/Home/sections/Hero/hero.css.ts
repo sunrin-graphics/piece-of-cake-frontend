@@ -83,6 +83,14 @@ export const photoOverlay = style({
   },
 });
 
-globalStyle(`${photoOverlay} .inner-shape path, ${photoOverlay} .outer-shape path`, {
+globalStyle(`${photoOverlay} .outer-shape path`, {
   fill: 'url(#photo-fill)',
+});
+
+globalStyle(`${photoOverlay} .inner-shape`, {
+  display: 'none',
+});
+
+globalStyle(`${photoOverlay} g[filter]`, {
+  filter: 'none',
 });

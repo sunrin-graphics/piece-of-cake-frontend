@@ -26,7 +26,7 @@ export function HomeHero({ boxRef }: {
         <svg width="0" height="0" style={{ position: 'absolute' }}>
           <defs>
             <pattern id="photo-fill" patternUnits="objectBoundingBox" width="1" height="1">
-              <image href={`${BASE_URL}joljunwui.png`} width="543" height="760" preserveAspectRatio="xMidYMid slice" />
+              <image href={`${BASE_URL}joljunwui.png`} x="-100" y="60" width="620" height="800" preserveAspectRatio="xMidYMid slice" />
             </pattern>
           </defs>
         </svg>
