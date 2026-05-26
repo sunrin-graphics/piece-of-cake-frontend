@@ -5,6 +5,14 @@ import receiptBackground from '@/assets/images/receipt.png';
 
 const thanksDashColor = '#2F1611';
 
+export const receiptStage = style({
+  width: '100%',
+  display: 'flex',
+  justifyContent: 'center',
+  perspective: 900,
+  overflow: 'visible',
+});
+
 export const receipt = style({
   width: 340,
   maxWidth: '100%',
@@ -16,6 +24,8 @@ export const receipt = style({
   backgroundPosition: 'center',
   backgroundRepeat: 'no-repeat',
   padding: 20,
+  transformOrigin: '50% 12%',
+  willChange: 'transform, opacity',
 });
 
 export const namesColumn = style({ flexShrink: 0 });
