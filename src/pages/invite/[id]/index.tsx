@@ -52,7 +52,7 @@ export function InviteViewPage() {
     <VStack
       fullWidth
       align='center'
-      className={styles.pageContainer}
+      className={styles.IdpageContainer}
     >
       <VStack
         fullWidth
