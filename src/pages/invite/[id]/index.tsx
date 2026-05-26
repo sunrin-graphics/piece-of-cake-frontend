@@ -166,7 +166,7 @@ export function InviteViewPage() {
           <div className={styles.infoFrame}>
             <div className={styles.actionBar}>
               <a
-                href='https://piece-of-cake.sunrin.kr'
+                href='https://sunrin.graphics/2026'
                 target='_blank'
                 rel='noopener noreferrer'
                 className={styles.actionButton}
@@ -186,7 +186,7 @@ export function InviteViewPage() {
               </a>
 
               <a
-                href='https://instagram.com'
+                href='https://www.instagram.com/sunrin.design_exhibit/'
                 target='_blank'
                 rel='noopener noreferrer'
                 className={styles.actionButton}

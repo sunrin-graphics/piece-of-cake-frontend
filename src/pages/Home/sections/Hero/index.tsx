@@ -66,7 +66,7 @@ export function HomeHero({ boxRef }: {
             >공식 티저 보러가기
             </Button>
 
-            <Button leading={<InstagramIcon color={colorVars.brand.chocolate} />}>인스타그램</Button>
+            <Button leading={<InstagramIcon color={colorVars.brand.chocolate} />} href='https://www.instagram.com/sunrin.design_exhibit/'>인스타그램</Button>
           </HStack>
         </VStack>
       </div>
