@@ -156,23 +156,34 @@ function GraduateCard({ graduate }: {
             )}
         </InfoRow>
 
-        {graduate.instagram && (
-          <InfoRow label='인스타그램'>
-            <InfoLink
-              external
-              href={`https://instagram.com/${graduate.instagram.replace('@', '')}`}
-              icon={(
-                <SquareArrowOutUpRight
-                  aria-hidden
-                  color='currentColor'
-                  size={16}
-                />
-              )}
-            >
-              {graduate.instagram.startsWith('@') ? graduate.instagram : `@${graduate.instagram}`}
-            </InfoLink>
-          </InfoRow>
-        )}
+        <InfoRow label='인스타그램'>
+          {graduate.instagram
+            ? (
+              <InfoLink
+                external
+                href={`https://instagram.com/${graduate.instagram.replace('@', '')}`}
+                icon={(
+                  <SquareArrowOutUpRight
+                    aria-hidden
+                    color='currentColor'
+                    size={16}
+                  />
+                )}
+              >
+                {graduate.instagram.startsWith('@') ? graduate.instagram : `@${graduate.instagram}`}
+              </InfoLink>
+            )
+            : (
+              <span className={s.infoValueText}>
+                <Typography
+                  variant='body.default'
+                  color={colorVars.grayscale[65]}
+                >
+                  -
+                </Typography>
+              </span>
+            )}
+        </InfoRow>
 
         {graduate.email && (
           <InfoRow label='이메일'>
