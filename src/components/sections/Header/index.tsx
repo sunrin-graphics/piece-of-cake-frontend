@@ -34,16 +34,15 @@ export function Header() {
           <Logo />
         </Link>
 
-        {isOpen && (
           <HStack
             spacing={24}
             className={s.nav}
           >
-
+            {/* 
             <HeaderLink
               href='/artworks'
               label='작품 목록'
-            />
+            /> */}
 
             <HeaderLink
               href='/members'
@@ -55,7 +54,6 @@ export function Header() {
               label='방명록'
             />
           </HStack>
-        )}
       </HStack>
     </VStack>
   );
