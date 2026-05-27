@@ -25,7 +25,10 @@ export function resolveAssetUrl(url: string) {
 }
 
 export async function apiFetch(path: string, init?: RequestInit) {
-  const response = await fetch(getApiUrl(path), init);
+  const response = await fetch(getApiUrl(path), {
+    cache: 'no-store',
+    ...init,
+  });
 
   if (!response.ok) {
     throw new Error(`API request failed: ${response.status} ${response.statusText}`);

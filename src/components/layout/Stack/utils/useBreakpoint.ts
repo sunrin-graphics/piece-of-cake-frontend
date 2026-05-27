@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import type { Breakpoint } from '../types';
 import { BREAKPOINTS } from './breakpoints';
 
@@ -18,29 +18,38 @@ function getBreakpoint(): Breakpoint {
   return 'mobile';
 }
 
+let currentBreakpoint: Breakpoint = getBreakpoint();
+const listeners = new Set<() => void>();
+
+if (typeof window !== 'undefined') {
+  const tabletQuery = window.matchMedia(`(min-width: ${BREAKPOINTS.tablet}px)`);
+  const desktopQuery = window.matchMedia(`(min-width: ${BREAKPOINTS.desktop}px)`);
+
+  const update = () => {
+    const next = getBreakpoint();
+    if (next !== currentBreakpoint) {
+      currentBreakpoint = next;
+      for (const fn of listeners) fn();
+    }
+  };
+
+  tabletQuery.addEventListener('change', update);
+  desktopQuery.addEventListener('change', update);
+}
+
+function subscribe(callback: () => void) {
+  listeners.add(callback);
+  return () => { listeners.delete(callback); };
+}
+
+function getSnapshot() {
+  return currentBreakpoint;
+}
+
+function getServerSnapshot(): Breakpoint {
+  return 'mobile';
+}
+
 export function useBreakpoint(): Breakpoint {
-  const [breakpoint, setBreakpoint] = useState<Breakpoint>(getBreakpoint);
-
-  useEffect(() => {
-    const tabletQuery = window.matchMedia(`(min-width: ${BREAKPOINTS.tablet}px)`);
-    const desktopQuery = window.matchMedia(`(min-width: ${BREAKPOINTS.desktop}px)`);
-
-    const update = () => {
-      setBreakpoint(getBreakpoint());
-    };
-
-    update();
-
-    tabletQuery.addEventListener('change', update);
-
-    desktopQuery.addEventListener('change', update);
-
-    return () => {
-      tabletQuery.removeEventListener('change', update);
-
-      desktopQuery.removeEventListener('change', update);
-    };
-  }, []);
-
-  return breakpoint;
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

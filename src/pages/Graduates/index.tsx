@@ -17,6 +17,39 @@ import { Footer } from '@/components/sections/Footer';
 import { Header } from '@/components/sections/Header';
 import { Button } from '@/components/ui/Button';
 import { Typography } from '@/components/ui/Typography';
+import { bodyTypography, titleTypography } from '@/styles/theme';
+
+/* ── 카드 영역에서 재사용하는 상수 (렌더마다 객체 생성 방지) ── */
+
+const COLOR_6: React.CSSProperties = { color: colorVars.grayscale[6] };
+const COLOR_65: React.CSSProperties = { color: colorVars.grayscale[65] };
+
+const LINK_ICON = (
+  <SquareArrowOutUpRight
+    aria-hidden
+    color='currentColor'
+    size={16}
+  />
+);
+
+const PLACEHOLDER = (
+  <span className={s.infoValueText}>
+    <span
+      className={bodyTypography.default}
+      style={COLOR_65}
+    >
+      -
+    </span>
+  </span>
+);
+
+const USER_ICON = (
+  <User
+    aria-hidden
+    color={colorVars.grayscale[65]}
+    size={32}
+  />
+);
 
 /* ── 서브 컴포넌트 ─────────────────────────────── */
 
@@ -28,11 +61,7 @@ function GraduatePhoto({ name, photoUrl }: {
   if (photoUrl == null || failed) {
     return (
       <div className={s.photoCell}>
-        <User
-          aria-hidden
-          color={colorVars.grayscale[65]}
-          size={32}
-        />
+        {USER_ICON}
       </div>
     );
   }
@@ -56,12 +85,12 @@ function InfoRow({ label, children }: {
   return (
     <div className={s.infoRow}>
       <div className={s.infoLabel}>
-        <Typography
-          variant='body.default'
-          color={colorVars.grayscale[6]}
+        <span
+          className={bodyTypography.default}
+          style={COLOR_6}
         >
           {label}
-        </Typography>
+        </span>
       </div>
 
       <div className={s.infoValueCell}>
@@ -73,12 +102,10 @@ function InfoRow({ label, children }: {
 
 function InfoLink({
   href,
-  icon,
   children,
   external = false,
 }: {
   href: string;
-  icon: ReactNode;
   children: string;
   external?: boolean;
 }) {
@@ -90,7 +117,7 @@ function InfoLink({
       target={external ? '_blank' : undefined}
     >
       <span className={s.infoValueLinkInner}>
-        {icon}
+        {LINK_ICON}
         <span className={s.infoValueLinkText}>{children}</span>
       </span>
     </a>
@@ -114,47 +141,29 @@ const GraduateCard = memo(function GraduateCard({ graduate }: {
 
       <div className={s.info}>
         <div className={s.nameBlock}>
-          <Typography
-            variant='title.bigger'
-            color={colorVars.grayscale[6]}
+          <h1
+            className={titleTypography.bigger}
+            style={COLOR_6}
           >
             {graduate.name}
-          </Typography>
+          </h1>
 
-          <Typography
-            variant='title.primary'
-            color={colorVars.grayscale[6]}
+          <h3
+            className={titleTypography.primary}
+            style={COLOR_6}
           >
             {graduate.englishName}
-          </Typography>
+          </h3>
         </div>
 
         <InfoRow label='대표 작품'>
           {graduate.featuredWork != null
             ? (
-              <InfoLink
-                href={`/works/${graduate.featuredWork.id}`}
-                icon={(
-                  <SquareArrowOutUpRight
-                    aria-hidden
-                    color='currentColor'
-                    size={16}
-                  />
-                )}
-              >
+              <InfoLink href={`/works/${graduate.featuredWork.id}`}>
                 {graduate.featuredWork.title}
               </InfoLink>
             )
-            : (
-              <span className={s.infoValueText}>
-                <Typography
-                  variant='body.default'
-                  color={colorVars.grayscale[65]}
-                >
-                  -
-                </Typography>
-              </span>
-            )}
+            : PLACEHOLDER}
         </InfoRow>
 
         <InfoRow label='인스타그램'>
@@ -163,55 +172,21 @@ const GraduateCard = memo(function GraduateCard({ graduate }: {
               <InfoLink
                 external
                 href={`https://instagram.com/${graduate.instagram.replace('@', '')}`}
-                icon={(
-                  <SquareArrowOutUpRight
-                    aria-hidden
-                    color='currentColor'
-                    size={16}
-                  />
-                )}
               >
                 {graduate.instagram.startsWith('@') ? graduate.instagram : `@${graduate.instagram}`}
               </InfoLink>
             )
-            : (
-              <span className={s.infoValueText}>
-                <Typography
-                  variant='body.default'
-                  color={colorVars.grayscale[65]}
-                >
-                  -
-                </Typography>
-              </span>
-            )}
+            : PLACEHOLDER}
         </InfoRow>
 
         <InfoRow label='이메일'>
           {graduate.email
             ? (
-              <InfoLink
-                href={`mailto:${graduate.email}`}
-                icon={(
-                  <SquareArrowOutUpRight
-                    aria-hidden
-                    color='currentColor'
-                    size={16}
-                  />
-                )}
-              >
+              <InfoLink href={`mailto:${graduate.email}`}>
                 {graduate.email}
               </InfoLink>
             )
-            : (
-              <span className={s.infoValueText}>
-                <Typography
-                  variant='body.default'
-                  color={colorVars.grayscale[65]}
-                >
-                  -
-                </Typography>
-              </span>
-            )}
+            : PLACEHOLDER}
         </InfoRow>
       </div>
     </div>

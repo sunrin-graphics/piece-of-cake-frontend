@@ -1,9 +1,13 @@
+import * as pdfjsLib from 'pdfjs-dist';
+import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { colorVars } from '@/styles/theme/colors.css';
 
 import { FileText } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Typography } from '@/components/ui/Typography';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc;
 
 type State = 'loading' | 'rendered' | 'error';
 
@@ -23,10 +27,6 @@ export function PdfThumbnail({ url, width = 320, height = 200, label }: PdfThumb
 
     async function render() {
       try {
-        const pdfjsLib = await import('pdfjs-dist');
-        const workerUrl = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).href;
-        pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
-
         const doc = await pdfjsLib.getDocument({ url, withCredentials: false }).promise;
         const page = await doc.getPage(1);
 
@@ -35,17 +35,17 @@ export function PdfThumbnail({ url, width = 320, height = 200, label }: PdfThumb
         const canvas = canvasRef.current;
         if (!canvas) return;
 
-        const viewport = page.getViewport({ scale: 1 });
-        const scale = Math.max(width / viewport.width, height / viewport.height);
-        const scaled = page.getViewport({ scale });
+        const baseViewport = page.getViewport({ scale: 1 });
+        const scale = width / baseViewport.width;
+        const viewport = page.getViewport({ scale });
 
-        canvas.width = scaled.width;
-        canvas.height = scaled.height;
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
 
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
-        await page.render({ canvasContext: ctx, canvas, viewport: scaled }).promise;
+        await page.render({ canvasContext: ctx, canvas, viewport }).promise;
 
         if (!cancelled) setState('rendered');
       } catch {
@@ -57,7 +57,7 @@ export function PdfThumbnail({ url, width = 320, height = 200, label }: PdfThumb
     void render();
 
     return () => { cancelled = true; };
-  }, [url, width, height]);
+  }, [url, width]);
 
   if (state === 'error') {
     return (
@@ -82,7 +82,15 @@ export function PdfThumbnail({ url, width = 320, height = 200, label }: PdfThumb
   }
 
   return (
-    <div style={{ position: 'relative', width, height, overflow: 'hidden', outline: `1.5px solid ${colorVars.grayscale[6]}`, outlineOffset: '-1.5px' }}>
+    <div style={{
+      position: 'relative',
+      width,
+      height,
+      overflow: 'hidden',
+      outline: `1.5px solid ${colorVars.grayscale[6]}`,
+      outlineOffset: '-1.5px',
+      backgroundColor: colorVars.grayscale[90],
+    }}>
       {state === 'loading' && (
         <div style={{ position: 'absolute', inset: 0 }}>
           <Skeleton width={width} height={height} />
@@ -94,8 +102,6 @@ export function PdfThumbnail({ url, width = 320, height = 200, label }: PdfThumb
         style={{
           display: 'block',
           width,
-          height,
-          objectFit: 'cover',
           opacity: state === 'rendered' ? 1 : 0,
           transition: 'opacity 0.2s ease',
         }}

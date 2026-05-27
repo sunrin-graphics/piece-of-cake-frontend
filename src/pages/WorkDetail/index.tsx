@@ -5,6 +5,7 @@ import { colorVars } from '@/styles/theme/colors.css';
 import { CircleAlert, Loader2, SquareArrowOutUpRight } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router';
 import { resolveAssetUrl } from '@/api/client';
+import { PdfViewer } from '@/components/ui/PdfViewer';
 import { useWork } from '@/api/works';
 import type { Work } from '@/api/works/schema';
 import { HStack, VStack } from '@/components/layout/Stack';
@@ -285,16 +286,9 @@ function WorkDetailContent({ id }: {
     }
     if (t === 'PDF') {
       return (
-        <iframe
+        <PdfViewer
           key={id}
-          src={resolveAssetUrl(url)}
-          title={caption || data!.title}
-          style={{
-            display: 'block',
-            width: '100%',
-            height: '100vh',
-            border: 'none',
-          }}
+          url={resolveAssetUrl(url)}
         />
       );
     }
@@ -369,15 +363,8 @@ function WorkDetailContent({ id }: {
             )
             : thumbnailType === 'PDF' || thumbnail.mimeType === 'application/pdf'
             ? (
-              <iframe
-                src={resolveAssetUrl(thumbnail.url)}
-                title={data.title}
-                style={{
-                  display: 'block',
-                  width: '100%',
-                  height: '100vh',
-                  border: 'none',
-                }}
+              <PdfViewer
+                url={resolveAssetUrl(thumbnail.url)}
               />
             )
             : thumbnailType === 'YOUTUBE'

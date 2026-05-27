@@ -1,7 +1,7 @@
 import * as s from './styles.css';
 
 import { useLenis } from 'lenis/react';
-import { useEffect, useMemo, useRef } from 'react';
+import { memo, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { BREAKPOINTS } from '@/components/layout/Stack/utils/breakpoints';
 import { joinClassNames } from '@/components/layout/Stack/utils/joinClassNames';
@@ -46,7 +46,7 @@ function resolveCakeOpacity(parallaxFactor?: number): number {
   return Math.max(0.3, 1 - t * 0.7);
 }
 
-function CakeColumn({
+const CakeColumn = memo(function CakeColumn({
   pattern,
   align,
   parallaxFactor,
@@ -201,7 +201,7 @@ function CakeColumn({
       </div>
     </div>
   );
-}
+});
 
 function CakeBackgroundLayer({
   className,

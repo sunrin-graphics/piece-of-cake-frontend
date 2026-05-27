@@ -3,13 +3,17 @@ import { z } from 'zod';
 export const graduateFeaturedWorkSchema = z.object({
   id: z.string(),
   title: z.string(),
-  thumbnailId: z.string(),
+  thumbnailId: z.string().nullable(),
 });
 
-export const graduateWorkEntrySchema = z.object({ work: z.object({
-  id: z.string(),
-  title: z.string(),
-}) });
+export const graduateWorkEntrySchema = z.object({
+  workId: z.string(),
+  graduateId: z.string(),
+  work: z.object({
+    id: z.string(),
+    title: z.string(),
+  }),
+});
 
 export const graduateListItemSchema = z.object({
   id: z.string(),
