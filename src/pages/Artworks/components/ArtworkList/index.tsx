@@ -158,7 +158,7 @@ export function ArtworkList({ items }: ArtworkListProps) {
   return (
     <div className={s.list}>
       <div className={s.header}>
-        <div className={s.rowGrid}>
+        <div className={s.headerGrid}>
           <Typography
             variant='body.default'
             color={colorVars.static.white}

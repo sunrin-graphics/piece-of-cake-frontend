@@ -20,6 +20,14 @@ export const header = style({
   border: `1.5px solid ${colorVars.grayscale[6]}`,
 });
 
+export const headerGrid = style([
+  rowGrid,
+  {
+    alignItems: 'center',
+    padding: '8px',
+  },
+]);
+
 export const row = style({
   backgroundColor: colorVars.static.white,
   border: `1.5px solid ${colorVars.grayscale[6]}`,
