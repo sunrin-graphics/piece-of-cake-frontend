@@ -234,51 +234,195 @@ function WorkDetailContent({ id }: {
     );
   }
 
-  const images = [...data.media]
-    .sort((a, b) => a.order - b.order)
-    .filter(m => m.type === 'IMAGE');
+  const sortedMedia = [...data.media].sort((a, b) => a.order - b.order);
+  const hasMedia = sortedMedia.length > 0;
 
-  const hasMedia = images.length > 0;
-  const thumbnailIsImage = data.thumbnail != null && data.thumbnail.type === 'IMAGE';
+  const thumbnail = data.thumbnail;
+  const thumbnailType = thumbnail?.type?.toUpperCase() ?? null;
+
+  function resolveYouTubeEmbed(url: string) {
+    try {
+      const u = new URL(url);
+      let videoId: string | null = null;
+      if (u.hostname === 'youtu.be') {
+        videoId = u.pathname.slice(1);
+      } else if (u.hostname.includes('youtube.com')) {
+        videoId = u.searchParams.get('v');
+        if (!videoId && u.pathname.startsWith('/embed/')) {
+          videoId = u.pathname.replace('/embed/', '');
+        }
+      }
+      return videoId ? `https://www.youtube.com/embed/${videoId}` : url;
+    } catch {
+      return url;
+    }
+  }
+
+  function renderMediaItem(id: string, type: string, url: string, caption: string | null) {
+    const t = type.toUpperCase();
+    if (t === 'IMAGE') {
+      return (
+        <img
+          key={id}
+          alt={caption || data!.title}
+          src={resolveAssetUrl(url)}
+          style={{ display: 'block', width: '100%', height: 'auto' }}
+        />
+      );
+    }
+    if (t === 'VIDEO') {
+      return (
+        <video
+          key={id}
+          controls
+          playsInline
+          src={resolveAssetUrl(url)}
+          style={{ display: 'block', width: '100%', height: 'auto', backgroundColor: '#000' }}
+        >
+          {caption && <track kind='captions' label={caption} />}
+        </video>
+      );
+    }
+    if (t === 'PDF') {
+      return (
+        <iframe
+          key={id}
+          src={resolveAssetUrl(url)}
+          title={caption || data!.title}
+          style={{
+            display: 'block',
+            width: '100%',
+            height: '100vh',
+            border: 'none',
+          }}
+        />
+      );
+    }
+    if (t === 'YOUTUBE') {
+      return (
+        <div
+          key={id}
+          style={{
+            position: 'relative',
+            width: '100%',
+            paddingBottom: '56.25%',
+          }}
+        >
+          <iframe
+            allowFullScreen
+            allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
+            src={resolveYouTubeEmbed(url)}
+            title={caption || data!.title}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              border: 'none',
+            }}
+          />
+        </div>
+      );
+    }
+    if (t === 'EMBED') {
+      return (
+        <iframe
+          key={id}
+          allowFullScreen
+          src={url}
+          title={caption || data!.title}
+          style={{
+            display: 'block',
+            width: '100%',
+            height: '100vh',
+            border: 'none',
+          }}
+        />
+      );
+    }
+    return null;
+  }
 
   return (
     <VStack fullWidth>
       <WorkDetailHeader title={data.title} />
 
       {hasMedia
-        ? images.map(media => (
-          <img
-            key={media.id}
-            alt={media.caption || data.title}
-            src={resolveAssetUrl(media.url)}
-            style={{
-              display: 'block', width: '100%', height: 'auto',
-            }}
-          />
-        ))
-        : thumbnailIsImage
-          ? (
-            <img
-              alt={data.title}
-              src={resolveAssetUrl(data.thumbnail!.url)}
-              style={{
-                display: 'block', width: '100%', height: 'auto',
-              }}
-            />
-          )
+        ? sortedMedia.map(media => renderMediaItem(media.id, media.type, media.url, media.caption))
+        : thumbnail != null
+          ? thumbnailType === 'IMAGE'
+            ? (
+              <img
+                alt={data.title}
+                src={resolveAssetUrl(thumbnail.url)}
+                style={{ display: 'block', width: '100%', height: 'auto' }}
+              />
+            )
+            : thumbnailType === 'VIDEO'
+            ? (
+              <video
+                controls
+                playsInline
+                src={resolveAssetUrl(thumbnail.url)}
+                style={{ display: 'block', width: '100%', height: 'auto', backgroundColor: '#000' }}
+              />
+            )
+            : thumbnailType === 'PDF' || thumbnail.mimeType === 'application/pdf'
+            ? (
+              <iframe
+                src={resolveAssetUrl(thumbnail.url)}
+                title={data.title}
+                style={{
+                  display: 'block',
+                  width: '100%',
+                  height: '100vh',
+                  border: 'none',
+                }}
+              />
+            )
+            : thumbnailType === 'YOUTUBE'
+            ? (
+              <div style={{ position: 'relative', width: '100%', paddingBottom: '56.25%' }}>
+                <iframe
+                  allowFullScreen
+                  allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
+                  src={resolveYouTubeEmbed(thumbnail.url)}
+                  title={data.title}
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    border: 'none',
+                  }}
+                />
+              </div>
+            )
+            : thumbnailType === 'EMBED'
+            ? (
+              <iframe
+                allowFullScreen
+                src={thumbnail.url}
+                title={data.title}
+                style={{
+                  display: 'block',
+                  width: '100%',
+                  height: '100vh',
+                  border: 'none',
+                }}
+              />
+            )
+            : (
+              <VStack fullWidth align='center' justify='center' spacing={8} style={{ minHeight: '40vh' }}>
+                <Typography variant='body.default' color={colorVars.grayscale[50]}>
+                  표시할 미디어가 없습니다.
+                </Typography>
+              </VStack>
+            )
           : (
-            <VStack
-              fullWidth
-              align='center'
-              justify='center'
-              spacing={8}
-              style={{ minHeight: '40vh' }}
-            >
-              <Typography
-                variant='body.default'
-                color={colorVars.grayscale[50]}
-              >
-                표시할 이미지가 없습니다.
+            <VStack fullWidth align='center' justify='center' spacing={8} style={{ minHeight: '40vh' }}>
+              <Typography variant='body.default' color={colorVars.grayscale[50]}>
+                표시할 미디어가 없습니다.
               </Typography>
             </VStack>
           )}

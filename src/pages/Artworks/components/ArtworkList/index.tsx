@@ -2,9 +2,10 @@ import * as s from './styles.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { FileText, ImageOff } from 'lucide-react';
-import { useState } from 'react';
+import { FileText, ImageOff, MonitorPlay } from 'lucide-react';
+import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { PdfThumbnail } from '@/components/ui/PdfThumbnail';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Typography } from '@/components/ui/Typography';
 import type { ArtworkListItem } from '@/pages/Artworks/data';
@@ -13,12 +14,28 @@ type ArtworkListProps = {
   items: ArtworkListItem[];
 };
 
+function resolveYouTubeThumbnail(url: string) {
+  try {
+    const u = new URL(url);
+    let videoId: string | null = null;
+    if (u.hostname === 'youtu.be') {
+      videoId = u.pathname.slice(1);
+    } else if (u.hostname.includes('youtube.com')) {
+      videoId = u.searchParams.get('v') ?? u.pathname.replace('/embed/', '') ?? null;
+    }
+    return videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : null;
+  } catch {
+    return null;
+  }
+}
+
 function ArtworkRow({ artwork }: {
   artwork: ArtworkListItem;
 }) {
   const navigate = useNavigate();
   const [isHovered, setIsHovered] = useState(false);
   const [imageState, setImageState] = useState<'loading' | 'loaded' | 'error'>('loading');
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   return (
     <div
@@ -83,16 +100,8 @@ function ArtworkRow({ artwork }: {
               {artwork.previewType == null
                 ? (
                   <div className={s.documentPreview}>
-                    <ImageOff
-                      aria-hidden
-                      color={colorVars.grayscale[50]}
-                      size={32}
-                    />
-
-                    <Typography
-                      variant='body.default'
-                      color={colorVars.grayscale[38]}
-                    >
+                    <ImageOff aria-hidden color={colorVars.grayscale[50]} size={32} />
+                    <Typography variant='body.default' color={colorVars.grayscale[38]}>
                       사진이 없습니다.
                     </Typography>
                   </div>
@@ -100,40 +109,90 @@ function ArtworkRow({ artwork }: {
                 : artwork.previewType === 'document'
                 ? (
                   <div className={s.documentPreview}>
-                    <FileText
-                      aria-hidden
-                      color={colorVars.grayscale[50]}
-                      size={32}
-                    />
-
-                    <Typography
-                      variant='body.default'
-                      color={colorVars.grayscale[38]}
-                    >
+                    <FileText aria-hidden color={colorVars.grayscale[50]} size={32} />
+                    <Typography variant='body.default' color={colorVars.grayscale[38]}>
                       문서 파일입니다.
+                    </Typography>
+                  </div>
+                )
+                : artwork.previewType === 'pdf'
+                ? (
+                  <PdfThumbnail
+                    url={artwork.previewUrl}
+                    width={320}
+                    height={200}
+                    label={artwork.name}
+                  />
+                )
+                : artwork.previewType === 'video'
+                ? (
+                  <div style={{ position: 'relative', width: 320, height: 200 }}>
+                    <video
+                      ref={videoRef}
+                      muted
+                      playsInline
+                      preload='metadata'
+                      src={artwork.previewUrl}
+                      style={{
+                        display: 'block',
+                        width: 320,
+                        height: 200,
+                        objectFit: 'cover',
+                        outline: `1.5px solid ${colorVars.grayscale[6]}`,
+                        outlineOffset: '-1.5px',
+                      }}
+                      onLoadedMetadata={e => {
+                        (e.currentTarget as HTMLVideoElement).currentTime = 0;
+                      }}
+                    />
+                  </div>
+                )
+                : artwork.previewType === 'youtube'
+                ? (() => {
+                  const thumb = resolveYouTubeThumbnail(artwork.previewUrl);
+                  return thumb
+                    ? (
+                      <div style={{ position: 'relative', width: 320, height: 200 }}>
+                        <img
+                          alt={artwork.name}
+                          src={thumb}
+                          style={{
+                            display: 'block',
+                            width: 320,
+                            height: 200,
+                            objectFit: 'cover',
+                            outline: `1.5px solid ${colorVars.grayscale[6]}`,
+                            outlineOffset: '-1.5px',
+                          }}
+                        />
+                      </div>
+                    )
+                    : (
+                      <div className={s.documentPreview}>
+                        <MonitorPlay aria-hidden color={colorVars.grayscale[50]} size={32} />
+                        <Typography variant='body.default' color={colorVars.grayscale[38]}>
+                          YouTube 영상입니다.
+                        </Typography>
+                      </div>
+                    );
+                })()
+                : artwork.previewType === 'embed'
+                ? (
+                  <div className={s.documentPreview}>
+                    <MonitorPlay aria-hidden color={colorVars.grayscale[50]} size={32} />
+                    <Typography variant='body.default' color={colorVars.grayscale[38]}>
+                      임베드 콘텐츠입니다.
                     </Typography>
                   </div>
                 )
                 : imageState !== 'error'
                   ? (
-                    <div
-                      style={{
-                        position: 'relative', width: 320, height: 200,
-                      }}
-                    >
+                    <div style={{ position: 'relative', width: 320, height: 200 }}>
                       {imageState === 'loading' && (
-                        <div
-                          style={{
-                            position: 'absolute', inset: 0,
-                          }}
-                        >
-                          <Skeleton
-                            width={320}
-                            height={200}
-                          />
+                        <div style={{ position: 'absolute', inset: 0 }}>
+                          <Skeleton width={320} height={200} />
                         </div>
                       )}
-
                       <img
                         alt={artwork.name}
                         className={s.previewImage}
@@ -149,16 +208,8 @@ function ArtworkRow({ artwork }: {
                   )
                   : (
                     <div className={s.documentPreview}>
-                      <ImageOff
-                        aria-hidden
-                        color={colorVars.grayscale[50]}
-                        size={32}
-                      />
-
-                      <Typography
-                        variant='body.default'
-                        color={colorVars.grayscale[38]}
-                      >
+                      <ImageOff aria-hidden color={colorVars.grayscale[50]} size={32} />
+                      <Typography variant='body.default' color={colorVars.grayscale[38]}>
                         사진이 없습니다.
                       </Typography>
                     </div>
