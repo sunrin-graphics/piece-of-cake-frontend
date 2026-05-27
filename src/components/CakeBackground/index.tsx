@@ -69,6 +69,18 @@ function CakeColumn({
   const scrollYRef = useRef(0);
   const dropDelays = useDropDelays(pattern, repeatCount);
 
+  const patternMapRef = useRef<Map<string, CakePlacement>>(new Map());
+
+  useEffect(() => {
+    const map = new Map<string, CakePlacement>();
+
+    for (const p of pattern) {
+      map.set(p.id, p);
+    }
+
+    patternMapRef.current = map;
+  }, [pattern]);
+
   useEffect(() => {
     scaleRef.current = scale;
 
@@ -88,7 +100,7 @@ function CakeColumn({
       if (!el) continue;
 
       const placementId = key.split('-tile-')[0];
-      const placement = pattern.find(p => p.id === placementId);
+      const placement = patternMapRef.current.get(placementId);
 
       if (placement?.parallaxFactor != null) {
         const factor = placement.parallaxFactor;
@@ -119,6 +131,7 @@ function CakeColumn({
         <div
           ref={trackRef}
           className={s.columnTrack}
+          style={!parallax ? { willChange: 'auto' } : undefined}
         >
           {Array.from({ length: repeatCount }, (_, tileIndex) => (
             <div
@@ -150,12 +163,13 @@ function CakeColumn({
                       }
                     }
                   }}
-                  className={joinClassNames(s.cakeItem, s.cakeItemAnimated)}
+                  className={joinClassNames(s.cakeItem, parallax ? s.cakeItemAnimated : undefined)}
                   style={{
                     top: resolvePlacementTop(topPercent),
                     width: resolvePercent(widthPercent),
                     opacity: resolveCakeOpacity(cakeParallaxFactor),
                     animationDelay: `${dropDelays.get(`${id}-${tileIndex}`) ?? 0}s`,
+                    willChange: parallax && cakeParallaxFactor != null ? 'transform' : 'auto',
                     ...align === 'left'
                       ? { left: resolvePercent(xPercent) }
                       : { right: resolvePercent(xPercent) },

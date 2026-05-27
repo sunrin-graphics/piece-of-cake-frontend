@@ -80,7 +80,24 @@ function ArtworkRow({ artwork }: {
             }}
           >
             <div className={s.previewWrap}>
-              {artwork.previewType === 'document'
+              {artwork.previewType == null
+                ? (
+                  <div className={s.documentPreview}>
+                    <ImageOff
+                      aria-hidden
+                      color={colorVars.grayscale[50]}
+                      size={32}
+                    />
+
+                    <Typography
+                      variant='body.default'
+                      color={colorVars.grayscale[38]}
+                    >
+                      사진이 없습니다.
+                    </Typography>
+                  </div>
+                )
+                : artwork.previewType === 'document'
                 ? (
                   <div className={s.documentPreview}>
                     <FileText

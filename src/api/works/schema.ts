@@ -15,32 +15,36 @@ export const mediaSchema = z.object({
   workId: z.string(),
   type: z.string(),
   url: z.string(),
-  caption: z.string(),
+  caption: z.string().nullable(),
   order: z.number(),
 });
 
 export const graduateSchema = z.object({
   id: z.string(),
   name: z.string(),
-  photoUrl: z.string(),
-  email: z.string(),
-  instagram: z.string(),
+  photoUrl: z.string().nullable(),
+  email: z.string().nullable(),
+  instagram: z.string().nullable(),
   featuredWorkId: z.string().nullable(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
 
-export const workGraduateSchema = z.object({ graduate: graduateSchema });
+export const workGraduateSchema = z.object({
+  workId: z.string(),
+  graduateId: z.string(),
+  graduate: graduateSchema,
+});
 
 export const workSchema = z.object({
   id: z.string(),
   title: z.string(),
   description: z.string(),
-  thumbnailId: z.string(),
+  thumbnailId: z.string().nullable(),
   keywords: z.string(),
   createdAt: z.string(),
   updatedAt: z.string(),
-  thumbnail: fileSchema,
+  thumbnail: fileSchema.nullable(),
   media: z.array(mediaSchema),
   graduates: z.array(workGraduateSchema),
 });

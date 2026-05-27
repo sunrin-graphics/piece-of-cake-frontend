@@ -239,7 +239,7 @@ function WorkDetailContent({ id }: {
     .filter(m => m.type === 'IMAGE');
 
   const hasMedia = images.length > 0;
-  const thumbnailIsImage = data.thumbnail.type === 'IMAGE';
+  const thumbnailIsImage = data.thumbnail != null && data.thumbnail.type === 'IMAGE';
 
   return (
     <VStack fullWidth>
@@ -260,7 +260,7 @@ function WorkDetailContent({ id }: {
           ? (
             <img
               alt={data.title}
-              src={resolveAssetUrl(data.thumbnail.url)}
+              src={resolveAssetUrl(data.thumbnail!.url)}
               style={{
                 display: 'block', width: '100%', height: 'auto',
               }}

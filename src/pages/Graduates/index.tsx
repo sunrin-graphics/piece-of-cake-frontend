@@ -8,7 +8,7 @@ import {
   SquareArrowOutUpRight,
   User,
 } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
+import { memo, type ReactNode, useState } from 'react';
 import { resolveAssetUrl } from '@/api/client';
 import { type GraduateListItem, useGraduates } from '@/api/graduates';
 import { CakeBackground } from '@/components/CakeBackground';
@@ -42,6 +42,7 @@ function GraduatePhoto({ name, photoUrl }: {
       <img
         alt={name}
         className={s.photo}
+        loading='lazy'
         src={photoUrl}
         onError={() => setFailed(true)}
       />
@@ -96,7 +97,7 @@ function InfoLink({
   );
 }
 
-function GraduateCard({ graduate }: {
+const GraduateCard = memo(function GraduateCard({ graduate }: {
   graduate: GraduateListItem;
 }) {
   const photoUrl = graduate.photoUrl ? resolveAssetUrl(graduate.photoUrl) : null;
@@ -185,26 +186,37 @@ function GraduateCard({ graduate }: {
             )}
         </InfoRow>
 
-        {graduate.email && (
-          <InfoRow label='이메일'>
-            <InfoLink
-              href={`mailto:${graduate.email}`}
-              icon={(
-                <SquareArrowOutUpRight
-                  aria-hidden
-                  color='currentColor'
-                  size={16}
-                />
-              )}
-            >
-              {graduate.email}
-            </InfoLink>
-          </InfoRow>
-        )}
+        <InfoRow label='이메일'>
+          {graduate.email
+            ? (
+              <InfoLink
+                href={`mailto:${graduate.email}`}
+                icon={(
+                  <SquareArrowOutUpRight
+                    aria-hidden
+                    color='currentColor'
+                    size={16}
+                  />
+                )}
+              >
+                {graduate.email}
+              </InfoLink>
+            )
+            : (
+              <span className={s.infoValueText}>
+                <Typography
+                  variant='body.default'
+                  color={colorVars.grayscale[65]}
+                >
+                  -
+                </Typography>
+              </span>
+            )}
+        </InfoRow>
       </div>
     </div>
   );
-}
+});
 
 /* ── 페이지 ─────────────────────────────────────── */
 

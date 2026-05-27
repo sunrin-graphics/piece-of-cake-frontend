@@ -12,12 +12,19 @@ export function useDocumentHeight() {
 
     window.addEventListener('resize', update);
 
-    const observer = new ResizeObserver(update);
+    let timer: ReturnType<typeof setTimeout> | null = null;
+
+    const observer = new ResizeObserver(() => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(update, 150);
+    });
 
     observer.observe(document.body);
 
     return () => {
       window.removeEventListener('resize', update);
+
+      if (timer) clearTimeout(timer);
 
       observer.disconnect();
     };

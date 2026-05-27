@@ -14,7 +14,7 @@ interface InviteShareProps {
   onReset: () => void;
 }
 
-const EXHIBITION_MESSAGE = (from: string, to: string, inviteUrl: string) => `
+const EXHIBITION_MESSAGE = (inviteUrl: string) => `
 안녕하세요!
 
 선린인터넷고등학교 콘텐츠디자인과 제14회 졸업전시회,
@@ -31,8 +31,8 @@ Enjoy your piece!
 
 export function InviteShare({
   id,
-  to,
-  from,
+  to: _to,
+  from: _from,
   onReset,
 }: InviteShareProps) {
   const [copyMessage, setCopyMessage] = useState<string | null>(null);
@@ -42,7 +42,7 @@ export function InviteShare({
     if (navigator.share) {
       await navigator.share({
         title: 'PIECE OF CAKE! 온라인 초대장',
-        text: EXHIBITION_MESSAGE(from, to, inviteUrl),
+        text: EXHIBITION_MESSAGE(inviteUrl),
       });
     } else {
       await navigator.clipboard.writeText(inviteUrl);

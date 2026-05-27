@@ -30,6 +30,11 @@ export const card = style({
   backgroundColor: colorVars.static.white,
   border: `1.5px solid ${colorVars.grayscale[6]}`,
   overflow: 'hidden',
+  contain: 'layout style',
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  contentVisibility: 'auto' as any,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  containIntrinsicSize: 'auto 160px' as any,
 });
 
 /* ── 사진 ── */
