@@ -71,6 +71,7 @@ function GraduatePhoto({ name, photoUrl }: {
       <img
         alt={name}
         className={s.photo}
+        decoding='async'
         loading='lazy'
         src={photoUrl}
         onError={() => setFailed(true)}
