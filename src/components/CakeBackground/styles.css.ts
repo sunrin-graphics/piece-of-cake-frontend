@@ -56,13 +56,18 @@ export const columnRight = style([
 ]);
 
 export const columnScaleLeft = style({
+  position: 'absolute',
+  top: 0,
+  left: 0,
   width: DESIGN_COLUMN_WIDTH,
   transformOrigin: 'top left',
 });
 
 export const columnScaleRight = style({
+  position: 'absolute',
+  top: 0,
+  right: 0,
   width: DESIGN_COLUMN_WIDTH,
-  marginLeft: 'auto',
   transformOrigin: 'top right',
 });
 
