@@ -37,7 +37,6 @@ export const graduateLink = style([
     display: 'inline-flex',
     alignItems: 'center',
     gap: 4,
-    padding: '4px 6px',
     textDecoration: 'none',
   },
 ]);
