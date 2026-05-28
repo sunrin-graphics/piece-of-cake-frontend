@@ -6,7 +6,7 @@ import { useWorks } from '@/api/works';
 import { CakeBackground } from '@/components/CakeBackground';
 import { VStack } from '@/components/layout/Stack';
 import { Footer } from '@/components/sections/Footer';
-import { Header } from '@/components/sections/Header';
+import { HeaderSpacer } from '@/components/sections/Header';
 import { Button } from '@/components/ui/Button';
 import { Typography } from '@/components/ui/Typography';
 import { ArtworkList } from '@/pages/Artworks/components/ArtworkList';
@@ -32,7 +32,7 @@ export function ArtworksPage() {
     >
 
       <CakeBackground />
-      <Header />
+      <HeaderSpacer />
 
       <VStack
         fullWidth

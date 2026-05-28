@@ -4,7 +4,7 @@ import { CakeBackground } from '@/components/CakeBackground';
 import { useHomeCakeBackgroundBounds } from '@/components/CakeBackground/useHomeCakeBackgroundBounds';
 import { HStack, VStack } from '@/components/layout/Stack';
 import { Footer } from '@/components/sections/Footer';
-import { Header } from '@/components/sections/Header';
+import { HeaderSpacer } from '@/components/sections/Header';
 import {
   HomeExhibitionDescription,
   HomeHero,
@@ -35,7 +35,7 @@ export function HomePage() {
         className={s.content}
         align='center'
       >
-        <Header />
+        <HeaderSpacer />
         <HomeHero boxRef={heroBoxRef} />
         <HomeExhibitionDescription />
         <HomeMap />

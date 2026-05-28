@@ -15,7 +15,7 @@ import { type GraduateListItem, useGraduates } from '@/api/graduates';
 import { CakeBackground } from '@/components/CakeBackground';
 import { VStack } from '@/components/layout/Stack';
 import { Footer } from '@/components/sections/Footer';
-import { Header } from '@/components/sections/Header';
+import { HeaderSpacer } from '@/components/sections/Header';
 import { Button } from '@/components/ui/Button';
 import { Typography } from '@/components/ui/Typography';
 import { bodyTypography, titleTypography } from '@/styles/theme';
@@ -212,7 +212,7 @@ export function GraduatesPage() {
       className={s.page}
     >
       <CakeBackground />
-      <Header />
+      <HeaderSpacer />
 
       <VStack
         fullWidth
