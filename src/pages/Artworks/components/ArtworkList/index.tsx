@@ -49,27 +49,27 @@ function ArtworkRow({ artwork }: {
     >
       <div className={s.rowGrid}>
         <Typography
-          variant='body.default'
-          color={colorVars.grayscale[6]}
           truncate
+          variant='body.default'
+          color={isHovered ? colorVars.grayscale[100] : colorVars.grayscale[6]}
         >
           {artwork.name}
         </Typography>
 
         <Typography
-          variant='body.default'
-          color={colorVars.grayscale[50]}
-          className={s.ingredientsCell}
           truncate
+          variant='body.default'
+          className={s.ingredientsCell}
+          color={isHovered ? 'rgba(255, 255, 255, 0.8)' : colorVars.grayscale[50]}
         >
           {artwork.ingredients}
         </Typography>
 
         <Typography
-          variant='body.default'
-          color={colorVars.grayscale[50]}
-          className={s.designersCell}
           truncate
+          variant='body.default'
+          className={s.designersCell}
+          color={isHovered ? 'rgba(255, 255, 255, 0.8)' : colorVars.grayscale[50]}
         >
           {artwork.designers}
         </Typography>
@@ -319,11 +319,17 @@ export function ArtworkList({ items }: ArtworkListProps) {
       {items.map((artwork, index) => (
         <motion.div
           key={artwork.id}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{
+            opacity: 0, y: 12,
+          }}
+          animate={{
+            opacity: 1, y: 0,
+          }}
           transition={{
             duration: 0.5,
-            ease: [0.16, 1, 0.3, 1],
+            ease: [
+              0.16, 1, 0.3, 1,
+            ],
             delay: index * 0.04,
           }}
         >

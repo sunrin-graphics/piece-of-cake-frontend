@@ -36,20 +36,12 @@ export const row = style({
   cursor: 'pointer',
   selectors: {
     '& + &': { borderTop: 'none' },
-    '&:hover': { backgroundColor: colorVars.brand.cherishCherry, color: colorVars.static.white },
+    '&:hover': { backgroundColor: colorVars.brand.cherishCherry },
   },
 });
 
 globalStyle(`${row} span`, {
   transition: 'color 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-});
-
-globalStyle(`${row}:hover span`, {
-  color: colorVars.static.white,
-});
-
-globalStyle(`${row}:hover span:first-child`, {
-  color: colorVars.grayscale[100],
 });
 
 globalStyle(`${header} + ${row}`, { borderTop: 'none' });
