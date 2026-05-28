@@ -19,6 +19,8 @@ export function Typography({
   textAlign,
   whiteSpace,
   nowrap,
+  truncate,
+  lineClamp,
   blendMode,
   style,
   ...rest
@@ -37,8 +39,11 @@ export function Typography({
           textAlign,
           whiteSpace,
           nowrap,
+          truncate,
+          lineClamp,
           blendMode,
         }),
+        ...truncate ? { minWidth: 0 } : {},
         ...style,
       }}
       {...rest}

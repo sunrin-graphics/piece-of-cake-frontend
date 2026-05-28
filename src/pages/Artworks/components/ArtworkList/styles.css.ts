@@ -31,16 +31,36 @@ export const headerGrid = style([
 export const row = style({
   backgroundColor: colorVars.static.white,
   border: `1.5px solid ${colorVars.grayscale[6]}`,
-  transition: 'background-color 0.2s ease',
+  transition: 'background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
   cursor: 'pointer',
-  selectors: { '& + &': { borderTop: 'none' } },
+  selectors: {
+    '& + &': { borderTop: 'none' },
+    '&:hover': { backgroundColor: colorVars.brand.cherishCherry },
+  },
+});
+
+globalStyle(`${row} span`, {
+  transition: 'color 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+});
+
+globalStyle(`${row}:hover span`, {
+  color: colorVars.static.white,
+});
+
+globalStyle(`${row}:hover span:first-child`, {
+  color: colorVars.grayscale[100],
 });
 
 globalStyle(`${header} + ${row}`, { borderTop: 'none' });
 
 export const ingredientsCell = style({ '@media': { [`screen and (max-width: ${BREAKPOINTS.tablet - 1}px)`]: { display: 'none' } } });
 
-export const designersCell = style({});
+export const designersCell = style({
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+  minWidth: 0,
+});
 
 export const previewWrap = style({
   padding: '4px 8px 6px',

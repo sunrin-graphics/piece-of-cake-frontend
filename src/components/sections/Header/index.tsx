@@ -35,11 +35,11 @@ export function Header() {
           spacing={24}
           className={s.nav}
         >
-          {/*
-            <HeaderLink
-              href='/artworks'
-              label='작품 목록'
-            /> */}
+
+          <HeaderLink
+            href='/artworks'
+            label='작품 목록'
+          />
 
           <HeaderLink
             href='/members'

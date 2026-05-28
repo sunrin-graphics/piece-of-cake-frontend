@@ -5,11 +5,11 @@ import { globalStyle, style } from '@vanilla-extract/css';
 const hoverOverlay = `color-mix(in srgb, ${colorVars.brand.brownie} 10%, transparent)`;
 const activeOverlay = `color-mix(in srgb, ${colorVars.brand.brownie} 20%, transparent)`;
 
-export const scaleTransition = 'transform 0.2s ease';
+export const scaleTransition = 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)';
 
 export const interactiveScaleSelectors = {
-  '&:hover': { transform: 'scale(1.05)' },
-  '&:active': { transform: 'scale(0.95)' },
+  '&:hover': { transform: 'scale(1.03)' },
+  '&:active': { transform: 'scale(0.97)' },
 };
 
 export const interactiveScale = style({
@@ -20,16 +20,16 @@ export const interactiveScale = style({
 function linkColorStates(baseColor: string, scale = false) {
   return {
     color: baseColor,
-    transition: scale ? `color 0.2s ease, ${scaleTransition}` : 'color 0.2s ease',
+    transition: scale ? `color 0.3s cubic-bezier(0.16, 1, 0.3, 1), ${scaleTransition}` : 'color 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
     ...scale ? { transform: 'scale(1)' } : {},
     selectors: {
       '&:hover': {
         color: `color-mix(in srgb, ${colorVars.brand.brownie} 10%, ${baseColor})`,
-        ...scale ? { transform: 'scale(1.05)' } : {},
+        ...scale ? { transform: 'scale(1.03)' } : {},
       },
       '&:active': {
         color: `color-mix(in srgb, ${colorVars.brand.brownie} 20%, ${baseColor})`,
-        ...scale ? { transform: 'scale(0.95)' } : {},
+        ...scale ? { transform: 'scale(0.97)' } : {},
       },
     },
   };
@@ -46,7 +46,7 @@ export const interactive = style([
       borderRadius: 'inherit',
       pointerEvents: 'none',
       backgroundColor: 'transparent',
-      transition: 'background-color 0.2s ease',
+      transition: 'background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
     },
     selectors: {
       '&:hover::before': { backgroundColor: hoverOverlay },
