@@ -38,10 +38,10 @@ const router = createBrowserRouter([
         path: 'graduates', element: <ExhibitionGuard><GraduatesPage /></ExhibitionGuard>,
       },
       {
-        path: 'members', element: <ExhibitionGuard><GraduatesPage /></ExhibitionGuard>,
+        path: 'members', element: <GraduatesPage />,
       },
       {
-        path: 'guestbook', element: <ExhibitionGuard><GuestbookPage /></ExhibitionGuard>,
+        path: 'guestbook', element: <GuestbookPage />,
       },
       {
         path: 'welcome',

@@ -43,9 +43,6 @@ function ArtworkRow({ artwork }: {
   return (
     <div
       className={s.row}
-      style={{ backgroundColor: isHovered
-        ? colorVars.brand.cherishCherry
-        : colorVars.static.white }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={() => void navigate(`/works/${artwork.id}`)}
@@ -53,23 +50,26 @@ function ArtworkRow({ artwork }: {
       <div className={s.rowGrid}>
         <Typography
           variant='body.default'
-          color={isHovered ? colorVars.grayscale[100] : colorVars.grayscale[6]}
+          color={colorVars.grayscale[6]}
+          truncate
         >
           {artwork.name}
         </Typography>
 
         <Typography
           variant='body.default'
-          color={isHovered ? colorVars.static.white : colorVars.grayscale[50]}
+          color={colorVars.grayscale[50]}
           className={s.ingredientsCell}
+          truncate
         >
           {artwork.ingredients}
         </Typography>
 
         <Typography
           variant='body.default'
-          color={isHovered ? colorVars.static.white : colorVars.grayscale[50]}
+          color={colorVars.grayscale[50]}
           className={s.designersCell}
+          truncate
         >
           {artwork.designers}
         </Typography>
@@ -316,11 +316,19 @@ export function ArtworkList({ items }: ArtworkListProps) {
         </div>
       </div>
 
-      {items.map(artwork => (
-        <ArtworkRow
+      {items.map((artwork, index) => (
+        <motion.div
           key={artwork.id}
-          artwork={artwork}
-        />
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.5,
+            ease: [0.16, 1, 0.3, 1],
+            delay: index * 0.04,
+          }}
+        >
+          <ArtworkRow artwork={artwork} />
+        </motion.div>
       ))}
     </div>
   );

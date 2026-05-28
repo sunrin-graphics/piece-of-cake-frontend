@@ -8,7 +8,7 @@ export const table = style({ width: '100%' });
 export const grid = style({
   display: 'grid',
   width: '100%',
-  gridTemplateColumns: '120px 1fr',
+  gridTemplateColumns: '120px minmax(0, 1fr)',
   alignItems: 'start',
   padding: '6px 8px',
 });

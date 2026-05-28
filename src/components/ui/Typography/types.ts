@@ -15,6 +15,8 @@ type TypographyBaseProps = {
   textAlign?: CSSProperties['textAlign'];
   whiteSpace?: CSSProperties['whiteSpace'];
   nowrap?: boolean;
+  truncate?: boolean;
+  lineClamp?: number;
   blendMode?: CSSProperties['mixBlendMode'];
 };
 

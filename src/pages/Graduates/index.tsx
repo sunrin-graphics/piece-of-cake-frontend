@@ -9,6 +9,7 @@ import {
   User,
 } from 'lucide-react';
 import { memo, type ReactNode, useState } from 'react';
+import { motion } from 'framer-motion';
 import { resolveAssetUrl } from '@/api/client';
 import { type GraduateListItem, useGraduates } from '@/api/graduates';
 import { CakeBackground } from '@/components/CakeBackground';
@@ -288,11 +289,19 @@ export function GraduatesPage() {
 
         {data != null && (
           <div className={s.grid}>
-            {data.map(graduate => (
-              <GraduateCard
+            {data.map((graduate, index) => (
+              <motion.div
                 key={graduate.id}
-                graduate={graduate}
-              />
+                initial={{ opacity: 0, y: 20, filter: 'blur(3px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                transition={{
+                  duration: 0.6,
+                  ease: [0.16, 1, 0.3, 1],
+                  delay: index * 0.06,
+                }}
+              >
+                <GraduateCard graduate={graduate} />
+              </motion.div>
             ))}
           </div>
         )}

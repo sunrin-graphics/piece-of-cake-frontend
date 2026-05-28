@@ -2,25 +2,25 @@ import { motion } from 'framer-motion';
 import { type CSSProperties, type ReactNode, useRef } from 'react';
 import { useInViewHysteresis } from '@/pages/Home/sections/shared/useInViewHysteresis';
 
-const EASE: [number, number, number, number] = [
-  0.25, 0.46, 0.45, 0.94,
+const SPRING_EASE: [number, number, number, number] = [
+  0.16, 1, 0.3, 1,
 ];
 
 function makeVariants(index: number) {
   return {
     hidden: {
       opacity: 0,
-      y: -10,
-      filter: 'blur(3px)',
+      y: 24,
+      filter: 'blur(4px)',
     },
     visible: {
       opacity: 1,
       y: 0,
       filter: 'blur(0px)',
       transition: {
-        duration: 0.7,
-        ease: EASE,
-        delay: index * 0.2,
+        duration: 0.8,
+        ease: SPRING_EASE,
+        delay: index * 0.12,
       },
     },
   };
@@ -57,7 +57,7 @@ export function AnimatedInView({
       initial='hidden'
       animate={isActive ? 'visible' : 'hidden'}
       className={className}
-      style={style}
+      style={{ willChange: 'opacity, transform, filter', ...style }}
     >
       {children}
     </motion.div>

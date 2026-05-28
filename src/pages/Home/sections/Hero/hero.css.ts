@@ -6,7 +6,7 @@ const logoPink = createVar();
 const logoBounceIn = keyframes({
   '0%': {
     opacity: 0,
-    transform: 'scale(0)',
+    transform: 'scale(0.8)',
   },
   '100%': {
     opacity: 1,
@@ -55,7 +55,7 @@ export const mainLogo = style({
     '--logo-dark': '#50372A',
     '--logo-pink': '#FEC8FC',
   },
-  animation: `${logoBounceIn} 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both`,
+  animation: `${logoBounceIn} 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both`,
 });
 
 export const logoWrapper = style({
