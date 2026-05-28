@@ -26,7 +26,12 @@ export const grid = style({
   '@media': { [`screen and (min-width: ${BREAKPOINTS.desktop}px)`]: { gridTemplateColumns: 'repeat(3, 1fr)' } },
 });
 
+export const cardWrapper = style({ width: '100%', minWidth: 0 });
+
 export const card = style({
+  width: '100%',
+  minWidth: 0,
+  display: 'flex',
   backgroundColor: colorVars.static.white,
   border: `1.5px solid ${colorVars.grayscale[6]}`,
   overflow: 'hidden',

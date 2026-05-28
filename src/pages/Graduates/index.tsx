@@ -132,10 +132,7 @@ const GraduateCard = memo(function GraduateCard({ graduate }: {
   const photoUrl = graduate.photoUrl ? resolveAssetUrl(graduate.photoUrl) : null;
 
   return (
-    <div
-      className={s.card}
-      style={{ display: 'flex' }}
-    >
+    <div className={s.card}>
       <GraduatePhoto
         name={graduate.name}
         photoUrl={photoUrl}
@@ -292,6 +289,7 @@ export function GraduatesPage() {
             {data.map((graduate, index) => (
               <motion.div
                 key={graduate.id}
+                className={s.cardWrapper}
                 initial={{ opacity: 0, y: 20, filter: 'blur(3px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 transition={{
