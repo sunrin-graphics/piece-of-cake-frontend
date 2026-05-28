@@ -1,9 +1,17 @@
-import { interactive, interactiveLinkCherryFlat } from '@/styles/interactive.css';
+import { interactive } from '@/styles/interactive.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
-import { globalStyle, keyframes, style } from '@vanilla-extract/css';
+import { keyframes, style } from '@vanilla-extract/css';
 import receiptBackground from '@/assets/images/receipt.png';
 import { BREAKPOINTS } from '@/components/layout/Stack/utils/breakpoints';
+
+export {
+  addEntryButton,
+  authorCell,
+  contentCell,
+  tableBody,
+  tableRow,
+} from '@/pages/Guestbook/styles/entryTable.css';
 
 export const page = style({ position: 'relative' });
 
@@ -74,70 +82,10 @@ const tableGrid = {
   },
 } as const;
 
-export const tableBody = style({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: 4,
-  width: '100%',
-  paddingBlock: 4,
-  position: 'relative',
-});
-
 export const tableHeader = style([
   tableGrid,
   { paddingBlock: 4 },
 ]);
-
-export const tableRow = style([
-  tableGrid,
-  { alignItems: 'start' },
-]);
-
-const wrapCell = style({
-  minWidth: 0,
-  whiteSpace: 'normal',
-  overflowWrap: 'break-word',
-  wordBreak: 'break-word',
-});
-
-export const contentCell = wrapCell;
-
-export const authorCell = style([
-  wrapCell,
-  { textAlign: 'left' },
-]);
-
-globalStyle(`${contentCell} > *, ${authorCell} > *`, {
-  display: 'block',
-  whiteSpace: 'normal',
-  overflowWrap: 'break-word',
-  wordBreak: 'break-word',
-});
-
-export const addEntryButton = style([
-  interactiveLinkCherryFlat,
-  {
-    display: 'inline-flex',
-    alignItems: 'center',
-    padding: 0,
-    margin: 0,
-    border: 'none',
-    background: 'none',
-    cursor: 'pointer',
-    textAlign: 'left',
-  },
-]);
-
-globalStyle(`${addEntryButton} span`, {
-  color: 'inherit',
-  display: 'inline-block',
-  transition: 'transform 0.2s ease',
-  transformOrigin: 'left center',
-});
-
-globalStyle(`${addEntryButton}:hover span`, { transform: 'scale(1.05)' });
-
-globalStyle(`${addEntryButton}:active span`, { transform: 'scale(0.95)' });
 
 export const summaryBlock = style({
   display: 'flex',

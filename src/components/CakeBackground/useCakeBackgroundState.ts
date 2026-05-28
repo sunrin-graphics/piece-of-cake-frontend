@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import {
   PARALLAX,
   resolveColumnPatterns,
@@ -33,20 +32,11 @@ export function useCakeBackgroundState(options: UseCakeBackgroundStateOptions = 
     ? (Math.max(documentHeight - viewportHeight, 0) * maxFactor) + viewportHeight
     : Math.max(fillHeight ?? viewportHeight, viewportHeight);
 
-  const rawLeft = Math.min(MAX_REPEAT_COUNT, Math.max(parallax ? 4 : 2,
+  const leftRepeatCount = Math.min(MAX_REPEAT_COUNT, Math.max(parallax ? 4 : 2,
     Math.ceil(trackHeight / leftVisualTileHeight) + (parallax ? 2 : 1)));
 
-  const rawRight = Math.min(MAX_REPEAT_COUNT, Math.max(parallax ? 4 : 2,
+  const rightRepeatCount = Math.min(MAX_REPEAT_COUNT, Math.max(parallax ? 4 : 2,
     Math.ceil(trackHeight / rightVisualTileHeight) + (parallax ? 2 : 1)));
-
-  const prevLeftRef = useRef(rawLeft);
-  const prevRightRef = useRef(rawRight);
-  const leftRepeatCount = Math.max(prevLeftRef.current, rawLeft);
-  const rightRepeatCount = Math.max(prevRightRef.current, rawRight);
-
-  prevLeftRef.current = leftRepeatCount;
-
-  prevRightRef.current = rightRepeatCount;
 
   return {
     scale,

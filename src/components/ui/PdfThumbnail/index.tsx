@@ -25,7 +25,16 @@ export function PdfThumbnail({
   label,
 }: PdfThumbnailProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [state, setState] = useState<State>('loading');
+  const requestKey = `${url}:${width}`;
+
+  const [result, setResult] = useState<{
+    key: string; state: State;
+  }>({
+    key: requestKey,
+    state: 'loading',
+  });
+
+  const state = result.key === requestKey ? result.state : 'loading';
 
   useEffect(() => {
     let cancelled = false;
@@ -60,20 +69,30 @@ export function PdfThumbnail({
           canvasContext: ctx, canvas, viewport,
         }).promise;
 
-        if (!cancelled) setState('rendered');
+        if (!cancelled) {
+          setResult({
+            key: requestKey,
+            state: 'rendered',
+          });
+        }
       } catch {
-        if (!cancelled) setState('error');
+        if (!cancelled) {
+          setResult({
+            key: requestKey,
+            state: 'error',
+          });
+        }
       }
     }
-
-    setState('loading');
 
     void render();
 
     return () => {
       cancelled = true;
     };
-  }, [url, width]);
+  }, [
+    url, width, requestKey,
+  ]);
 
   if (state === 'error') {
     return (

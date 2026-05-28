@@ -1,17 +1,8 @@
-import {
-  createContext,
-  type ReactNode,
-  useContext,
-  useMemo,
-} from 'react';
+import { type ReactNode, useMemo } from 'react';
 import { Navigate } from 'react-router';
 import { EXHIBITION_OPEN_DATE } from '@/constants/exhibition';
-
-interface ExhibitionContextValue {
-  isOpen: boolean;
-}
-
-const ExhibitionContext = createContext<ExhibitionContextValue>({ isOpen: false });
+import { ExhibitionContext } from '@/contexts/exhibitionContextStore';
+import { useExhibition } from '@/contexts/useExhibition';
 
 function checkIsOpen(): boolean {
   return Date.now() >= EXHIBITION_OPEN_DATE.getTime();
@@ -20,17 +11,13 @@ function checkIsOpen(): boolean {
 export function ExhibitionProvider({ children }: {
   children: ReactNode;
 }) {
-  const value = useMemo<ExhibitionContextValue>(() => ({ isOpen: checkIsOpen() }), []);
+  const value = useMemo(() => ({ isOpen: checkIsOpen() }), []);
 
   return (
     <ExhibitionContext value={value}>
       {children}
     </ExhibitionContext>
   );
-}
-
-export function useExhibition() {
-  return useContext(ExhibitionContext);
 }
 
 export function ExhibitionGuard({ children }: {

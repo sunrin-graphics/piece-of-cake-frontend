@@ -1,4 +1,4 @@
-import * as s from '../../page.css';
+import * as s from '@/pages/Guestbook/styles/entryTable.css';
 import { colorVars } from '@/styles/theme/colors.css';
 
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
@@ -48,13 +48,7 @@ export function GuestbookEntryList({
   const [revealedEntryId, setRevealedEntryId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (recentEntryId == null) {
-      setRevealedEntryId(null);
-
-      return;
-    }
-
-    setRevealedEntryId(null);
+    if (recentEntryId == null) return;
 
     const timer = window.setTimeout(() => {
       setRevealedEntryId(recentEntryId);

@@ -7,47 +7,40 @@ import { Typography } from '@/components/ui/Typography';
 
 const CLOSE_DURATION_MS = 220;
 
+type ToastPhase = 'hidden' | 'shown' | 'closing';
+
 interface GuestbookToastProps {
   visible: boolean;
 }
 
 export function GuestbookToast({ visible }: GuestbookToastProps) {
-  const [mounted, setMounted] = useState(false);
-  const [isClosing, setIsClosing] = useState(false);
+  const [phase, setPhase] = useState<ToastPhase>(visible ? 'shown' : 'hidden');
+
+  if (visible && phase === 'hidden') {
+    setPhase('shown');
+  } else if (!visible && phase === 'shown') {
+    setPhase('closing');
+  }
 
   useEffect(() => {
-    if (visible) {
-      setMounted(true);
-
-      setIsClosing(false);
-
-      return;
-    }
-
-    if (!mounted) {
-      return;
-    }
-
-    setIsClosing(true);
+    if (phase !== 'closing') return;
 
     const timer = window.setTimeout(() => {
-      setMounted(false);
-
-      setIsClosing(false);
+      setPhase('hidden');
     }, CLOSE_DURATION_MS);
 
     return () => {
       window.clearTimeout(timer);
     };
-  }, [visible, mounted]);
+  }, [phase]);
 
-  if (!mounted) {
+  if (phase === 'hidden') {
     return null;
   }
 
   return (
     <div
-      className={clsx(s.toast, isClosing && s.toastClosing)}
+      className={clsx(s.toast, phase === 'closing' && s.toastClosing)}
       role='status'
     >
       <Typography

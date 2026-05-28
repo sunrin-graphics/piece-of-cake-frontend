@@ -7,7 +7,7 @@ import { Countdown } from '@/components/Countdown';
 import { HStack, VStack } from '@/components/layout/Stack';
 import { Button } from '@/components/ui/Button';
 import { CustomTypo } from '@/components/ui/Typography';
-import { useExhibition } from '@/contexts/ExhibitionContext';
+import { useExhibition } from '@/contexts/useExhibition';
 import InstagramIcon from './assets/instagram.svg?react';
 
 const BASE_URL = import.meta.env.BASE_URL;

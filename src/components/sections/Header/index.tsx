@@ -4,11 +4,8 @@ import { Link } from 'react-router';
 import Logo from '@/assets/icons/piece-of-cake.svg?react';
 import { HStack, VStack } from '@/components/layout/Stack';
 import { HeaderLink } from '@/components/sections/Header/link';
-import { useExhibition } from '@/contexts/ExhibitionContext';
 
 export function Header() {
-  const { isOpen } = useExhibition();
-
   return (
     <VStack>
       <HStack

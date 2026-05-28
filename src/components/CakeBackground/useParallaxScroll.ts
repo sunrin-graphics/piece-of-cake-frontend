@@ -6,8 +6,6 @@ export function useDocumentHeight() {
   useEffect(() => {
     let lastReported = document.documentElement.scrollHeight;
 
-    setHeight(lastReported);
-
     const THRESHOLD = 200;
 
     const update = () => {

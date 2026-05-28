@@ -1,5 +1,5 @@
 import { useInView } from 'framer-motion';
-import { type RefObject, useEffect, useState } from 'react';
+import { type RefObject, useState } from 'react';
 
 type UseInViewHysteresisOptions = {
   enterMargin?: string;
@@ -12,13 +12,11 @@ export function useInViewHysteresis(ref: RefObject<Element | null>,
   const inExitZone = useInView(ref, { margin: exitMargin as never });
   const [isActive, setIsActive] = useState(false);
 
-  useEffect(() => {
-    if (inEnterZone) {
-      setIsActive(true);
-    } else if (!inExitZone) {
-      setIsActive(false);
-    }
-  }, [inEnterZone, inExitZone]);
+  if (inEnterZone) {
+    if (!isActive) setIsActive(true);
+  } else if (!inExitZone && isActive) {
+    setIsActive(false);
+  }
 
   return isActive;
 }

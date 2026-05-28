@@ -48,7 +48,7 @@ function resolveCakeOpacity(parallaxFactor?: number): number {
   // 0.4 ~ 0.65 범위를 1.0 ~ 0.3으로 매핑
   const t = (parallaxFactor - 0.4) / 0.25;
 
-  return Math.max(0.3, 1 - t * 0.7);
+  return Math.max(0.3, 1 - (t * 0.7));
 }
 
 const CakeColumn = memo(function CakeColumn({
