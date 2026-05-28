@@ -1,32 +1,36 @@
-import type { FC, SVGProps } from 'react';
-import Cake01 from '@/assets/images/cake01.svg?react';
-import Cake02 from '@/assets/images/cake02.svg?react';
-import Cake03 from '@/assets/images/cake03.svg?react';
-import Cake04 from '@/assets/images/cake04.svg?react';
+import cake01 from '@/assets/images/cake01.png';
+import cake02 from '@/assets/images/cake02.png';
+import cake03 from '@/assets/images/cake03.png';
+import cake04 from '@/assets/images/cake04.png';
 import { BREAKPOINTS } from '@/components/layout/Stack/utils/breakpoints';
 
-export type CakeIcon = FC<SVGProps<SVGSVGElement>>;
+export const Cake01 = cake01;
+export const Cake02 = cake02;
+export const Cake03 = cake03;
+export const Cake04 = cake04;
 
-const CAKE_VIEWBOX = new Map<CakeIcon, {
+export type CakeImage = string;
+
+const CAKE_VIEWBOX = new Map<CakeImage, {
   width: number; height: number;
 }>([
   [
-    Cake01, {
+    cake01, {
       width: 939, height: 842,
     },
   ],
   [
-    Cake02, {
+    cake02, {
       width: 454, height: 541,
     },
   ],
   [
-    Cake03, {
+    cake03, {
       width: 321, height: 232,
     },
   ],
   [
-    Cake04, {
+    cake04, {
       width: 414, height: 300,
     },
   ],
@@ -34,7 +38,7 @@ const CAKE_VIEWBOX = new Map<CakeIcon, {
 
 export type CakePlacement = {
   id: string;
-  Cake: CakeIcon;
+  Cake: CakeImage;
   widthPercent: number;
   topPercent: number;
   xPercent: number;

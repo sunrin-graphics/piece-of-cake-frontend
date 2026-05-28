@@ -185,7 +185,12 @@ const CakeColumn = memo(function CakeColumn({
                       transformOrigin: align === 'left' ? 'top left' : 'top right',
                     }}
                   >
-                    <Cake
+                    <img
+                      alt=''
+                      aria-hidden
+                      draggable={false}
+                      loading='lazy'
+                      src={Cake}
                       style={{
                         display: 'block',
                         width: '100%',
