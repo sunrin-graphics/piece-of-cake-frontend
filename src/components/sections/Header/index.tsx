@@ -34,26 +34,26 @@ export function Header() {
           <Logo />
         </Link>
 
-          <HStack
-            spacing={24}
-            className={s.nav}
-          >
-            {/* 
+        <HStack
+          spacing={24}
+          className={s.nav}
+        >
+          {/*
             <HeaderLink
               href='/artworks'
               label='작품 목록'
             /> */}
 
-            <HeaderLink
-              href='/members'
-              label='참여 인원'
-            />
+          <HeaderLink
+            href='/members'
+            label='참여 인원'
+          />
 
-            <HeaderLink
-              href='/guestbook'
-              label='방명록'
-            />
-          </HStack>
+          <HeaderLink
+            href='/guestbook'
+            label='방명록'
+          />
+        </HStack>
       </HStack>
     </VStack>
   );

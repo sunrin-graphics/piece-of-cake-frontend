@@ -22,8 +22,11 @@ export function HomeYoutube() {
         }}
       >
         <iframe
+          allowFullScreen
           src={TEASER_VIDEO_URL}
           title='PIECE OF CAKE! 공식 티저'
+          allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+          referrerPolicy='strict-origin-when-cross-origin'
           style={{
             position: 'absolute',
             top: 0,
@@ -32,9 +35,6 @@ export function HomeYoutube() {
             height: '100%',
             border: 'none',
           }}
-          allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
-          referrerPolicy='strict-origin-when-cross-origin'
-          allowFullScreen
         />
       </div>
     </VStack>

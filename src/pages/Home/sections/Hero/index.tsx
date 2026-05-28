@@ -23,13 +23,30 @@ export function HomeHero({ boxRef }: {
       className={s.heroWrapper}
     >
       <div className={s.hero}>
-        <svg width="0" height="0" style={{ position: 'absolute' }}>
+        <svg
+          width='0'
+          height='0'
+          style={{ position: 'absolute' }}
+        >
           <defs>
-            <pattern id="photo-fill" patternUnits="objectBoundingBox" width="1" height="1">
-              <image href={`${BASE_URL}joljunwui.png`} x="-100" y="60" width="620" height="800" preserveAspectRatio="xMidYMid slice" />
+            <pattern
+              id='photo-fill'
+              patternUnits='objectBoundingBox'
+              width='1'
+              height='1'
+            >
+              <image
+                href={`${BASE_URL}joljunwui.png`}
+                x='-100'
+                y='60'
+                width='620'
+                height='800'
+                preserveAspectRatio='xMidYMid slice'
+              />
             </pattern>
           </defs>
         </svg>
+
         <VStack
           fullWidth
           fullHeight
@@ -63,6 +80,7 @@ export function HomeHero({ boxRef }: {
               className={s.mainLogo}
               role='img'
             />
+
             <PieceOfCakeMain
               aria-hidden
               className={`${s.mainLogo} ${s.photoOverlay}`}
@@ -71,17 +89,21 @@ export function HomeHero({ boxRef }: {
 
           <HStack spacing={10}>
             <Button
+              href='https://www.youtube.com/watch?v=FDYafDxJTjQ'
               leading={(
                 <ClapperboardIcon
                   size={20}
                   color={colorVars.brand.chocolate}
                 />
               )}
-              href='https://www.youtube.com/watch?v=FDYafDxJTjQ'
             >공식 티저 보러가기
             </Button>
 
-            <Button leading={<InstagramIcon color={colorVars.brand.chocolate} />} href='https://www.instagram.com/sunrin.design_exhibit/'>인스타그램</Button>
+            <Button
+              leading={<InstagramIcon color={colorVars.brand.chocolate} />}
+              href='https://www.instagram.com/sunrin.design_exhibit/'
+            >인스타그램
+            </Button>
           </HStack>
         </VStack>
       </div>

@@ -1,8 +1,8 @@
-import * as pdfjsLib from 'pdfjs-dist';
-import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { colorVars } from '@/styles/theme/colors.css';
 
 import { FileText } from 'lucide-react';
+import * as pdfjsLib from 'pdfjs-dist';
+import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { useEffect, useRef, useState } from 'react';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Typography } from '@/components/ui/Typography';
@@ -18,7 +18,12 @@ type PdfThumbnailProps = {
   label?: string;
 };
 
-export function PdfThumbnail({ url, width = 320, height = 200, label }: PdfThumbnailProps) {
+export function PdfThumbnail({
+  url,
+  width = 320,
+  height = 200,
+  label,
+}: PdfThumbnailProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [state, setState] = useState<State>('loading');
 
@@ -27,12 +32,16 @@ export function PdfThumbnail({ url, width = 320, height = 200, label }: PdfThumb
 
     async function render() {
       try {
-        const doc = await pdfjsLib.getDocument({ url, withCredentials: false }).promise;
+        const doc = await pdfjsLib.getDocument({
+          url, withCredentials: false,
+        }).promise;
+
         const page = await doc.getPage(1);
 
         if (cancelled) return;
 
         const canvas = canvasRef.current;
+
         if (!canvas) return;
 
         const baseViewport = page.getViewport({ scale: 1 });
@@ -40,12 +49,16 @@ export function PdfThumbnail({ url, width = 320, height = 200, label }: PdfThumb
         const viewport = page.getViewport({ scale });
 
         canvas.width = viewport.width;
+
         canvas.height = viewport.height;
 
         const ctx = canvas.getContext('2d');
+
         if (!ctx) return;
 
-        await page.render({ canvasContext: ctx, canvas, viewport }).promise;
+        await page.render({
+          canvasContext: ctx, canvas, viewport,
+        }).promise;
 
         if (!cancelled) setState('rendered');
       } catch {
@@ -54,27 +67,40 @@ export function PdfThumbnail({ url, width = 320, height = 200, label }: PdfThumb
     }
 
     setState('loading');
+
     void render();
 
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [url, width]);
 
   if (state === 'error') {
     return (
-      <div style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 8,
-        width,
-        height,
-        backgroundColor: colorVars.grayscale[90],
-        outline: `1.5px solid ${colorVars.grayscale[6]}`,
-        outlineOffset: '-1.5px',
-      }}>
-        <FileText aria-hidden color={colorVars.grayscale[50]} size={32} />
-        <Typography variant='body.default' color={colorVars.grayscale[38]}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 8,
+          width,
+          height,
+          backgroundColor: colorVars.grayscale[90],
+          outline: `1.5px solid ${colorVars.grayscale[6]}`,
+          outlineOffset: '-1.5px',
+        }}
+      >
+        <FileText
+          aria-hidden
+          color={colorVars.grayscale[50]}
+          size={32}
+        />
+
+        <Typography
+          variant='body.default'
+          color={colorVars.grayscale[38]}
+        >
           PDF를 불러올 수 없습니다.
         </Typography>
       </div>
@@ -82,20 +108,30 @@ export function PdfThumbnail({ url, width = 320, height = 200, label }: PdfThumb
   }
 
   return (
-    <div style={{
-      position: 'relative',
-      width,
-      height,
-      overflow: 'hidden',
-      outline: `1.5px solid ${colorVars.grayscale[6]}`,
-      outlineOffset: '-1.5px',
-      backgroundColor: colorVars.grayscale[90],
-    }}>
+    <div
+      style={{
+        position: 'relative',
+        width,
+        height,
+        overflow: 'hidden',
+        outline: `1.5px solid ${colorVars.grayscale[6]}`,
+        outlineOffset: '-1.5px',
+        backgroundColor: colorVars.grayscale[90],
+      }}
+    >
       {state === 'loading' && (
-        <div style={{ position: 'absolute', inset: 0 }}>
-          <Skeleton width={width} height={height} />
+        <div
+          style={{
+            position: 'absolute', inset: 0,
+          }}
+        >
+          <Skeleton
+            width={width}
+            height={height}
+          />
         </div>
       )}
+
       <canvas
         ref={canvasRef}
         aria-label={label}

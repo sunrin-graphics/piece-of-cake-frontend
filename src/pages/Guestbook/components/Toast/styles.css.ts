@@ -41,6 +41,4 @@ export const toast = style({
   animation: `${toastEnter} ${DURATION} ${EASING} both`,
 });
 
-export const toastClosing = style({
-  animation: `${toastExit} ${DURATION} ${EASING} both`,
-});
+export const toastClosing = style({ animation: `${toastExit} ${DURATION} ${EASING} both` });

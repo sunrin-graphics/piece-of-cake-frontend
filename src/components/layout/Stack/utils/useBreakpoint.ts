@@ -19,7 +19,8 @@ function getBreakpoint(): Breakpoint {
 }
 
 let currentBreakpoint: Breakpoint = getBreakpoint();
-const listeners = new Set<() => void>();
+
+const listeners = new Set<() => void>;
 
 if (typeof window !== 'undefined') {
   const tabletQuery = window.matchMedia(`(min-width: ${BREAKPOINTS.tablet}px)`);
@@ -27,19 +28,25 @@ if (typeof window !== 'undefined') {
 
   const update = () => {
     const next = getBreakpoint();
+
     if (next !== currentBreakpoint) {
       currentBreakpoint = next;
+
       for (const fn of listeners) fn();
     }
   };
 
   tabletQuery.addEventListener('change', update);
+
   desktopQuery.addEventListener('change', update);
 }
 
 function subscribe(callback: () => void) {
   listeners.add(callback);
-  return () => { listeners.delete(callback); };
+
+  return () => {
+    listeners.delete(callback);
+  };
 }
 
 function getSnapshot() {

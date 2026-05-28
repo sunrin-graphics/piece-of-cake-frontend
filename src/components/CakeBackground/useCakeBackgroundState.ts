@@ -41,11 +41,11 @@ export function useCakeBackgroundState(options: UseCakeBackgroundStateOptions = 
 
   const prevLeftRef = useRef(rawLeft);
   const prevRightRef = useRef(rawRight);
-
   const leftRepeatCount = Math.max(prevLeftRef.current, rawLeft);
   const rightRepeatCount = Math.max(prevRightRef.current, rawRight);
 
   prevLeftRef.current = leftRepeatCount;
+
   prevRightRef.current = rightRepeatCount;
 
   return {

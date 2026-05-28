@@ -1,4 +1,9 @@
-import { createVar, globalStyle, keyframes, style } from '@vanilla-extract/css';
+import {
+  createVar,
+  globalStyle,
+  keyframes,
+  style,
+} from '@vanilla-extract/css';
 
 const logoDark = createVar();
 const logoPink = createVar();
@@ -26,11 +31,7 @@ export const hero = style({
   width: '100%',
   height: '100%',
   borderRadius: 24,
-  '@media': {
-    '(max-width: 767px)': {
-      backgroundColor: '#00000033',
-    },
-  },
+  '@media': { '(max-width: 767px)': { backgroundColor: '#00000033' } },
 });
 
 export const heroCake = style({ zIndex: 0 });
@@ -76,21 +77,11 @@ export const photoOverlay = style({
   transition: 'opacity 0.4s ease',
   pointerEvents: 'none',
   animation: 'none',
-  selectors: {
-    [`${logoWrapper}:hover &`]: {
-      opacity: 1,
-    },
-  },
+  selectors: { [`${logoWrapper}:hover &`]: { opacity: 1 } },
 });
 
-globalStyle(`${photoOverlay} .outer-shape path`, {
-  fill: 'url(#photo-fill)',
-});
+globalStyle(`${photoOverlay} .outer-shape path`, { fill: 'url(#photo-fill)' });
 
-globalStyle(`${photoOverlay} .inner-shape`, {
-  display: 'none',
-});
+globalStyle(`${photoOverlay} .inner-shape`, { display: 'none' });
 
-globalStyle(`${photoOverlay} g[filter]`, {
-  filter: 'none',
-});
+globalStyle(`${photoOverlay} g[filter]`, { filter: 'none' });

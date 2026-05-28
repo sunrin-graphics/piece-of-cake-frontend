@@ -1,7 +1,12 @@
 import * as s from './styles.css';
 
 import { useLenis } from 'lenis/react';
-import { memo, useEffect, useMemo, useRef } from 'react';
+import {
+  memo,
+  useEffect,
+  useMemo,
+  useRef,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { BREAKPOINTS } from '@/components/layout/Stack/utils/breakpoints';
 import { joinClassNames } from '@/components/layout/Stack/utils/joinClassNames';
@@ -68,11 +73,10 @@ const CakeColumn = memo(function CakeColumn({
   const scaleRef = useRef(scale);
   const scrollYRef = useRef(0);
   const dropDelays = useDropDelays(pattern, repeatCount);
-
-  const patternMapRef = useRef<Map<string, CakePlacement>>(new Map());
+  const patternMapRef = useRef<Map<string, CakePlacement>>(new Map);
 
   useEffect(() => {
-    const map = new Map<string, CakePlacement>();
+    const map = new Map<string, CakePlacement>;
 
     for (const p of pattern) {
       map.set(p.id, p);

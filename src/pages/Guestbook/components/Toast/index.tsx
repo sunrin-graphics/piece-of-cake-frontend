@@ -18,7 +18,9 @@ export function GuestbookToast({ visible }: GuestbookToastProps) {
   useEffect(() => {
     if (visible) {
       setMounted(true);
+
       setIsClosing(false);
+
       return;
     }
 
@@ -30,6 +32,7 @@ export function GuestbookToast({ visible }: GuestbookToastProps) {
 
     const timer = window.setTimeout(() => {
       setMounted(false);
+
       setIsClosing(false);
     }, CLOSE_DURATION_MS);
 

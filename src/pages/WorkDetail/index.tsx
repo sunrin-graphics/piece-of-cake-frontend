@@ -5,11 +5,11 @@ import { colorVars } from '@/styles/theme/colors.css';
 import { CircleAlert, Loader2, SquareArrowOutUpRight } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router';
 import { resolveAssetUrl } from '@/api/client';
-import { PdfViewer } from '@/components/ui/PdfViewer';
 import { useWork } from '@/api/works';
 import type { Work } from '@/api/works/schema';
 import { HStack, VStack } from '@/components/layout/Stack';
 import { Footer } from '@/components/sections/Footer';
+import { PdfViewer } from '@/components/ui/PdfViewer';
 import { Typography } from '@/components/ui/Typography';
 
 function ArrowBack() {
@@ -237,22 +237,25 @@ function WorkDetailContent({ id }: {
 
   const sortedMedia = [...data.media].sort((a, b) => a.order - b.order);
   const hasMedia = sortedMedia.length > 0;
-
   const thumbnail = data.thumbnail;
   const thumbnailType = thumbnail?.type?.toUpperCase() ?? null;
 
   function resolveYouTubeEmbed(url: string) {
     try {
       const u = new URL(url);
+
       let videoId: string | null = null;
+
       if (u.hostname === 'youtu.be') {
         videoId = u.pathname.slice(1);
       } else if (u.hostname.includes('youtube.com')) {
         videoId = u.searchParams.get('v');
+
         if (!videoId && u.pathname.startsWith('/embed/')) {
           videoId = u.pathname.replace('/embed/', '');
         }
       }
+
       return videoId ? `https://www.youtube.com/embed/${videoId}` : url;
     } catch {
       return url;
@@ -261,16 +264,20 @@ function WorkDetailContent({ id }: {
 
   function renderMediaItem(id: string, type: string, url: string, caption: string | null) {
     const t = type.toUpperCase();
+
     if (t === 'IMAGE') {
       return (
         <img
           key={id}
           alt={caption || data!.title}
           src={resolveAssetUrl(url)}
-          style={{ display: 'block', width: '100%', height: 'auto' }}
+          style={{
+            display: 'block', width: '100%', height: 'auto',
+          }}
         />
       );
     }
+
     if (t === 'VIDEO') {
       return (
         <video
@@ -278,12 +285,20 @@ function WorkDetailContent({ id }: {
           controls
           playsInline
           src={resolveAssetUrl(url)}
-          style={{ display: 'block', width: '100%', height: 'auto', backgroundColor: '#000' }}
+          style={{
+            display: 'block', width: '100%', height: 'auto', backgroundColor: '#000',
+          }}
         >
-          {caption && <track kind='captions' label={caption} />}
+          {caption && (
+            <track
+              kind='captions'
+              label={caption}
+            />
+          )}
         </video>
       );
     }
+
     if (t === 'PDF') {
       return (
         <PdfViewer
@@ -292,6 +307,7 @@ function WorkDetailContent({ id }: {
         />
       );
     }
+
     if (t === 'YOUTUBE') {
       return (
         <div
@@ -318,6 +334,7 @@ function WorkDetailContent({ id }: {
         </div>
       );
     }
+
     if (t === 'EMBED') {
       return (
         <iframe
@@ -334,6 +351,7 @@ function WorkDetailContent({ id }: {
         />
       );
     }
+
     return null;
   }
 
@@ -349,66 +367,92 @@ function WorkDetailContent({ id }: {
               <img
                 alt={data.title}
                 src={resolveAssetUrl(thumbnail.url)}
-                style={{ display: 'block', width: '100%', height: 'auto' }}
-              />
-            )
-            : thumbnailType === 'VIDEO'
-            ? (
-              <video
-                controls
-                playsInline
-                src={resolveAssetUrl(thumbnail.url)}
-                style={{ display: 'block', width: '100%', height: 'auto', backgroundColor: '#000' }}
-              />
-            )
-            : thumbnailType === 'PDF' || thumbnail.mimeType === 'application/pdf'
-            ? (
-              <PdfViewer
-                url={resolveAssetUrl(thumbnail.url)}
-              />
-            )
-            : thumbnailType === 'YOUTUBE'
-            ? (
-              <div style={{ position: 'relative', width: '100%', paddingBottom: '56.25%' }}>
-                <iframe
-                  allowFullScreen
-                  allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
-                  src={resolveYouTubeEmbed(thumbnail.url)}
-                  title={data.title}
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    width: '100%',
-                    height: '100%',
-                    border: 'none',
-                  }}
-                />
-              </div>
-            )
-            : thumbnailType === 'EMBED'
-            ? (
-              <iframe
-                allowFullScreen
-                src={thumbnail.url}
-                title={data.title}
                 style={{
-                  display: 'block',
-                  width: '100%',
-                  height: '100vh',
-                  border: 'none',
+                  display: 'block', width: '100%', height: 'auto',
                 }}
               />
             )
-            : (
-              <VStack fullWidth align='center' justify='center' spacing={8} style={{ minHeight: '40vh' }}>
-                <Typography variant='body.default' color={colorVars.grayscale[50]}>
-                  표시할 미디어가 없습니다.
-                </Typography>
-              </VStack>
-            )
+            : thumbnailType === 'VIDEO'
+              ? (
+                <video
+                  controls
+                  playsInline
+                  src={resolveAssetUrl(thumbnail.url)}
+                  style={{
+                    display: 'block', width: '100%', height: 'auto', backgroundColor: '#000',
+                  }}
+                />
+              )
+              : thumbnailType === 'PDF' || thumbnail.mimeType === 'application/pdf'
+                ? (
+                  <PdfViewer
+                    url={resolveAssetUrl(thumbnail.url)}
+                  />
+                )
+                : thumbnailType === 'YOUTUBE'
+                  ? (
+                    <div
+                      style={{
+                        position: 'relative', width: '100%', paddingBottom: '56.25%',
+                      }}
+                    >
+                      <iframe
+                        allowFullScreen
+                        allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
+                        src={resolveYouTubeEmbed(thumbnail.url)}
+                        title={data.title}
+                        style={{
+                          position: 'absolute',
+                          inset: 0,
+                          width: '100%',
+                          height: '100%',
+                          border: 'none',
+                        }}
+                      />
+                    </div>
+                  )
+                  : thumbnailType === 'EMBED'
+                    ? (
+                      <iframe
+                        allowFullScreen
+                        src={thumbnail.url}
+                        title={data.title}
+                        style={{
+                          display: 'block',
+                          width: '100%',
+                          height: '100vh',
+                          border: 'none',
+                        }}
+                      />
+                    )
+                    : (
+                      <VStack
+                        fullWidth
+                        align='center'
+                        justify='center'
+                        spacing={8}
+                        style={{ minHeight: '40vh' }}
+                      >
+                        <Typography
+                          variant='body.default'
+                          color={colorVars.grayscale[50]}
+                        >
+                          표시할 미디어가 없습니다.
+                        </Typography>
+                      </VStack>
+                    )
           : (
-            <VStack fullWidth align='center' justify='center' spacing={8} style={{ minHeight: '40vh' }}>
-              <Typography variant='body.default' color={colorVars.grayscale[50]}>
+            <VStack
+              fullWidth
+              align='center'
+              justify='center'
+              spacing={8}
+              style={{ minHeight: '40vh' }}
+            >
+              <Typography
+                variant='body.default'
+                color={colorVars.grayscale[50]}
+              >
                 표시할 미디어가 없습니다.
               </Typography>
             </VStack>

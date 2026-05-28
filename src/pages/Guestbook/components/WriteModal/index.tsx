@@ -45,24 +45,23 @@ export function WriteGuestbookModal({ onClose, onSuccess }: WriteGuestbookModalP
     mutate({
       nickname: trimmedName,
       content: trimmedContent,
-    }, {
-      onSuccess: (newEntry) => {
-        queryClient.setQueryData<GuestbookEntry[]>(guestbookQueryKey, (current) => {
-          if (current == null) {
-            return [newEntry];
-          }
+    }, { onSuccess: newEntry => {
+      queryClient.setQueryData<GuestbookEntry[]>(guestbookQueryKey, current => {
+        if (current == null) {
+          return [newEntry];
+        }
 
-          if (current.some(entry => entry.id === newEntry.id)) {
-            return current;
-          }
+        if (current.some(entry => entry.id === newEntry.id)) {
+          return current;
+        }
 
-          return [newEntry, ...current];
-        });
+        return [newEntry, ...current];
+      });
 
-        handleClose();
-        onSuccess?.(newEntry);
-      },
-    });
+      handleClose();
+
+      onSuccess?.(newEntry);
+    } });
   }
 
   return (

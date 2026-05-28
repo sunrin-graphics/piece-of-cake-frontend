@@ -1,20 +1,21 @@
 import { useEffect, useState } from 'react';
 
 export function useDocumentHeight() {
-  const [height, setHeight] = useState(() =>
-    typeof document !== 'undefined' ? document.documentElement.scrollHeight : 0,
-  );
+  const [height, setHeight] = useState(() => typeof document !== 'undefined' ? document.documentElement.scrollHeight : 0);
 
   useEffect(() => {
     let lastReported = document.documentElement.scrollHeight;
+
     setHeight(lastReported);
 
     const THRESHOLD = 200;
 
     const update = () => {
       const h = document.documentElement.scrollHeight;
+
       if (Math.abs(h - lastReported) >= THRESHOLD) {
         lastReported = h;
+
         setHeight(h);
       }
     };
@@ -25,6 +26,7 @@ export function useDocumentHeight() {
 
     const observer = new ResizeObserver(() => {
       if (timer) clearTimeout(timer);
+
       timer = setTimeout(update, 200);
     });
 
@@ -37,7 +39,6 @@ export function useDocumentHeight() {
 
       observer.disconnect();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return height;

@@ -50,6 +50,7 @@ export function GuestbookEntryList({
   useEffect(() => {
     if (recentEntryId == null) {
       setRevealedEntryId(null);
+
       return;
     }
 

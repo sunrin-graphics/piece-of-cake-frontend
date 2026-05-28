@@ -15,11 +15,7 @@ import { Typography } from '@/components/ui/Typography';
 import { GuestbookEntryList } from '@/pages/Guestbook/components/EntryList';
 import { GuestbookToast } from '@/pages/Guestbook/components/Toast';
 import { WriteGuestbookModal } from '@/pages/Guestbook/components/WriteModal';
-import {
-  countCharacters,
-  countWords,
-  formatSummaryCount,
-} from '@/pages/Guestbook/data';
+import { countCharacters, countWords, formatSummaryCount } from '@/pages/Guestbook/data';
 
 function ReceiptText({ children, className }: {
   children: ReactNode;
@@ -92,6 +88,7 @@ export function GuestbookPage() {
 
   function handleEntryCreated(entryId: string) {
     setRecentEntryId(entryId);
+
     setToastVisible(true);
   }
 
