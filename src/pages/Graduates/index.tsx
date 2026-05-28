@@ -161,7 +161,7 @@ const GraduateCard = memo(function GraduateCard({ graduate }: {
         <InfoRow label='대표 작품'>
           {graduate.featuredWork != null
             ? (
-              <InfoLink href={`/works/${graduate.featuredWork.id}`}>
+              <InfoLink href={`/2026/works/${graduate.featuredWork.id}`}>
                 {graduate.featuredWork.title}
               </InfoLink>
             )
