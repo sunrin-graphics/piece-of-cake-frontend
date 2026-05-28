@@ -6,6 +6,7 @@ import {
   APIProvider,
   Map,
   Pin,
+  useMap,
 } from '@vis.gl/react-google-maps';
 import { useEffect, useRef, useState } from 'react';
 import { useMatch } from 'react-router';
@@ -20,6 +21,18 @@ type ExhibitionMapViewProps = {
   apiKey: string;
   mapId: string;
 };
+
+function MapMarker() {
+  const map = useMap();
+
+  if (map == null) return null;
+
+  return (
+    <AdvancedMarker position={EXHIBITION_VENUE.center}>
+      <Pin />
+    </AdvancedMarker>
+  );
+}
 
 function ExhibitionMapView({ apiKey, mapId }: ExhibitionMapViewProps) {
   return (
@@ -37,9 +50,7 @@ function ExhibitionMapView({ apiKey, mapId }: ExhibitionMapViewProps) {
         defaultZoom={16}
         gestureHandling='greedy'
       >
-        <AdvancedMarker position={EXHIBITION_VENUE.center}>
-          <Pin />
-        </AdvancedMarker>
+        <MapMarker />
       </Map>
     </APIProvider>
   );
