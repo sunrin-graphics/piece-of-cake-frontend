@@ -11,7 +11,7 @@ export const rowGrid = style({
   gridTemplateColumns: 'minmax(0, 1fr) 40%',
   gap: 24,
   alignItems: 'center',
-  padding: '6px 8px 0',
+  padding: '6px 8px',
   '@media': { [`screen and (min-width: ${BREAKPOINTS.tablet}px)`]: { gridTemplateColumns: 'minmax(0, 1fr) 25% 25%' } },
 });
 
@@ -31,11 +31,12 @@ export const headerGrid = style([
 export const row = style({
   backgroundColor: colorVars.static.white,
   border: `1.5px solid ${colorVars.grayscale[6]}`,
+  borderTop: 'none',
   transition: 'background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
   cursor: 'pointer',
   selectors: {
     '& + &': { borderTop: 'none' },
-    '&:hover': { backgroundColor: colorVars.brand.cherishCherry },
+    '&:hover': { backgroundColor: colorVars.brand.cherishCherry, color: colorVars.static.white },
   },
 });
 
