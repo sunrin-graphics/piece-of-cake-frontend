@@ -3,6 +3,7 @@ import { colorVars } from '@/styles/theme/colors.css';
 
 import { CircleAlert, Loader2, RefreshCw } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useGuestbookEntries } from '@/api/guestbook';
 import PieceOfCakeLabel from '@/assets/icons/piece-of-cake-label.svg?react';
 import Barcode from '@/assets/images/barcode.svg?react';
@@ -246,28 +247,33 @@ export function GuestbookPage() {
         <Footer />
       </VStack>
 
-      <button
-        aria-label='방명록 작성하기'
-        className={s.floatingButton}
-        type='button'
-        onClick={() => setModalOpen(true)}
-      >
-        <Typography
-          variant='body.default'
-          color={colorVars.static.white}
-        >
-          방명록 작성하기
-        </Typography>
-      </button>
+      {createPortal(
+        <>
+          <button
+            aria-label='방명록 작성하기'
+            className={s.floatingButton}
+            type='button'
+            onClick={() => setModalOpen(true)}
+          >
+            <Typography
+              variant='body.default'
+              color={colorVars.static.white}
+            >
+              방명록 작성하기
+            </Typography>
+          </button>
 
-      {modalOpen && (
-        <WriteGuestbookModal
-          onClose={() => setModalOpen(false)}
-          onSuccess={entry => handleEntryCreated(entry.id)}
-        />
+          {modalOpen && (
+            <WriteGuestbookModal
+              onClose={() => setModalOpen(false)}
+              onSuccess={entry => handleEntryCreated(entry.id)}
+            />
+          )}
+
+          <GuestbookToast visible={toastVisible} />
+        </>,
+        document.body,
       )}
-
-      <GuestbookToast visible={toastVisible} />
     </VStack>
   );
 }
